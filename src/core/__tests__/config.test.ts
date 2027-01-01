@@ -31,16 +31,16 @@ describe('mergeConfig', () => {
   });
 
   it('resolves a custom theme registered via registerTheme()', async () => {
-    const { registerTheme } = await import('../../themes/index.js');
-    const custom = { ...(await import('../../themes/nord.js')).nord, name: 'my-custom' };
+    const { registerTheme, getTheme } = await import('../../themes/index.js');
+    const custom = { ...getTheme('nord')!, name: 'my-custom' };
     registerTheme(custom);
     const config = mergeConfig({ ...minimal, theme: 'my-custom' });
     expect(config.theme.name).toBe('my-custom');
   });
 
   it('reserves "random" — registerTheme({ name: "random" }) throws', async () => {
-    const { registerTheme } = await import('../../themes/index.js');
-    const fake = { ...(await import('../../themes/nord.js')).nord, name: 'random' };
+    const { registerTheme, getTheme } = await import('../../themes/index.js');
+    const fake = { ...getTheme('nord')!, name: 'random' };
     expect(() => registerTheme(fake)).toThrow(/reserved/);
   });
 

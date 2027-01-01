@@ -11,7 +11,7 @@ import type {
   TerminalTextConfig,
   WindowConfig,
 } from '../types.js';
-import { dracula } from '../themes/dracula.js';
+import { getTheme } from '../themes/index.js';
 
 export const DEFAULT_WINDOW: WindowConfig = {
   width: 1000,
@@ -69,7 +69,7 @@ export const DEFAULT_CHROME: ChromeConfig = {
 export const DEFAULT_CONFIG: TerminalConfig = {
   window: DEFAULT_WINDOW,
   text: DEFAULT_TERMINAL,
-  theme: dracula,
+  theme: getTheme('dracula')!,
   effects: DEFAULT_EFFECTS,
   animation: DEFAULT_ANIMATION,
   chrome: DEFAULT_CHROME,

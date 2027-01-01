@@ -13,7 +13,7 @@ This file provides guidance to coding agents working in this repository.
 - `npm run typecheck` — `tsc --noEmit` (`strict`, plus `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`).
 - `npm run lint` — ESLint v9 flat config over `src/`.
 - `npm run generate` — `tsx src/cli.ts generate` against `./terminal.yml`.
-- `npm run demo` — rebuild + regenerate desktop/mobile README heroes (animated and static), the 20-theme gallery, and block catalog (CI verifies the committed SVGs match the regen).
+- `npm run demo` — rebuild + regenerate desktop/mobile README heroes (animated and static), the curated 20-theme WCAG-AAA gallery, and block catalog (CI verifies the committed SVGs match the regen).
 - `npm run demo:regen` — just the regen step (skips the rebuild). CI uses this after `build` to save ~9s.
 - `node dist/cli.js generate --config terminal.yml --output terminal.svg [--static] [--minify] [--watch] [--no-cache | --refresh-cache | --frozen-cache | --cache-mode <normal|refresh|frozen|off>] [--strict] [--timings] [--explain]` — built CLI surface.
 - Node ≥ 22 (the CI workflow pins `22.22.3` so a Node patch bump can't silently change the SVG byte output).

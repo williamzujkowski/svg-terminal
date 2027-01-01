@@ -14,7 +14,7 @@
 import { writeFileSync, watch as fsWatch } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { generate, generateStatic, getBlock, inspectCache, listBlocks, loadConfig, mergeConfig, setStrictBlockConfig } from './index.js';
-import { themes } from './themes/index.js';
+import { getOklchThemeMeta, listThemes } from './themes/index.js';
 import { ConfigError, BlockConfigError } from './core/errors.js';
 import { formatModeTag, formatZodType, humanAge, isZodOptional, minifySvg, parseFlags, resolveCacheMode, scrubSecrets } from './core/cli-helpers.js';
 
@@ -335,8 +335,18 @@ blocks:
     }
 
     case 'themes': {
-      console.log('Available themes:');
-      for (const name of Object.keys(themes)) {
+      const darkOnly = args.includes('--dark');
+      const lightOnly = args.includes('--light');
+      const filterArg = args.slice(1).find(a => !a.startsWith('-'))?.toLowerCase();
+      const matched = listThemes().filter(slug => {
+        if (filterArg && !slug.toLowerCase().includes(filterArg)) return false;
+        const meta = getOklchThemeMeta(slug);
+        if (darkOnly && meta && !meta.isDark) return false;
+        if (lightOnly && meta && meta.isDark) return false;
+        return true;
+      });
+      console.log(`Available WCAG-AAA themes (${matched.length}):`);
+      for (const name of matched) {
         console.log(`  - ${name}`);
       }
       break;

@@ -707,9 +707,9 @@ describe('multi-line animated frames (#69)', () => {
 
   it('stacks rows at y = row * lineHeight (0, 25, 50)', () => {
     const svg = generateSvg(ml, makeConfig());
-    expect(svg).toContain('<text y="0" fill="#e4e4e4">r0</text>');
-    expect(svg).toContain('<text y="25" fill="#e4e4e4">r1</text>');
-    expect(svg).toContain('<text y="50" fill="#e4e4e4">r2</text>');
+    expect(svg).toContain('<text y="0" fill="#f8f8f2">r0</text>');
+    expect(svg).toContain('<text y="25" fill="#f8f8f2">r1</text>');
+    expect(svg).toContain('<text y="50" fill="#f8f8f2">r2</text>');
   });
 
   it('frame 0 group opacity="1", others "0" — SMIL-strip + reduced-motion fallback', () => {
@@ -755,7 +755,7 @@ describe('multi-line animated frames (#69)', () => {
     }];
     const svg = generateSvg(seq, makeConfig());
     // Row 0 plain (fill on <text>), row 1 styled (tspan, no <text> fill).
-    expect(svg).toContain('<text y="0" fill="#e4e4e4">plain</text>');
+    expect(svg).toContain('<text y="0" fill="#f8f8f2">plain</text>');
     expect(svg).toMatch(/<text y="25"><tspan fill="[^"]*">styled<\/tspan><\/text>/);
   });
 

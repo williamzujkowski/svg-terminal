@@ -49,10 +49,6 @@ collecting error info... 100%</desc>
   </style>
   <defs>
     
-    <pattern id="scanlines" patternUnits="userSpaceOnUse" width="1" height="2">
-      <rect width="1" height="1" fill="transparent"/>
-      <rect y="1" width="1" height="1" fill="rgba(255,255,255,0.02)"/>
-    </pattern>
     
     <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
@@ -73,37 +69,37 @@ collecting error info... 100%</desc>
     
     <rect x="0" y="0" width="640" height="482"
           rx="12" ry="12"
-          fill="#0a0e27"/>
+          fill="#282a36"/>
     
     <rect x="0" y="0" width="640" height="40"
           rx="12" ry="12"
-          fill="#151b2e"/>
+          fill="#353742"/>
     <rect x="0" y="16" width="640" height="16"
-          fill="#151b2e"/>
+          fill="#353742"/>
     <g id="window-controls">
-      <circle cx="14" cy="16" r="6" fill="#ff5f57" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
+      <circle cx="14" cy="16" r="6" fill="#ff5f56" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
       <circle cx="34" cy="16" r="6" fill="#ffbd2e" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
-      <circle cx="54" cy="16" r="6" fill="#28ca42" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
+      <circle cx="54" cy="16" r="6" fill="#27c93f" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
     </g>
     <text x="320" y="24.55"
           font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="13"
-          fill="#e0e6ed" text-anchor="middle">
+          fill="#f8f8f2" text-anchor="middle">
       kernel-panic
     </text>
     
     <rect x="0" y="40" width="640"
-          height="442" fill="#0a0e27"/>
+          height="442" fill="#282a36"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
         
     <g transform="translate(0, 0)">
       <defs><clipPath id="cmdrev-0"><rect x="109" y="-14" width="96" height="28"><animate attributeName="width" values="0;8;16;24;32;40;48;56;64;72;80;88;96" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" calcMode="discrete" begin="0ms" dur="1200ms" fill="freeze"/></rect></clipPath></defs>
-      <text class="tt fade-in" style="animation-delay: 0ms" fill="#00ff9f" textLength="109" lengthAdjust="spacingAndGlyphs">user@host:~$ </text>
-      <text class="tt" x="109" fill="#00ff9f" textLength="96" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-0)">dmesg | tail</text>
+      <text class="tt fade-in" style="animation-delay: 0ms" fill="#50fa7b" textLength="109" lengthAdjust="spacingAndGlyphs">user@host:~$ </text>
+      <text class="tt" x="109" fill="#50fa7b" textLength="96" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-0)">dmesg | tail</text>
       
     <rect x="109" y="-12" width="8" height="14"
-          fill="#00ff41" opacity="0">
+          fill="#f8f8f2" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="0ms" dur="10ms" fill="freeze"/>
       <animate attributeName="opacity" to="0" begin="1200ms" dur="10ms" fill="freeze"/>
       <animate attributeName="x" values="109;109;117;125;133;141;149;157;165;173;181;189;197" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" calcMode="discrete" begin="0ms" dur="1200ms" fill="freeze"/>
@@ -111,67 +107,67 @@ collecting error info... 100%</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#729fcf" font-weight="bold">:( </tspan></text>
+      <text class="tt"><tspan fill="#bd93f9" font-weight="bold">:( </tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt" fill="#e4e4e4"></text>
+      <text class="tt" fill="#f8f8f2"></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt"><tspan fill="#ffffff">Your terminal ran into a problem and needs to think things over.</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">Your terminal ran into a problem and needs to think things over.</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt" fill="#e4e4e4"></text>
+      <text class="tt" fill="#f8f8f2"></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt"><tspan fill="#e4e4e4">  Stop code:  </tspan><tspan fill="#8be9fd">CRITICAL_PROCESS_DIED</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  Stop code:  </tspan><tspan fill="#8be9fd">CRITICAL_PROCESS_DIED</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms">
-      <text class="tt"><tspan fill="#e4e4e4">  Process:    </tspan><tspan fill="#8be9fd">hopes_and_dreams.exe</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  Process:    </tspan><tspan fill="#8be9fd">hopes_and_dreams.exe</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">
-      <text class="tt" fill="#e4e4e4">  Started:    Monday 09:01</text>
+      <text class="tt" fill="#f8f8f2">  Started:    Monday 09:01</text>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms">
-      <text class="tt" fill="#e4e4e4">  Crashed:    Monday 09:02</text>
+      <text class="tt" fill="#f8f8f2">  Crashed:    Monday 09:02</text>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms">
-      <text class="tt" fill="#e4e4e4"></text>
+      <text class="tt" fill="#f8f8f2"></text>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms">
-      <text class="tt"><tspan fill="#ffffff">What you can try:</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">What you can try:</tspan></text>
     </g>
 
     <g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 2000ms">
-      <text class="tt" fill="#e4e4e4">  • Reduce coffee intake (not recommended)</text>
+      <text class="tt" fill="#f8f8f2">  • Reduce coffee intake (not recommended)</text>
     </g>
 
     <g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 2050ms">
-      <text class="tt"><tspan fill="#e4e4e4">  • Recompile with </tspan><tspan fill="#8be9fd">-O0</tspan><tspan fill="#e4e4e4"> and pray</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  • Recompile with </tspan><tspan fill="#8be9fd">-O0</tspan><tspan fill="#f8f8f2"> and pray</tspan></text>
     </g>
 
     <g transform="translate(0, 327.6)" class="fade-in" style="animation-delay: 2100ms">
-      <text class="tt"><tspan fill="#e4e4e4">  • </tspan><tspan fill="#50fa7b">git commit --all</tspan><tspan fill="#e4e4e4"> just in case</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  • </tspan><tspan fill="#50fa7b">git commit --all</tspan><tspan fill="#f8f8f2"> just in case</tspan></text>
     </g>
 
     <g transform="translate(0, 352.8)" class="fade-in" style="animation-delay: 2150ms">
-      <text class="tt" fill="#e4e4e4"></text>
+      <text class="tt" fill="#f8f8f2"></text>
     </g>
 
     <g transform="translate(0, 378)" class="fade-in" style="animation-delay: 2200ms">
-      <text class="tt"><tspan fill="#e4e4e4" opacity="0.6">  collecting error info... 100%</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">  collecting error info... 100%</tspan></text>
     </g>
       </g>
     </g>
     
-    <rect x="0" y="40" width="640" height="442" fill="url(#scanlines)" pointer-events="none" opacity="0.5" class="scanline-overlay"/>
+    
   </g>
 </svg>
