@@ -4,10 +4,12 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { wrapText } from '../core/box-generator.js';
+import { getMaxColumns } from '../core/defaults.js';
 
 const whoamiSchema = z.object({
   user: z.string().optional(),
-  /** UID, GID, and group memberships for the default 1-line `whoami -a` style. */
+  /** UID, GID, and group memberships for the default 1-line `id` style. */
   uid: z.number().int().nonnegative().optional(),
   gid: z.number().int().nonnegative().optional(),
   groups: z.array(z.string()).optional(),
@@ -20,27 +22,31 @@ const whoamiSchema = z.object({
 
 export const whoamiBlock: Block = {
   name: 'whoami',
-  description: 'Real `whoami -a` style (default) or existential bullets via `verbose: true`',
+  description: 'Real `id` style (default) or existential bullets via `verbose: true`',
   configSchema: whoamiSchema,
 
-  render(_context: BlockContext, config: Record<string, unknown>): BlockResult {
+  render(context: BlockContext, config: Record<string, unknown>): BlockResult {
     const user = (config['user'] as string) ?? 'dev';
-    const command = (config['command'] as string) ?? 'whoami';
     const verbose = (config['verbose'] as boolean) ?? false;
+    const command = (config['command'] as string) ?? (verbose ? 'whoami' : 'id');
 
     // Default rendering: terse 1-line `uid=N(name) gid=N(name) groups=...`
-    // — this is what real `whoami -a` (or `id` on Linux) outputs. Cheap to
-    // tell apart from finger/last-login/who at gallery-thumbnail size.
-    // Set `verbose: true` to get the previous multi-line existential bullets.
+    // — standard Linux `id` output. Easy to tell apart from finger/last-login/who
+    // at gallery-thumbnail size. Set `verbose: true` for existential bullets.
     if (!verbose) {
       const uid = (config['uid'] as number) ?? 1000;
       const gid = (config['gid'] as number) ?? 1000;
-      const groups = (config['groups'] as string[]) ?? [`${uid}(${user})`, '100(users)', '27(sudo)', '999(docker)'];
+      const groups = (config['groups'] as string[]) ?? [`${gid}(${user})`, '100(users)', '27(sudo)', '999(docker)'];
+      const fullLine = `uid=${uid}([[fg:green]]${user}[[/fg]]) gid=${gid}(${user}) groups=${groups.join(',')}`;
+      const maxCols = getMaxColumns(
+        context.config.window.width,
+        context.config.text.fontSize,
+        context.config.text.padding,
+      );
+      const styled = `[[dim]]uid=[[/dim]]${uid}([[fg:green]]${user}[[/fg]]) [[dim]]gid=[[/dim]]${gid}(${user}) [[dim]]groups=[[/dim]]${groups.join(',')}`;
       return {
         command,
-        lines: [
-          `uid=${uid}([[fg:green]]${user}[[/fg]]) gid=${gid}(${user}) groups=${groups.join(',')}`,
-        ],
+        lines: fullLine.length > maxCols - 2 ? wrapText(styled, Math.max(16, maxCols - 2)) : [styled],
       };
     }
 

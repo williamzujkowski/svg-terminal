@@ -6,6 +6,9 @@ import {
 } from '../index.js';
 import type { BlockContext } from '../../types.js';
 import { mergeConfig } from '../../core/config.js';
+import { stripMarkup } from '../../core/markup-parser.js';
+import { getDisplayWidth } from '../../core/box-generator.js';
+import { DEFAULT_FORTUNES } from '../fortune.js';
 
 const context: BlockContext = {
   now: new Date('2026-02-18T12:00:00-05:00'),
@@ -404,13 +407,16 @@ describe('v0.7 animated blocks', () => {
   const animated = ['heartbeat', 'spinning-gear', 'blinking-eyes', 'countdown'];
 
   for (const name of animated) {
-    it(`${name}: returns an animation payload with the static fallback set to frame 0`, async () => {
+    it(`${name}: returns an animation payload with expected static fallback`, async () => {
       const block = getBlock(name)!;
       expect(block).toBeDefined();
       const result = await block.render(context, {});
       expect(result.animation).toBeDefined();
       expect(result.animation!.frames.length).toBeGreaterThan(1);
-      expect(result.lines).toEqual(result.animation!.frames[0]);
+      const expectedStatic = result.animation!.loop === false
+        ? result.animation!.frames[result.animation!.frames.length - 1]
+        : result.animation!.frames[0];
+      expect(result.lines).toEqual(expectedStatic);
     });
   }
 
@@ -565,13 +571,13 @@ describe('visual blocks', () => {
     const block = getBlock('cowsay')!;
     const result = await block.render(context, { say: 'hello there friend how are you today', width: 12 });
     expect(result.lines.some(l => l.includes('(oo)'))).toBe(true);
-    expect(result.lines[0]).toMatch(/^ _+$/);
+    expect(stripMarkup(result.lines[0]!)).toMatch(/^ _+$/);
   });
 
   it('cowsay handles a single short line', async () => {
     const block = getBlock('cowsay')!;
     const result = await block.render(context, { say: 'hi' });
-    expect(result.lines.some(l => l.includes('< hi'))).toBe(true);
+    expect(result.lines.some(l => stripMarkup(l).includes('< hi'))).toBe(true);
   });
 });
 
@@ -638,5 +644,131 @@ describe('retro & videogame blocks', () => {
     expect(result.lines.some(l => l.includes('West of House'))).toBe(true);
     expect(result.lines.some(l => l.includes('WELCOME TO ZORK'))).toBe(true);
     expect(result.lines.some(l => l.includes('EXITS: NORTH | EAST | SOUTHWEST'))).toBe(true);
+    expect(result.lines.join('\n')).not.toContain('[[bg:white]]');
+    expect(result.lines.join('\n')).not.toContain('[[fg:black]]');
+  });
+});
+
+describe('52-block audit regressions', () => {
+  it('htop dims empty bar track and aligns headers/rows with triple bracket safe bars', async () => {
+    const result = await getBlock('htop')!.render(context, { cpu: 50, mem: 25 });
+    expect(result.lines[0]).toContain('[[fg:green]]');
+    expect(result.lines[0]).toContain('[[dim]]');
+    expect(stripMarkup(result.lines[0]!)).toContain('CPU[');
+    expect(stripMarkup(result.lines[0]!)).toContain('50.0%');
+    expect(stripMarkup(result.lines[3]!)).toContain('PID   USER');
+  });
+
+  it('progress-bar static fallback shows the completed 100% frame', async () => {
+    const result = await getBlock('progress-bar')!.render(context, {});
+    expect(result.animation!.loop).toBe(false);
+    expect(result.lines).toEqual(result.animation!.frames[result.animation!.frames.length - 1]);
+    expect(stripMarkup(result.lines[0]!)).toContain('100%');
+  });
+
+  it('matrix-rain excludes brackets from rain pool and uses single-cell katakana', async () => {
+    const result = await getBlock('matrix-rain')!.render(context, { rows: 6, cols: 30 });
+    for (let i = 0; i < 6; i++) {
+      const plain = stripMarkup(result.lines[i]!);
+      expect(plain).not.toContain('[');
+      expect(plain).not.toContain(']');
+      expect(getDisplayWidth(plain)).toBe(30);
+    }
+  });
+
+  it('bbs-login uses configured baud in CONNECT line', async () => {
+    const result = await getBlock('bbs-login')!.render(context, { baud: 14400 });
+    expect(stripMarkup(result.lines[0]!)).toBe('CONNECT 14400/ARQ/V.32');
+  });
+
+  it('fortune has no duplicate entries and rejects empty fortunes array', () => {
+    const normalized = DEFAULT_FORTUNES.map(f => f.replace(/[.,]/g, '').toLowerCase());
+    expect(new Set(normalized).size).toBe(DEFAULT_FORTUNES.length);
+    const parsed = getBlock('fortune')!.configSchema.safeParse({ fortunes: [] });
+    expect(parsed.success).toBe(false);
+  });
+
+  it('quote omits dangling em-dash when fallbackAuthor is empty', async () => {
+    const ctx: BlockContext = {
+      ...context,
+      useCache: async () => null,
+    };
+    const result = await getBlock('quote')!.render(ctx, { fallback: 'Ship it.' });
+    expect(result.fallback).toBe(true);
+    expect(result.lines.join('\n')).not.toContain('— ');
+  });
+
+  it('sparkline rejects min > max', () => {
+    const parsed = getBlock('sparkline')!.configSchema.safeParse({ min: 10, max: 5 });
+    expect(parsed.success).toBe(false);
+  });
+
+  it('uptime pluralizes 1 day / 1 user and uses UTC time', async () => {
+    const utcCtx: BlockContext = { ...context, now: new Date('2026-02-18T08:05:06Z') };
+    const singular = await getBlock('uptime')!.render(utcCtx, { days: 1, users: 1 });
+    const plain = stripMarkup(singular.lines[0]!);
+    expect(plain).toContain('08:05:06');
+    expect(plain).toContain('1 day,');
+    expect(plain).toContain('1 user,');
+    const plural = await getBlock('uptime')!.render(utcCtx, { days: 2, users: 3 });
+    expect(stripMarkup(plural.lines[0]!)).toContain('2 days,');
+    expect(stripMarkup(plural.lines[0]!)).toContain('3 users,');
+  });
+
+  it('whoami defaults to id command and uses gid in default groups', async () => {
+    const result = await getBlock('whoami')!.render(context, { user: 'ada', uid: 1001, gid: 1002 });
+    expect(result.command).toBe('id');
+    expect(stripMarkup(result.lines[0]!)).toContain('groups=1002(ada)');
+  });
+
+  it('finger shows green inbox zero when mail is 0', async () => {
+    const result = await getBlock('finger')!.render(context, { mail: 0 });
+    const mailLine = result.lines.find(l => l.includes('New mail:'))!;
+    expect(mailLine).toContain('[[fg:green]]0[[/fg]]');
+    expect(mailLine).toContain('inbox zero');
+  });
+
+  it('retro-arcade leaves no trailing pellet behind Pac-Man in frames 2-3', async () => {
+    const result = await getBlock('retro-arcade')!.render(context, {});
+    for (const idx of [2, 3]) {
+      const action = stripMarkup(result.animation!.frames[idx]![4]!);
+      const pacIdx = action.indexOf(idx === 2 ? 'ᗧ' : 'O');
+      expect(action.slice(2, pacIdx)).not.toContain('·');
+    }
+  });
+
+  it('rpg-battle respects narrow mobile viewport width without forcing 68 columns', async () => {
+    const mobileCtx: BlockContext = {
+      ...context,
+      config: mergeConfig({ window: { width: 360 }, blocks: [] }),
+    };
+    const result = await getBlock('rpg-battle')!.render(mobileCtx, {});
+    const topBorder = result.lines.find(l => l.startsWith('┌'))!;
+    expect(getDisplayWidth(topBorder)).toBeLessThan(68);
+  });
+
+  it('national-day wraps long text cleanly inside box width', async () => {
+    const result = await getBlock('national-day')!.render(context, {
+      width: 28,
+      days: [{ name: 'International Extraordinarily Long Celebration Day', desc: 'Celebrate everywhere with friends.', emoji: '🎉' }],
+    });
+    for (const line of result.lines) {
+      expect(getDisplayWidth(line)).toBe(28);
+    }
+    expect(stripMarkup(result.lines.join('\n'))).toContain('Celebration');
+  });
+
+  it('motd routes weather through context.useCache and sets fallback true on failure', async () => {
+    let called = false;
+    const ctx: BlockContext = {
+      ...context,
+      useCache: async () => {
+        called = true;
+        return null;
+      },
+    };
+    const result = await getBlock('motd')!.render(ctx, { weather: { location: 'Harrisburg' } });
+    expect(called).toBe(true);
+    expect(result.fallback).toBe(true);
   });
 });

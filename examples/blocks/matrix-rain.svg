@@ -2,12 +2,12 @@
   role="img" aria-label="Animated terminal showing: ./neo.sh">
   <title>Animated terminal showing: ./neo.sh</title>
   <desc>user@host:~$ ./neo.sh
-;[オオヲ-ク(4セテイ]4\ウワ3イキ3ホヘエツオウ)[ユユ6ユ+[ヨチ+ウ9オマメ9&lt;ヒウケタトウヒラ[*サ
-ミシルイマイミ}カ]ム]ミ5マヒ[ハツ7ナエ&lt;4&lt;1ツ4ヤ2メトハオナスエ{タ}テホ9ア;((ト)オメリケ3メヌ
-4ケラネ}25ラ&gt;[/ツフ2\{4リ&lt;ウシヌヒ{ウネムユレリエイ[リヘラツ[ネシメ5フテ|=ナキヌシ4ヲ/)オト
-ヘメヤヌホオニ7メヤス4{マケホツ[ラ|イ6スヘ*レアニ1120ハ6/0モミス9ヤ\スタコチラヤカレ6ハタヌノリ
-ア]/ヲサヘスヤ]ワマ{5|ヨラ2ミヲラノホクンチ6ハ7カ/=9トシ61コ:レ53オヨトエウ=ミワモ4)ヤ&lt;ナヲ
-メオエ53}テソンコネタタホク&gt;(エ:&lt;+[ヤシル[レハ4ア/&lt;テヌマチイア3[セタ{4フモ5ヤハシセチ;ハン8
+ﾏｼﾘｲﾎｲﾏ}ｶ;ﾐ;ﾏ4ﾎﾋ;ﾉﾁ5ﾄｴ-2-0ﾁ3ﾓ1ﾑﾃﾉｵﾄｼｳ{ﾀ}ﾂﾍ7ｱ&gt;((ﾄ)ｵﾑﾗｹ1ﾑﾇ
+3ｹﾖﾇ}14ﾖ&lt;:/ﾁﾌ0\{3ﾗ-ｳｼﾆﾊ{ｳﾈﾐﾔﾙﾖｴｲ:ﾗﾌﾖﾁ;ﾈｻﾑ3ﾌﾃ|-ﾄｷﾆｻ3ｦ\)ｵﾃ
+ﾌﾑﾓﾆﾍｵﾅ6ﾑﾓｼ3{ﾎｸﾍﾁ;ﾖ|ｲ5ｽﾌ8ﾙｱﾆﾝﾝ1ﾝﾉ4/ﾝﾒﾏｽ8ﾓ\ｽｿｺﾀﾖﾓｶﾙ5ﾉﾀﾆﾈﾗ
+ｱ;\ｦｻﾌｽﾓ;ﾛﾏ{4|ﾕﾖ1ﾏｦﾕﾈﾍｸﾜﾁ5ﾉ5ｶ/-7ﾃｼ5ﾝｺ&lt;ﾙ41ｵﾕﾄｴｳ+ﾏﾛﾒ2)ﾓ-ﾅｦ
+ﾑｵｴ32}ﾃｾﾜｹﾇﾀｿﾍｸ=(ｴ&lt;-9;ﾓｻﾘ:ﾙﾉ3ｱ/-ﾃﾇﾎﾁｲｱ2:ｽﾀ{3ﾋﾒ4ﾓﾉｼｽﾁ&gt;ﾉﾛ7
+ｺ8;ｴﾒﾔｶ\ﾃﾛ/ｦｳﾖﾔｲﾙﾎ-1ﾐｵﾒ0ﾈﾃ|ﾋ}5ﾖﾐ\ﾀｷﾏ8ｵｷｴ7:ｿﾉ+=5ﾊ\ｺﾐﾓｱ:ﾗｿ
 
 &gt; access granted.</desc>
   <style>
@@ -100,27 +100,27 @@
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#50fa7b">;[オオヲ-ク(4セテイ]4\ウワ3イキ3ホヘエツオウ)[ユユ6ユ+[ヨチ+ウ9オマメ9&lt;ヒウケタトウヒラ[*サ</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">ﾏｼ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾘｲﾎ</tspan><tspan fill="#50fa7b">ｲ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾏ</tspan><tspan fill="#50fa7b">}ｶ;ﾐ</tspan><tspan fill="#50fa7b" font-weight="bold">;</tspan><tspan fill="#50fa7b">ﾏ4ﾎ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾋ</tspan><tspan fill="#50fa7b">;ﾉ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾁ5</tspan><tspan fill="#50fa7b">ﾄｴ-</tspan><tspan fill="#50fa7b" font-weight="bold">2</tspan><tspan fill="#50fa7b">-</tspan><tspan fill="#50fa7b" font-weight="bold">0ﾁ</tspan><tspan fill="#50fa7b">3ﾓ1ﾑﾃﾉｵﾄｼｳ{</tspan><tspan fill="#50fa7b" font-weight="bold">ﾀ</tspan><tspan fill="#50fa7b">}</tspan><tspan fill="#50fa7b" font-weight="bold">ﾂ</tspan><tspan fill="#50fa7b">ﾍ7ｱ&gt;(</tspan><tspan fill="#50fa7b" font-weight="bold">(</tspan><tspan fill="#50fa7b">ﾄ)ｵ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾑ</tspan><tspan fill="#50fa7b">ﾗｹ1ﾑﾇ</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt"><tspan fill="#50fa7b">ミシルイマイミ}カ]ム]ミ5マヒ[ハツ7ナエ&lt;4&lt;1ツ4ヤ2メトハオナスエ{タ}テホ9ア;((ト)オメリケ3メヌ</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">3ｹ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾖﾇ}</tspan><tspan fill="#50fa7b">1</tspan><tspan fill="#50fa7b" opacity="0.6">4</tspan><tspan fill="#50fa7b">ﾖ&lt;</tspan><tspan fill="#50fa7b" font-weight="bold">:</tspan><tspan fill="#50fa7b">/</tspan><tspan fill="#50fa7b" opacity="0.6">ﾁ</tspan><tspan fill="#50fa7b">ﾌ0\</tspan><tspan fill="#50fa7b" opacity="0.6">{</tspan><tspan fill="#50fa7b">3ﾗ</tspan><tspan fill="#50fa7b" opacity="0.6">-ｳ</tspan><tspan fill="#50fa7b">ｼﾆﾊ</tspan><tspan fill="#50fa7b" opacity="0.6">{</tspan><tspan fill="#50fa7b">ｳ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾈﾐ</tspan><tspan fill="#50fa7b">ﾔﾙﾖｴｲ:ﾗﾌﾖ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾁ</tspan><tspan fill="#50fa7b">;</tspan><tspan fill="#50fa7b" opacity="0.6">ﾈ</tspan><tspan fill="#50fa7b">ｻ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾑ</tspan><tspan fill="#50fa7b">3ﾌﾃ|-</tspan><tspan fill="#50fa7b" opacity="0.6">ﾄ</tspan><tspan fill="#50fa7b" font-weight="bold">ｷﾆ</tspan><tspan fill="#50fa7b">ｻ</tspan><tspan fill="#50fa7b" opacity="0.6">3</tspan><tspan fill="#50fa7b">ｦ\)ｵ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾃ</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt"><tspan fill="#50fa7b">4ケラネ}25ラ&gt;[/ツフ2\{4リ&lt;ウシヌヒ{ウネムユレリエイ[リヘラツ[ネシメ5フテ|=ナキヌシ4ヲ/)オト</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">ﾌﾑ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾓﾆﾍ</tspan><tspan fill="#50fa7b">ｵ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾅ</tspan><tspan fill="#50fa7b">6ﾑ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾓ</tspan><tspan fill="#50fa7b" font-weight="bold">ｼ</tspan><tspan fill="#50fa7b" opacity="0.6">3</tspan><tspan fill="#50fa7b">{ﾎｸ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾍ</tspan><tspan fill="#50fa7b">ﾁ;</tspan><tspan fill="#50fa7b" opacity="0.6">ﾖ|</tspan><tspan fill="#50fa7b">ｲ5ｽ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾌ</tspan><tspan fill="#50fa7b" font-weight="bold">8</tspan><tspan fill="#50fa7b" opacity="0.6">ﾙｱ</tspan><tspan fill="#50fa7b">ﾆﾝﾝ1ﾝﾉ4/ﾝ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾒ</tspan><tspan fill="#50fa7b">ﾏ</tspan><tspan fill="#50fa7b" opacity="0.6">ｽ</tspan><tspan fill="#50fa7b">8</tspan><tspan fill="#50fa7b" opacity="0.6">ﾓ</tspan><tspan fill="#50fa7b">\ｽｿｺ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾀ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾖﾓｶ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾙ</tspan><tspan fill="#50fa7b" opacity="0.6">5</tspan><tspan fill="#50fa7b" font-weight="bold">ﾉ</tspan><tspan fill="#50fa7b">ﾀﾆﾈ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾗ</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt"><tspan fill="#50fa7b">ヘメヤヌホオニ7メヤス4{マケホツ[ラ|イ6スヘ*レアニ1120ハ6/0モミス9ヤ\スタコチラヤカレ6ハタヌノリ</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">ｱ;</tspan><tspan fill="#50fa7b" opacity="0.6">\ｦｻ</tspan><tspan fill="#50fa7b">ﾌ</tspan><tspan fill="#50fa7b" opacity="0.6">ｽ</tspan><tspan fill="#50fa7b">ﾓ;</tspan><tspan fill="#50fa7b" opacity="0.6">ﾛﾏ{</tspan><tspan fill="#50fa7b">4|ﾕ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾖ</tspan><tspan fill="#50fa7b">1ﾏ</tspan><tspan fill="#50fa7b" opacity="0.6">ｦﾕ</tspan><tspan fill="#50fa7b">ﾈ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾍｸ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾜﾁ5ﾉ</tspan><tspan fill="#50fa7b">5ｶ/-7ﾃｼ5ﾝ</tspan><tspan fill="#50fa7b" opacity="0.6">ｺ</tspan><tspan fill="#50fa7b">&lt;</tspan><tspan fill="#50fa7b" opacity="0.6">ﾙ</tspan><tspan fill="#50fa7b">4</tspan><tspan fill="#50fa7b" opacity="0.6">1</tspan><tspan fill="#50fa7b" font-weight="bold">ｵﾕ</tspan><tspan fill="#50fa7b">ﾄｴ</tspan><tspan fill="#50fa7b" opacity="0.6">ｳ+ﾏﾛﾒ2)</tspan><tspan fill="#50fa7b">ﾓ-ﾅ</tspan><tspan fill="#50fa7b" opacity="0.6">ｦ</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt"><tspan fill="#50fa7b">ア]/ヲサヘスヤ]ワマ{5|ヨラ2ミヲラノホクンチ6ハ7カ/=9トシ61コ:レ53オヨトエウ=ミワモ4)ヤ&lt;ナヲ</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">ﾑｵ</tspan><tspan fill="#50fa7b" opacity="0.6">ｴ32</tspan><tspan fill="#50fa7b">}</tspan><tspan fill="#50fa7b" opacity="0.6">ﾃ</tspan><tspan fill="#50fa7b">ｾﾜ</tspan><tspan fill="#50fa7b" opacity="0.6">ｹﾇﾀ</tspan><tspan fill="#50fa7b">ｿﾍｸ</tspan><tspan fill="#50fa7b" opacity="0.6">=</tspan><tspan fill="#50fa7b" font-weight="bold">(</tspan><tspan fill="#50fa7b">ｴ</tspan><tspan fill="#50fa7b" opacity="0.6">&lt;-</tspan><tspan fill="#50fa7b">9</tspan><tspan fill="#50fa7b" opacity="0.6">;ﾓｻﾘ:ﾙ</tspan><tspan fill="#50fa7b">ﾉ3</tspan><tspan fill="#50fa7b" font-weight="bold">ｱ/</tspan><tspan fill="#50fa7b">-</tspan><tspan fill="#50fa7b" font-weight="bold">ﾃ</tspan><tspan fill="#50fa7b">ﾇﾎ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾁ</tspan><tspan fill="#50fa7b" opacity="0.6">ｲ</tspan><tspan fill="#50fa7b">ｱ</tspan><tspan fill="#50fa7b" opacity="0.6">2</tspan><tspan fill="#50fa7b">:</tspan><tspan fill="#50fa7b" opacity="0.6">ｽﾀ{</tspan><tspan fill="#50fa7b">3ﾋ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾒ4ﾓﾉｼｽﾁ</tspan><tspan fill="#50fa7b" font-weight="bold">&gt;</tspan><tspan fill="#50fa7b">ﾉﾛ</tspan><tspan fill="#50fa7b" opacity="0.6">7</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms">
-      <text class="tt"><tspan fill="#50fa7b">メオエ53}テソンコネタタホク&gt;(エ:&lt;+[ヤシル[レハ4ア/&lt;テヌマチイア3[セタ{4フモ5ヤハシセチ;ハン8</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">ｺ8</tspan><tspan fill="#50fa7b" opacity="0.6">;ｴﾒ</tspan><tspan fill="#50fa7b">ﾔ</tspan><tspan fill="#50fa7b" opacity="0.6">ｶ</tspan><tspan fill="#50fa7b">\</tspan><tspan fill="#50fa7b" font-weight="bold">ﾃ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾛ/ｦ</tspan><tspan fill="#50fa7b">ｳ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾖ</tspan><tspan fill="#50fa7b">ﾔ</tspan><tspan fill="#50fa7b" opacity="0.6">ｲﾙ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾎ</tspan><tspan fill="#50fa7b" opacity="0.6">-1</tspan><tspan fill="#50fa7b" font-weight="bold">ﾐ</tspan><tspan fill="#50fa7b" opacity="0.6">ｵﾒ0ﾈﾃ|</tspan><tspan fill="#50fa7b">ﾋ}</tspan><tspan fill="#50fa7b" opacity="0.6">5ﾖ</tspan><tspan fill="#50fa7b" font-weight="bold">ﾐ</tspan><tspan fill="#50fa7b" opacity="0.6">\</tspan><tspan fill="#50fa7b">ﾀｷ</tspan><tspan fill="#50fa7b" opacity="0.6">ﾏ8</tspan><tspan fill="#50fa7b">ｵ</tspan><tspan fill="#50fa7b" opacity="0.6">ｷ</tspan><tspan fill="#50fa7b">ｴ</tspan><tspan fill="#50fa7b" opacity="0.6">7:ｿ</tspan><tspan fill="#50fa7b">ﾉ+</tspan><tspan fill="#50fa7b" opacity="0.6">=5ﾊ\ｺﾐﾓｱ</tspan><tspan fill="#50fa7b">:ﾗ</tspan><tspan fill="#50fa7b" opacity="0.6">ｿ</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">

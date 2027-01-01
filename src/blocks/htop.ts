@@ -59,18 +59,21 @@ export const htopBlock: Block = {
     const totalTasks = (config['tasks'] as number) ?? processes.length + 10;
     const loadStr = (config['load'] as string) ?? '0.42 0.37 0.31';
 
+    const cpuPct = `${cpuPercent.toFixed(1)}%`.padStart(5);
+    const memPct = `${memPercent.toFixed(1)}%`.padStart(5);
+
     const lines: string[] = [
-      `  [[fg:cyan]]CPU[[/fg]][${colorBar(cpuBar, 'green')}  [[fg:white]]${cpuPercent.toFixed(1)}%[[/fg]]]   [[fg:yellow]]Tasks:[[/fg]] ${totalTasks}, [[fg:green]]${runningCount} running[[/fg]]`,
-      `  [[fg:cyan]]Mem[[/fg]][${colorBar(memBar, 'blue')}  [[fg:white]]${memPercent.toFixed(1)}%[[/fg]]]   [[fg:yellow]]Load:[[/fg]] ${loadStr}`,
+      `  [[bold]][[fg:cyan]]CPU[[/fg]][[/bold]][${colorBar(cpuBar, 'green')}  [[bold]]${cpuPct}[[/bold]]]   [[fg:yellow]]Tasks:[[/fg]] ${totalTasks}, [[fg:green]]${runningCount} running[[/fg]]`,
+      `  [[bold]][[fg:cyan]]Mem[[/fg]][[/bold]][${colorBar(memBar, 'blue')}  [[bold]]${memPct}[[/bold]]]   [[fg:yellow]]Load:[[/fg]] ${loadStr}`,
       '',
-      `  [[fg:cyan]]PID[[/fg]]  [[fg:cyan]]USER[[/fg]]     [[fg:cyan]]S[[/fg]] [[fg:cyan]]CPU%[[/fg]] [[fg:cyan]]MEM%[[/fg]]  [[fg:cyan]]Command[[/fg]]`,
+      `  [[bold]][[fg:cyan]]PID   [[/fg]][[fg:cyan]]USER    [[/fg]] [[fg:cyan]]S[[/fg]] [[fg:cyan]] CPU%[[/fg]] [[fg:cyan]] MEM%[[/fg]]  [[fg:cyan]]Command[[/fg]][[/bold]]`,
     ];
 
     for (const proc of processes) {
       const state = proc.state ?? 'S';
       const stateColor = state === 'R' ? 'green' : 'yellow';
       lines.push(
-        ` [[fg:white]]${proc.pid.padEnd(6)}[[/fg]] [[fg:green]]${proc.user.padEnd(8)}[[/fg]] [[fg:${stateColor}]]${state}[[/fg]] ${proc.cpu.padStart(5)} ${proc.mem.padStart(5)}  [[fg:white]]${proc.command}[[/fg]]`,
+        `  ${proc.pid.padEnd(6)}${proc.user.padEnd(8)} [[fg:${stateColor}]]${state}[[/fg]] ${proc.cpu.padStart(5)} ${proc.mem.padStart(5)}  ${proc.command}`,
       );
     }
 
@@ -84,11 +87,15 @@ export const htopBlock: Block = {
 };
 
 function makeBar(percent: number): string {
-  const filled = Math.round(percent / 5);
+  const filled = Math.round(Math.max(0, Math.min(100, percent)) / 5);
   const empty = 20 - filled;
   return '█'.repeat(filled) + '░'.repeat(empty);
 }
 
 function colorBar(bar: string, color: string): string {
-  return `[[fg:${color}]]${bar}[[/fg]]`;
+  const splitIdx = bar.indexOf('░');
+  if (splitIdx === -1) return `[[fg:${color}]]${bar}[[/fg]]`;
+  const filled = bar.slice(0, splitIdx);
+  const empty = bar.slice(splitIdx);
+  return `${filled ? `[[fg:${color}]]${filled}[[/fg]]` : ''}[[dim]]${empty}[[/dim]]`;
 }

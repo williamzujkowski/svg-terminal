@@ -2,9 +2,9 @@
   role="img" aria-label="Animated terminal showing: zork">
   <title>Animated terminal showing: zork</title>
   <desc>user@host:~$ zork
-West of House                              Score: 10/100      Moves: 4
-You are standing in an open field west of a white house, with a boarded
-front door. There is a small mailbox here.
+West of House                                 Score: 10/100  Moves: 4
+You are standing in an open field west of a white house, with a
+boarded front door. There is a small mailbox here.
 
 &gt; open small mailbox
 Opening the small mailbox reveals a leaflet.
@@ -103,19 +103,19 @@ Opening the small mailbox reveals a leaflet.
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#282a36" font-weight="bold"> West of House                              Score: 10/100      Moves: 4 </tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd" font-weight="bold">West of House                                 Score: 10/100  Moves: 4</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">────────────────────────────────────────────────────────────────────────</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">───────────────────────────────────────────────────────────────────────</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt" fill="#f8f8f2"> You are standing in an open field west of a white house, with a boarded</text>
+      <text class="tt" fill="#f8f8f2"> You are standing in an open field west of a white house, with a</text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt" fill="#f8f8f2"> front door. There is a small mailbox here.</text>
+      <text class="tt" fill="#f8f8f2"> boarded front door. There is a small mailbox here.</text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">

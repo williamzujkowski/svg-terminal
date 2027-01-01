@@ -6,6 +6,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { getDisplayWidth, padToWidth } from '../core/box-generator.js';
 
 const tocSchema = z.object({
   title: z.string().optional(),
@@ -15,14 +16,14 @@ const tocSchema = z.object({
 }).strict();
 
 /**
- * GitHub-flavored anchor slug: lower, strip non-anchor punctuation, then
- * each whitespace char becomes its own dash (GH does NOT collapse runs —
- * "Foo & Bar" → "foo--bar" because the ampersand drop leaves two spaces).
+ * GitHub-flavored anchor slug: lower, strip non-anchor punctuation (Unicode-safe
+ * so letters/numbers in other scripts survive), then replace each whitespace
+ * char with a dash (GH does NOT collapse runs: "Foo & Bar" -> "foo--bar").
  */
 function slugify(title: string): string {
   return title
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
     .trim()
     .replace(/\s/g, '-');
 }
@@ -44,9 +45,12 @@ export const tocBlock: Block = {
     ];
     const command = (config['command'] as string) ?? 'cat TOC.md';
 
+    const labelWidth = Math.max(...sections.map(s => getDisplayWidth(s)));
     const lines: string[] = [`[[fg:${color}]][[bold]]${title}[[/bold]][[/fg]]`, ''];
     for (const s of sections) {
-      lines.push(`  • ${s}  [[dim]]→ #${slugify(s)}[[/dim]]`);
+      const slug = slugify(s);
+      const anchor = slug ? `  [[dim]]→ #${slug}[[/dim]]` : '';
+      lines.push(`  [[fg:${color}]]•[[/fg]] ${padToWidth(s, labelWidth)}${anchor}`);
     }
 
     return {

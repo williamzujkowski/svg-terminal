@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { getDisplayWidth, padToWidth } from '../core/box-generator.js';
 
 interface LoginEntry {
   user?: string;
@@ -32,19 +33,22 @@ export const lastLoginBlock: Block = {
 
   render(_context: BlockContext, config: Record<string, unknown>): BlockResult {
     const user = (config['user'] as string) ?? 'dev';
-    const command = (config['command'] as string) ?? 'last -n 4';
     const entries = (config['entries'] as LoginEntry[]) ?? [
       { tty: 'pts/0', when: 'Tue  03:47 - still logged in', note: 'debugging sleep.c' },
       { tty: 'pts/1', when: 'Mon  23:12 - 23:13  (00:01)', note: 'oops wrong button' },
       { tty: 'pts/0', when: 'Mon  14:33 - 14:34  (00:01)', note: 'left slack open' },
       { tty: 'pts/0', when: 'Fri  09:00 - still logged in', note: 'actually working?' },
     ];
+    const command = (config['command'] as string) ?? `last -n ${entries.length}`;
 
+    const userWidth = Math.max(8, ...entries.map(e => getDisplayWidth(e.user ?? user)));
+    const ttyWidth = Math.max(5, ...entries.map(e => getDisplayWidth(e.tty ?? 'pts/0')));
     const lines = entries.map(e => {
-      const u = (e.user ?? user).padEnd(8);
-      const tty = (e.tty ?? 'pts/0').padEnd(7);
+      const u = `[[bold]][[fg:cyan]]${padToWidth(e.user ?? user, userWidth)}[[/fg]][[/bold]]`;
+      const tty = `[[dim]]${padToWidth(e.tty ?? 'pts/0', ttyWidth)}[[/dim]]`;
+      const when = e.when.replace('still logged in', '[[fg:green]]still logged in[[/fg]]');
       const note = e.note ? `   [[dim]](${e.note})[[/dim]]` : '';
-      return `${u} ${tty} ${e.when}${note}`;
+      return `${u}  ${tty}  ${when}${note}`;
     });
 
     return { command, lines };

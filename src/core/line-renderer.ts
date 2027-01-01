@@ -249,10 +249,18 @@ function generateAnimatedOutputLine(
   const cycleMs = Math.round(n * frameDurMs);
   const iter = loop ? 'infinite' : '1';
   const height = Math.max(1, ...frames.map(f => f.length));
-  // animation shorthand for frame i: <name> <duration> <timing> <delay> <iter>.
-  // Per-frame delay positions each frame's visible window into its slot.
-  const animFor = (i: number): string =>
-    `animation: frame-cycle-${n} ${cycleMs}ms linear ${Math.round(i * frameDurMs)}ms ${iter}`;
+  // For loop=false one-shot animations (progress-bar, countdown, dice-roll),
+  // hold the final frame at opacity 1 via frame-hold-end + forwards fill-mode
+  // instead of snapping back to frame 0 when the single cycle finishes.
+  const animFor = (i: number): string => {
+    const delayMs = Math.round(i * frameDurMs);
+    if (!loop && i === n - 1) {
+      return `animation: frame-hold-end 10ms linear ${delayMs}ms 1 forwards`;
+    }
+    return `animation: frame-cycle-${n} ${cycleMs}ms linear ${delayMs}ms ${iter}${loop ? '' : ' forwards'}`;
+  };
+  const staticOpacity = (i: number): string =>
+    loop ? (i === 0 ? '1' : '0') : '0';
   // Resolve one row to its { fill attr, escaped/styled content } — markup is
   // resolved per ROW so a multi-line frame can style each line independently (#69).
   const renderRow = (row: string): { fill: string; content: string } => {
@@ -273,7 +281,7 @@ function generateAnimatedOutputLine(
     // #69 byte-identical merge gate, so existing snapshots + demos don't move.
     body = frames.map((frame, i) => {
       const { fill, content } = renderRow(frame[0] ?? '');
-      return `<text class="tt frame-cycle-${n}"${fill} opacity="${i === 0 ? '1' : '0'}" style="${animFor(i)}">${content}</text>`;
+      return `<text class="tt frame-cycle-${n}"${fill} opacity="${staticOpacity(i)}" style="${animFor(i)}">${content}</text>`;
     }).join('');
   } else {
     // Multi-row frames (#69): wrap each frame's H rows in a <g class="frame-cycle-N">
@@ -289,7 +297,7 @@ function generateAnimatedOutputLine(
         const { fill, content } = renderRow(frame[r] ?? '');
         rows.push(`<text y="${roundCoord(r * lineHeight)}"${fill}>${content}</text>`);
       }
-      return `<g class="tt frame-cycle-${n}" opacity="${i === 0 ? '1' : '0'}" style="${animFor(i)}">${rows.join('')}</g>`;
+      return `<g class="tt frame-cycle-${n}" opacity="${staticOpacity(i)}" style="${animFor(i)}">${rows.join('')}</g>`;
     }).join('');
   }
 

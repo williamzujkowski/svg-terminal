@@ -33,16 +33,20 @@ export const fingerBlock: Block = {
       'debugger of broken dreams',
     ];
 
+    const mailLine = mail === 0
+      ? `[[fg:green]]0[[/fg]] [[dim]](inbox zero)[[/dim]]`
+      : `[[fg:red]]${mail}[[/fg]] [[dim]](unread since 2019)[[/dim]]`;
+
     return {
       command,
       lines: [
-        `Login:     ${user}`,
-        `Directory: ${directory}`,
-        `Shell:     ${shell}`,
-        `Last login: ${lastLogin}`,
-        `New mail:  [[fg:red]]${mail}[[/fg]] [[dim]](unread since 2019)[[/dim]]`,
+        `[[dim]]Login:      [[/dim]]${user}`,
+        `[[dim]]Directory:  [[/dim]]${directory}`,
+        `[[dim]]Shell:      [[/dim]]${shell}`,
+        `[[dim]]Last login: [[/dim]]${lastLogin}`,
+        `[[dim]]New mail:   [[/dim]]${mailLine}`,
         '',
-        'Plan:',
+        '[[dim]]Plan:[[/dim]]',
         ...plan.map(p => `  • ${p}`),
       ],
     };

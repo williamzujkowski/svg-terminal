@@ -10,7 +10,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createDoubleBox } from '../core/box-generator.js';
+import { createBox, wrapText } from '../core/box-generator.js';
 import { fetchJson } from '../core/http.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 import { hashConfig } from '../core/cache.js';
@@ -19,7 +19,7 @@ import { DEFAULT_FORTUNES } from './fortune.js';
 const quoteSchema = z.object({
   fallback: z.string().optional(),
   fallbackAuthor: z.string().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -51,53 +51,43 @@ export const quoteBlock: Block = {
 
     let quote: string;
     let author: string;
-    const isFallback = !data;
-    if (data) {
-      quote = data.quote;
-      author = data.author;
-    } else if (userFallback) {
+    const isFallback = !data?.quote?.trim();
+    if (data?.quote?.trim()) {
+      quote = data.quote.trim();
+      author = (data.author ?? '').trim();
+    } else if (userFallback?.trim()) {
       // User-provided fallback wins outright.
-      quote = userFallback;
-      author = userFallbackAuthor ?? '';
+      quote = userFallback.trim();
+      author = (userFallbackAuthor ?? '').trim();
     } else {
       // Rotate through fortune's DEFAULT_FORTUNES pool by day so a frozen
       // cache or repeated network failure doesn't show the same string
-      // forever. The pool entries already encode "quote — Author" inline
-      // (e.g. "Talk is cheap. Show me the code. — Linus Torvalds").
+      // forever. The pool entries already encode "quote — Author" inline.
       const idx = Math.floor(context.now.getTime() / 86400000) % DEFAULT_FORTUNES.length;
       const entry = DEFAULT_FORTUNES[idx] ?? DEFAULT_FORTUNES[0]!;
       const m = /^(.*?)\s*—\s*(.+)$/.exec(entry);
       if (m) { quote = m[1]!; author = m[2]!; }
-      else   { quote = entry; author = 'Unknown'; }
+      else   { quote = entry; author = ''; }
     }
 
-    // Wrap long quotes manually for box display
-    const maxLineWidth = width - 6; // account for box borders + padding
-    const words = quote.split(' ');
-    const quoteLines: string[] = [];
-    let currentLine = '';
-
-    for (const word of words) {
-      if (currentLine.length + word.length + 1 > maxLineWidth) {
-        quoteLines.push(currentLine);
-        currentLine = word;
-      } else {
-        currentLine = currentLine ? `${currentLine} ${word}` : word;
-      }
-    }
-    if (currentLine) quoteLines.push(currentLine);
+    const innerWidth = Math.max(8, width - 6);
+    const quoteLines = wrapText(`"${quote}"`, innerWidth).map((l, i) =>
+      `[[fg:green]]${i === 0 ? l : ` ${l}`}[[/fg]]`,
+    );
 
     const lines = [
       '',
-      ...quoteLines.map((l, i) => i === 0 ? `[[fg:green]]"${l}` : `[[fg:green]] ${l}`),
+      ...quoteLines,
+      ...(author ? [`[[dim]]  — ${author}[[/dim]]`] : []),
+      '',
     ];
-    // Close the color tag on the last quote line
-    const lastIdx = lines.length - 1;
-    lines[lastIdx] = `${lines[lastIdx]}"[[/fg]]`;
-    lines.push(`[[fg:comment]]  — ${author}[[/fg]]`);
-    lines.push('');
 
-    const box = createDoubleBox(lines, width);
+    const box = createBox({
+      style: 'double',
+      width,
+      lines,
+      wrap: true,
+    });
     return {
       command: (config['command'] as string) ?? 'fortune',
       lines: box.split('\n'),

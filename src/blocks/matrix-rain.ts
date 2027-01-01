@@ -5,6 +5,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { getMaxColumns } from '../core/defaults.js';
 
 const matrixRainSchema = z.object({
   rows: z.number().int().min(1).max(40).optional(),
@@ -13,12 +14,13 @@ const matrixRainSchema = z.object({
   command: z.string().optional(),
 }).strict();
 
-const KATAKANA = 'ヲアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン';
+// Half-width katakana so every glyph occupies exactly 1 monospace cell.
+const KATAKANA = 'ｦｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ';
 const DIGITS = '0123456789';
-const SYMBOLS = '*+-=<>:;[](){}/\\|';
+const SYMBOLS = '*+-=<>:;(){}/\\|';
 const POOL = (KATAKANA + DIGITS + SYMBOLS).split('');
 
-/** Deterministic PRNG seeded by date+row so output is stable per day. */
+/** Deterministic PRNG seeded by date so output is stable per day. */
 function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
@@ -38,18 +40,40 @@ export const matrixRainBlock: Block = {
   render(context: BlockContext, config: Record<string, unknown>): BlockResult {
     const command = (config['command'] as string) ?? './neo.sh';
     const rows = (config['rows'] as number) ?? 6;
-    const cols = (config['cols'] as number) ?? 56;
+    const maxCols = getMaxColumns(
+      context.config.window.width,
+      context.config.text.fontSize,
+      context.config.text.padding,
+    );
+    const defaultCols = Math.min(56, Math.max(16, maxCols - 2));
+    const cols = (config['cols'] as number) ?? defaultCols;
     const message = (config['message'] as string) ?? 'access granted.';
 
     const dayOfYear = Math.floor(context.now.getTime() / 86400000);
     const rand = mulberry32(dayOfYear);
 
+    // Column depths give a subtle cascading rain feel with dim/normal/bold runs.
+    const colHead: number[] = Array.from({ length: cols }, () => Math.floor(rand() * (rows + 2)));
+
     const lines: string[] = [];
+    type RainStyle = 'dim' | 'norm' | 'bold';
     for (let r = 0; r < rows; r++) {
       let row = '';
+      let activeTag: RainStyle | null = null;
+      const closeTag = (t: RainStyle | null) => (t === 'dim' ? '[[/dim]]' : t === 'bold' ? '[[/bold]]' : '');
       for (let c = 0; c < cols; c++) {
-        row += POOL[Math.floor(rand() * POOL.length)] ?? ' ';
+        const ch = POOL[Math.floor(rand() * POOL.length)] ?? ' ';
+        const head = colHead[c] ?? 0;
+        const nextTag: RainStyle = r === head ? 'bold' : r > head ? 'dim' : 'norm';
+        if (nextTag !== activeTag) {
+          row += closeTag(activeTag);
+          if (nextTag === 'dim') row += '[[dim]]';
+          else if (nextTag === 'bold') row += '[[bold]]';
+          activeTag = nextTag;
+        }
+        row += ch;
       }
+      row += closeTag(activeTag);
       lines.push(`[[fg:green]]${row}[[/fg]]`);
     }
     lines.push('');

@@ -15,7 +15,7 @@ const countdownSchema = z.object({
 
 export const countdownBlock: Block = {
   name: 'countdown',
-  description: 'T-minus N..0..go! launch stinger',
+  description: 'T-minus N..1..go! launch stinger',
   configSchema: countdownSchema,
 
   render(_context: BlockContext, config: Record<string, unknown>): BlockResult {
@@ -27,13 +27,13 @@ export const countdownBlock: Block = {
 
     const frames: string[][] = [];
     for (let n = from; n >= 1; n--) {
-      frames.push([`[[fg:${color}]]T-${String(n).padStart(2)}...[[/fg]]`]);
+      frames.push([`[[fg:${color}]]T-${String(n).padStart(2, '0')}...[[/fg]]`]);
     }
     frames.push([`[[fg:green]][[bold]]${go}[[/bold]][[/fg]]`]);
 
     return {
       command,
-      lines: frames[0]!,
+      lines: frames[frames.length - 1]!,
       animation: { frames, fps, loop: false }, // play once, then freeze on GO
     };
   },

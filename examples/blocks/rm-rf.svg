@@ -4,11 +4,11 @@
   <desc>user@host:~$ sudo rm -rf / --no-preserve-root
 rm: WARNING: recursively removing root filesystem
 
-removed /etc                ✓
-removed /usr/bin            ✓
-removed /home               ✓  (you are still reading this how)
-removed /var/log            ✓
-removed /dev/sanity      ✓  (no such file)
+removed /etc              ✓
+removed /usr/bin          ✓
+removed /home             ✓  (you are still reading this how)
+removed /var/log          ✓
+removed /dev/sanity       ✗  (no such file)
 
 System integrity: 0%
 Hint: update your résumé before the next standup.</desc>
@@ -102,7 +102,7 @@ Hint: update your résumé before the next standup.</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#ff5555">rm: WARNING: recursively removing root filesystem</tspan></text>
+      <text class="tt"><tspan fill="#ff5555">rm: </tspan><tspan fill="#ff5555" font-weight="bold">WARNING:</tspan><tspan fill="#ff5555"> recursively removing root filesystem</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
@@ -110,23 +110,23 @@ Hint: update your résumé before the next standup.</desc>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt" fill="#f8f8f2">  removed /etc                ✓</text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">removed</tspan><tspan fill="#f8f8f2"> /etc              </tspan><tspan fill="#50fa7b">✓</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt" fill="#f8f8f2">  removed /usr/bin            ✓</text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">removed</tspan><tspan fill="#f8f8f2"> /usr/bin          </tspan><tspan fill="#50fa7b">✓</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt"><tspan fill="#f8f8f2">  removed /home               ✓  </tspan><tspan fill="#f8f8f2" opacity="0.6">(you are still reading this how)</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">removed</tspan><tspan fill="#f8f8f2"> /home             </tspan><tspan fill="#50fa7b">✓</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">(you are still reading this how)</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms">
-      <text class="tt" fill="#f8f8f2">  removed /var/log            ✓</text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">removed</tspan><tspan fill="#f8f8f2"> /var/log          </tspan><tspan fill="#50fa7b">✓</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">
-      <text class="tt"><tspan fill="#f8f8f2">  removed </tspan><tspan fill="#f1fa8c">/dev/sanity</tspan><tspan fill="#f8f8f2">      ✓  </tspan><tspan fill="#f8f8f2" opacity="0.6">(no such file)</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">removed</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f1fa8c">/dev/sanity</tspan><tspan fill="#f8f8f2">       </tspan><tspan fill="#ff5555">✗</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">(no such file)</tspan></text>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms">
@@ -134,7 +134,7 @@ Hint: update your résumé before the next standup.</desc>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms">
-      <text class="tt"><tspan fill="#ff5555">System integrity: 0%</tspan></text>
+      <text class="tt"><tspan fill="#ff5555" font-weight="bold">System integrity: 0%</tspan></text>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms">

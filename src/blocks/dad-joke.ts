@@ -4,7 +4,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createDoubleBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 
 interface Joke {
@@ -20,8 +20,8 @@ const jokeSchema = z.object({
 }).strict();
 
 const dadJokeSchema = z.object({
-  jokes: z.array(jokeSchema).optional(),
-  width: z.number().positive().optional(),
+  jokes: z.array(jokeSchema).min(1).optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -32,22 +32,22 @@ export const dadJokeBlock: Block = {
   configSchema: dadJokeSchema,
 
   render(context: BlockContext, config: Record<string, unknown>): BlockResult {
+    const command = (config['command'] as string) ?? './dad-joke --random --format=fancy';
     const jokes = (config['jokes'] as Joke[]) ?? [
       { q: 'Why do programmers prefer dark mode?', a: 'Because light attracts bugs!', category: 'classic' },
     ];
     const width = resolveBoxWidth(config['width'] as number | undefined, context);
 
-    // Rotate based on day
-    const dayOfYear = Math.floor(
-      (context.now.getTime() - new Date(context.now.getFullYear(), 0, 0).getTime()) / 86400000,
-    );
+    // Rotate based on UTC day of year for CI determinism across timezones.
+    const startOfYearUtc = Date.UTC(context.now.getUTCFullYear(), 0, 0);
+    const dayOfYear = Math.floor((context.now.getTime() - startOfYearUtc) / 86400000);
     const joke = jokes[dayOfYear % jokes.length] ?? jokes[0];
     if (!joke) {
-      return { command: './dad-joke', lines: ['No jokes configured!'] };
+      return { command, lines: ['No jokes configured!'] };
     }
 
     const category = (joke.category ?? 'classic').toUpperCase();
-    const dateStr = context.now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const dateStr = context.now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
     const lines: string[] = [
       '',
@@ -58,9 +58,15 @@ export const dadJokeBlock: Block = {
       '',
     ];
 
-    const box = createDoubleBox(lines, width, [1]);
+    const box = createBox({
+      style: 'double',
+      width,
+      lines,
+      separatorAfter: [1],
+      wrap: true,
+    });
     return {
-      command: (config['command'] as string) ?? './dad-joke --random --format=fancy',
+      command,
       lines: box.split('\n'),
       typing: 'slow',
       pause: 'long',

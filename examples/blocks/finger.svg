@@ -2,11 +2,11 @@
   role="img" aria-label="Animated terminal showing: finger dev">
   <title>Animated terminal showing: finger dev</title>
   <desc>user@host:~$ finger dev
-Login:     dev
-Directory: /home/dev
-Shell:     /bin/bash (and vim, and screaming)
+Login:      dev
+Directory:  /home/dev
+Shell:      /bin/bash (and vim, and screaming)
 Last login: 2 minutes ago, from keyboard
-New mail:  842 (unread since 2019)
+New mail:   842 (unread since 2019)
 
 Plan:
 • too many tabs open
@@ -102,23 +102,23 @@ Plan:
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt" fill="#f8f8f2">Login:     dev</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">Login:      </tspan><tspan fill="#f8f8f2">dev</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt" fill="#f8f8f2">Directory: /home/dev</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">Directory:  </tspan><tspan fill="#f8f8f2">/home/dev</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt" fill="#f8f8f2">Shell:     /bin/bash (and vim, and screaming)</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">Shell:      </tspan><tspan fill="#f8f8f2">/bin/bash (and vim, and screaming)</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt" fill="#f8f8f2">Last login: 2 minutes ago, from keyboard</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">Last login: </tspan><tspan fill="#f8f8f2">2 minutes ago, from keyboard</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt"><tspan fill="#f8f8f2">New mail:  </tspan><tspan fill="#ff5555">842</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2" opacity="0.6">(unread since 2019)</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">New mail:   </tspan><tspan fill="#ff5555">842</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2" opacity="0.6">(unread since 2019)</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms">
@@ -126,7 +126,7 @@ Plan:
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">
-      <text class="tt" fill="#f8f8f2">Plan:</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">Plan:</tspan></text>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms">

@@ -12,6 +12,8 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { getDisplayWidth, padToWidth } from '../core/box-generator.js';
+import { getMaxColumns } from '../core/defaults.js';
 import { fetchJson, githubAuthHeaders } from '../core/http.js';
 import { hashConfig } from '../core/cache.js';
 
@@ -25,8 +27,8 @@ const githubLanguagesSchema = z.object({
   orgs: z.array(z.string().min(1)).max(10).optional(),
   exclude: z.array(z.string().min(1)).optional(),
   fallback: z.array(z.object({
-    name: z.string(),
-    percent: z.number(),
+    name: z.string().min(1),
+    percent: z.number().min(0).max(100),
   })).optional(),
 }).strict();
 
@@ -186,14 +188,14 @@ function renderSlices(slices: LanguageSlice[], barWidth: number): string[] {
   if (slices.length === 0) {
     return ['[[fg:yellow]]github-languages: no language data available[[/fg]]'];
   }
-  const nameWidth = Math.max(...slices.map((s) => s.name.length));
+  const nameWidth = Math.max(...slices.map((s) => getDisplayWidth(s.name)));
   return slices.map((slice, i) => {
     const color = ROW_COLORS[i % ROW_COLORS.length];
     const filled = Math.max(0, Math.min(barWidth, Math.round((slice.percent / 100) * barWidth)));
     const empty = barWidth - filled;
     const filledBar = filled > 0 ? `[[fg:${color}]]${'█'.repeat(filled)}[[/fg]]` : '';
     const emptyBar = empty > 0 ? `[[dim]]${'░'.repeat(empty)}[[/dim]]` : '';
-    const namePadded = slice.name.padEnd(nameWidth, ' ');
+    const namePadded = padToWidth(slice.name, nameWidth);
     const pctPadded = `${slice.percent}%`.padStart(4, ' ');
     return `[[fg:${color}]]${namePadded}[[/fg]]  ${filledBar}${emptyBar} ${pctPadded}`;
   });
@@ -209,7 +211,7 @@ export const githubLanguagesBlock: Block = {
   async render(context: BlockContext, config: Record<string, unknown>): Promise<BlockResult> {
     const username = (config['username'] as string | undefined) ?? '';
     const top = (config['top'] as number | undefined) ?? 5;
-    const barWidth = (config['barWidth'] as number | undefined) ?? 20;
+    const requestedBarWidth = (config['barWidth'] as number | undefined) ?? 20;
     const excludeForks = (config['excludeForks'] as boolean | undefined) ?? true;
     const mode = (config['mode'] as 'bytes' | 'repos' | undefined) ?? 'bytes';
     const orgs = (config['orgs'] as string[] | undefined) ?? [];
@@ -217,14 +219,25 @@ export const githubLanguagesBlock: Block = {
     const userFallback = config['fallback'] as LanguageSlice[] | undefined;
     const timeout = context.config.fetchTimeout;
 
+    const maxCols = getMaxColumns(
+      context.config.window.width,
+      context.config.text.fontSize,
+      context.config.text.padding,
+    );
+    const clampBar = (slices: LanguageSlice[]): number => {
+      const longestName = slices.length > 0 ? Math.max(...slices.map(s => getDisplayWidth(s.name))) : 10;
+      const available = maxCols - longestName - 9; // 2 spaces + 1 space + 4 pct + 2 margin
+      return Math.max(5, Math.min(requestedBarWidth, available));
+    };
+
     const fallbackSlices = (userFallback && userFallback.length > 0
       ? userFallback
       : STATIC_FALLBACK).slice(0, top);
 
     if (!username) {
       return {
-        command: (config['command'] as string) ?? 'gh api users/???/repos --jq "[.[].language] | group_by(.) | ..."',
-        lines: renderSlices(fallbackSlices, barWidth),
+        command: (config['command'] as string) ?? 'gh langs --top ' + top,
+        lines: renderSlices(fallbackSlices, clampBar(fallbackSlices)),
         typing: 'fast',
         pause: 'medium',
         fallback: true,
@@ -256,8 +269,8 @@ export const githubLanguagesBlock: Block = {
     const usedFallback = !(fetched && fetched.length > 0);
 
     return {
-      command: (config['command'] as string) ?? `gh api users/${username}/repos --jq '[.[].language] | group_by(.) | map({k: .[0], n: length})'`,
-      lines: renderSlices(slices, barWidth),
+      command: (config['command'] as string) ?? `gh api users/${username}/repos --langs`,
+      lines: renderSlices(slices, clampBar(slices)),
       typing: 'fast',
       pause: 'medium',
       fallback: usedFallback,

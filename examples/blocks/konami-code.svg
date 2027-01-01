@@ -3,11 +3,11 @@
   <title>Animated terminal showing: ./inject-cheat.sh</title>
   <desc>user@host:~$ ./inject-cheat.sh
 
-[ ↑ ] [ ↑ ] [ ↓ ] [ ↓ ] [ ← ] [ → ] [ ← ] [ → ] [ B ] [ A ] [ START ]
+[↑] [↑] [↓] [↓] [←] [→] [←] [→] [B] [A] [START]
 
 ★ CHEAT CODE VERIFIED: 30 LIVES GRANTED // GOD MODE: ACTIVE ★
 
-STATUS: [UNTOUCHABLE]    WEAPON: [SPREAD GUN]    AMMO: [ ∞ ]
+STATUS: [UNTOUCHABLE]   WEAPON: [SPREAD GUN]   AMMO: [ ∞ ]
 LIVES:  ♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥ (30/30)
 </desc>
   <style>
@@ -104,14 +104,14 @@ LIVES:  ♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥ ♥♥♥�
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#50fa7b" font-weight="bold">[ ↑ ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ ↑ ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ ↓ ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ ↓ ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ ← ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ → ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ ← ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ → ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ B ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ A ]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[ START ]</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#50fa7b" font-weight="bold">[↑]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[↑]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[↓]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[↓]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[←]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[→]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[←]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[→]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[B]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[A]</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">[START]</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
       <text class="tt" fill="#f8f8f2"></text>
     </g>
 <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M19.88 7.7V-6.02Q19.88 -6.02 19.88 -6.02H576.52Q576.52 -6.02 576.52 -6.02V7.7M22.12 7.7V-3.78Q22.12 -3.78 22.12 -3.78H574.28Q574.28 -3.78 574.28 -3.78V7.7"/></g>
-<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M19.88 -17.5V7.7M576.52 -17.5V7.7M22.12 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="50.4" lengthAdjust="spacingAndGlyphs">      </tspan><tspan x="50.4" fill="#50fa7b" textLength="512.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">★ CHEAT CODE VERIFIED: 30 LIVES GRANTED // GOD MODE: ACTIVE ★</tspan><tspan x="562.8" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan></text></g>
+<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M19.88 -17.5V7.7M576.52 -17.5V7.7M22.12 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="33.6" lengthAdjust="spacingAndGlyphs">    </tspan><tspan x="33.6" fill="#50fa7b" textLength="512.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">★ CHEAT CODE VERIFIED: 30 LIVES GRANTED // GOD MODE: ACTIVE ★</tspan><tspan x="546" fill="#f8f8f2" textLength="33.6" lengthAdjust="spacingAndGlyphs">    </tspan></text></g>
 <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M19.88 -17.5V-3.78Q19.88 -3.78 19.88 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M22.12 -17.5V-6.02Q22.12 -6.02 22.12 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">
@@ -119,11 +119,11 @@ LIVES:  ♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥ ♥♥♥�
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms">
-      <text class="tt"><tspan fill="#f8f8f2">  STATUS: </tspan><tspan fill="#8be9fd" font-weight="bold">[UNTOUCHABLE]</tspan><tspan fill="#f8f8f2">    WEAPON: </tspan><tspan fill="#f1fa8c" font-weight="bold">[SPREAD GUN]</tspan><tspan fill="#f8f8f2">    AMMO: </tspan><tspan fill="#ff79c6">[ ∞ ]</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">STATUS:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd" font-weight="bold">[UNTOUCHABLE]</tspan><tspan fill="#f8f8f2">   </tspan><tspan fill="#f8f8f2" opacity="0.6">WEAPON:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f1fa8c" font-weight="bold">[SPREAD GUN]</tspan><tspan fill="#f8f8f2">   </tspan><tspan fill="#f8f8f2" opacity="0.6">AMMO:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff79c6">[ ∞ ]</tspan></text>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms">
-      <text class="tt"><tspan fill="#f8f8f2">  LIVES:  </tspan><tspan fill="#ff5555">♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥</tspan><tspan fill="#f8f8f2"> (30/30)</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">LIVES:</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#ff5555">♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥ ♥♥♥♥♥♥♥♥♥♥</tspan><tspan fill="#f8f8f2"> (30/30)</tspan></text>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms">

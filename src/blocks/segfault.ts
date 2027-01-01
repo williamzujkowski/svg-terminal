@@ -16,23 +16,23 @@ export const segfaultBlock: Block = {
   configSchema: segfaultSchema,
 
   render(_context: BlockContext, config: Record<string, unknown>): BlockResult {
-    const command = (config['command'] as string) ?? './a.out';
     const program = (config['program'] as string) ?? 'a.out';
+    const command = (config['command'] as string) ?? `./${program}`;
     return {
       command,
       lines: [
-        `[[fg:red]]Segmentation fault (core dumped)[[/fg]]  [[dim]](${program})[[/dim]]`,
+        `[[bold]][[fg:red]]Segmentation fault (core dumped)[[/fg]][[/bold]]  [[dim]](${program})[[/dim]]`,
         '',
-        '  fault address:  [[fg:cyan]]0xDEADBEEF[[/fg]]',
-        '  rip:            [[fg:cyan]]0xCAFEBABE[[/fg]]',
-        '  rsp:            [[fg:red]]CORRUPTED[[/fg]]',
+        '  [[dim]]fault address:[[/dim]]  [[fg:cyan]]0xDEADBEEF[[/fg]]',
+        '  [[dim]]rip:[[/dim]]            [[fg:cyan]]0xCAFEBABE[[/fg]]',
+        '  [[dim]]rsp:[[/dim]]            [[fg:red]]CORRUPTED[[/fg]]',
         '',
-        '[[fg:yellow]]backtrace:[[/fg]]',
-        '  #0  0x4141414141 in [[fg:cyan]]main[[/fg]] ()',
-        '  #1  0x4242424242 in [[fg:cyan]]definitely_not_a_bug[[/fg]] ()',
-        '  #2  0x???        in [[fg:red]]<corrupted>[[/fg]]',
+        '[[bold]][[fg:yellow]]backtrace:[[/fg]][[/bold]]',
+        '  [[dim]]#0  0x4141414141 in[[/dim]] [[fg:cyan]]main[[/fg]] ()',
+        '  [[dim]]#1  0x4242424242 in[[/dim]] [[fg:cyan]]definitely_not_a_bug[[/fg]] ()',
+        '  [[dim]]#2  0x???        in[[/dim]] [[fg:red]]<corrupted>[[/fg]]',
         '',
-        '[[dim]]  Tip: it was a null pointer. it is always a null pointer.[[/dim]]',
+        '[[dim]]  Tip: It is always a null pointer.[[/dim]]',
       ],
     };
   },

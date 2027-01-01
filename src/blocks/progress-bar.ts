@@ -33,13 +33,14 @@ export const progressBarBlock: Block = {
       const pct = Math.round((i / (steps - 1)) * 100);
       const filled = Math.round((i / (steps - 1)) * width);
       const empty = width - filled;
-      const bar = `[[fg:${color}]]${'█'.repeat(filled)}[[/fg]]${'░'.repeat(empty)}`;
-      frames.push([`${label}  [${bar}] ${String(pct).padStart(3)}%`]);
+      const filledPart = filled > 0 ? `[[fg:${color}]]${'█'.repeat(filled)}[[/fg]]` : '';
+      const emptyPart = empty > 0 ? `[[dim]]${'░'.repeat(empty)}[[/dim]]` : '';
+      frames.push([`${label}  [${filledPart}${emptyPart}] [[bold]]${String(pct).padStart(3)}%[[/bold]]`]);
     }
 
     return {
       command,
-      lines: frames[0]!,
+      lines: frames[frames.length - 1]!,
       animation: { frames, fps, loop: false },
     };
   },

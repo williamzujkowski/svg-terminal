@@ -944,3 +944,35 @@ describe('SVG snapshots', () => {
       .toMatchFileSnapshot('./__snapshots__/svg/static-markup.svg');
   });
 });
+
+describe('one-shot frames animation (loop: false)', () => {
+  it('emits frame-hold-end and forwards fill mode on the final frame', () => {
+    const seq: Sequence[] = [
+      {
+        type: 'output',
+        content: 'done',
+        frames: [['step 1'], ['step 2'], ['done']],
+        framesFps: 2,
+        framesLoop: false,
+      },
+    ];
+    const svg = generateSvg(seq, makeConfig());
+    expect(svg).toContain('@keyframes frame-hold-end');
+    expect(svg).toContain('frame-hold-end');
+    expect(svg).toContain('forwards');
+  });
+
+  it('does not emit frame-hold-end when all frame sequences loop', () => {
+    const seq: Sequence[] = [
+      {
+        type: 'output',
+        content: 'tick',
+        frames: [['tick'], ['tock']],
+        framesFps: 2,
+        framesLoop: true,
+      },
+    ];
+    const svg = generateSvg(seq, makeConfig());
+    expect(svg).not.toContain('@keyframes frame-hold-end');
+  });
+});

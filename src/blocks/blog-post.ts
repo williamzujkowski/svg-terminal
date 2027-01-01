@@ -4,13 +4,13 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createRoundedBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 
 const blogPostSchema = z.object({
   title: z.string().optional(),
   url: z.string().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -25,11 +25,17 @@ export const blogPostBlock: Block = {
     const url = (config['url'] as string) ?? '';
     const width = resolveBoxWidth(config['width'] as number | undefined, context);
 
-    const lines: string[] = ['', '📝 LATEST FROM THE BLOG', '', title];
-    if (url) lines.push('', `🔗 ${url}`);
+    const lines: string[] = ['', '[[bold]][[fg:cyan]]📝 LATEST FROM THE BLOG[[/fg]][[/bold]]', '', `[[bold]]${title}[[/bold]]`];
+    if (url) lines.push('', `[[dim]]🔗 ${url}[[/dim]]`);
     lines.push('');
 
-    const box = createRoundedBox(lines, width);
+    const box = createBox({
+      style: 'rounded',
+      width,
+      lines,
+      separatorAfter: [1],
+      wrap: true,
+    });
     return {
       command: (config['command'] as string) ?? 'curl -s blog/feed.xml | grep -m1 title',
       lines: box.split('\n'),

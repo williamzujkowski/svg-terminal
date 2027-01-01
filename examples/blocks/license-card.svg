@@ -1,8 +1,8 @@
-<svg width="640" height="255" viewBox="0 0 640 255" xmlns="http://www.w3.org/2000/svg"
+<svg width="640" height="305" viewBox="0 0 640 305" xmlns="http://www.w3.org/2000/svg"
   role="img" aria-label="Animated terminal showing: cat LICENSE">
   <title>Animated terminal showing: cat LICENSE</title>
   <desc>user@host:~$ cat LICENSE
-License:   MIT
+LICENSE: MIT
 Copyright: © 2026 You</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
@@ -48,13 +48,13 @@ Copyright: © 2026 You</desc>
       </feMerge>
     </filter>
     <clipPath id="terminalViewport">
-      <rect x="0" y="40" width="640" height="215"/>
+      <rect x="0" y="40" width="640" height="265"/>
     </clipPath>
   </defs>
 
   <g filter="url(#shadow)">
     
-    <rect x="0" y="0" width="640" height="255"
+    <rect x="0" y="0" width="640" height="305"
           rx="12" ry="12"
           fill="#282a36"/>
     
@@ -75,7 +75,7 @@ Copyright: © 2026 You</desc>
     </text>
     
     <rect x="0" y="40" width="640"
-          height="215" fill="#282a36"/>
+          height="265" fill="#282a36"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
@@ -94,10 +94,12 @@ Copyright: © 2026 You</desc>
     </g>
 <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 7.7V-0.7Q4.2 -4.9 8.4 -4.9H571.2Q575.4 -4.9 575.4 -0.7V7.7"/></g>
 <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="67.2" lengthAdjust="spacingAndGlyphs">License:</tspan><tspan x="84" fill="#f8f8f2" textLength="495.6" lengthAdjust="spacingAndGlyphs">   MIT                                                     </tspan></text></g>
-<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="84" lengthAdjust="spacingAndGlyphs">Copyright:</tspan><tspan x="100.8" fill="#f8f8f2" textLength="478.8" lengthAdjust="spacingAndGlyphs"> © 2026 You                                              </tspan></text></g>
+<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="100.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">LICENSE: MIT</tspan><tspan x="117.6" fill="#f8f8f2" textLength="462" lengthAdjust="spacingAndGlyphs">                                                       </tspan></text></g>
+<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7M4.2 -4.9H575.4"/></g>
 <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V-9.1Q4.2 -4.9 8.4 -4.9H571.2Q575.4 -4.9 575.4 -9.1V-17.5"/></g>
+<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#f8f8f2" textLength="84" lengthAdjust="spacingAndGlyphs" opacity="0.6">Copyright:</tspan><tspan x="100.8" fill="#f8f8f2" textLength="478.8" lengthAdjust="spacingAndGlyphs"> © 2026 You                                              </tspan></text></g>
+<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1100ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1150ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M4.2 -17.5V-9.1Q4.2 -4.9 8.4 -4.9H571.2Q575.4 -4.9 575.4 -9.1V-17.5"/></g>
       </g>
     </g>
     

@@ -100,11 +100,11 @@ Su Mo Tu We Th Fr Sa
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 800ms">
-      <text class="tt"><tspan fill="#8be9fd">May 2026</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">      </tspan><tspan fill="#8be9fd" font-weight="bold">May 2026</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 850ms">
-      <text class="tt" fill="#f8f8f2">Su Mo Tu We Th Fr Sa</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">Su Mo Tu We Th Fr Sa</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms">

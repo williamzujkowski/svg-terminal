@@ -4,11 +4,11 @@
   <desc>user@host:~$ atdt 555-0123
 CONNECT 9600/ARQ/V.32
 
-_______ _    _ ____  ____  _____
-|__   __| |  | |  _ \|  _ \/ ____|
-| |  | |  | | |_) | |_) | (___
-| |  | |__| |  __/|  _ &lt; \___ \
-|_|   \____/|_|   |_| \_\____/
+____  ____  ____
+| __ )| __ )/ ___|
+|  _ \|  _ \\___ \
+| |_) | |_) |___) |
+|____/|____/|____/
 
 Welcome to TWA-BBS, 9600 baud.
 No new mail. 1 user online.
@@ -104,7 +104,7 @@ login: _</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 2100ms">
-      <text class="tt" fill="#f8f8f2">CONNECT 9600/ARQ/V.32</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">CONNECT 9600/ARQ/V.32</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 2150ms">
@@ -112,23 +112,23 @@ login: _</desc>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 2200ms">
-      <text class="tt"><tspan fill="#8be9fd">   _______ _    _ ____  ____  _____</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">  ____  ____  ____</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 2250ms">
-      <text class="tt"><tspan fill="#8be9fd">  |__   __| |  | |  _ \|  _ \/ ____|</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd"> | __ )| __ )/ ___|</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 2300ms">
-      <text class="tt"><tspan fill="#8be9fd">     | |  | |  | | |_) | |_) | (___</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd"> |  _ \|  _ \\___ \</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 2350ms">
-      <text class="tt"><tspan fill="#8be9fd">     | |  | |__| |  __/|  _ &lt; \___ \</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd"> | |_) | |_) |___) |</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 2400ms">
-      <text class="tt"><tspan fill="#8be9fd">     |_|   \____/|_|   |_| \_\____/</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd"> |____/|____/|____/</tspan></text>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 2450ms">

@@ -91,6 +91,14 @@ export function parseMarkup(
       spans.push({ text: text.slice(pos, openStart), ...currentStyle });
     }
 
+    // Handle literal '[' immediately before a markup tag (e.g. `[[[fg:green]]`):
+    // emit the outer '[' as plain text and advance by 1 so the tag parses cleanly.
+    if (text[openStart + 2] === '[') {
+      spans.push({ text: '[', ...currentStyle });
+      pos = openStart + 1;
+      continue;
+    }
+
     const openEnd = text.indexOf(']]', openStart);
     if (openEnd === -1) {
       // Unclosed tag — treat rest as plain text
@@ -166,5 +174,5 @@ export function hasMarkup(text: string): boolean {
  */
 export function stripMarkup(text: string): string {
   if (!text) return '';
-  return text.replace(/\[\[[^\]]{1,256}\]\]/g, '');
+  return text.replace(/\[\[(?!\[)[^\]]{1,256}\]\]/g, '');
 }

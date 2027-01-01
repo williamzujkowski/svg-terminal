@@ -38,8 +38,11 @@ export const asciiCalendarBlock: Block = {
       ? (firstDow + 6) % 7  // shift Mon=0
       : firstDow;
 
-    const header = weekStart === 'mon' ? 'Mo Tu We Th Fr Sa Su' : 'Su Mo Tu We Th Fr Sa';
-    const title = `[[fg:cyan]]${MONTH_NAMES[month]} ${year}[[/fg]]`;
+    const headerText = weekStart === 'mon' ? 'Mo Tu We Th Fr Sa Su' : 'Su Mo Tu We Th Fr Sa';
+    const rawTitle = `${MONTH_NAMES[month]} ${year}`;
+    const padLeft = Math.max(0, Math.floor((headerText.length - rawTitle.length) / 2));
+    const title = `${' '.repeat(padLeft)}[[bold]][[fg:cyan]]${rawTitle}[[/fg]][[/bold]]`;
+    const header = `[[dim]]${headerText}[[/dim]]`;
 
     const cells: string[] = [];
     for (let i = 0; i < startOffset; i++) cells.push('  '); // blank

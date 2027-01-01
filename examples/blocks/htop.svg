@@ -2,13 +2,13 @@
   role="img" aria-label="Animated terminal showing: htop --sort-key=PERCENT_CPU">
   <title>Animated terminal showing: htop --sort-key=PERCENT_CPU</title>
   <desc>user@host:~$ htop --sort-key=PERCENT_CPU
-CPU████████████████░░░░  80.5%]   Tasks: 13, 1 running
-Mem██████████░░░░░░░░░░  50.0%]   Load: 0.42 0.37 0.31
+CPU[████████████████░░░░  80.5%]   Tasks: 13, 1 running
+Mem[██████████░░░░░░░░░░  50.0%]   Load: 0.42 0.37 0.31
 
-PID  USER     S CPU% MEM%  Command
-1337   dev      R  99.9   5.0  coding --premium
-2048   dev      S  42.0   3.7  family --priority=max
-4096   dev      S  15.2   2.1  security-scanner</desc>
+PID   USER     S  CPU%  MEM%  Command
+1337  dev      R  99.9   5.0  coding --premium
+2048  dev      S  42.0   3.7  family --priority=max
+4096  dev      S  15.2   2.1  security-scanner</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -99,11 +99,11 @@ PID  USER     S CPU% MEM%  Command
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 2100ms">
-      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">CPU</tspan><tspan fill="#f8f8f2">████████████████░░░░  </tspan><tspan fill="#f8f8f2">80.5%</tspan><tspan fill="#f8f8f2">]   </tspan><tspan fill="#f1fa8c">Tasks:</tspan><tspan fill="#f8f8f2"> 13, </tspan><tspan fill="#50fa7b">1 running</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">CPU</tspan><tspan fill="#f8f8f2">[</tspan><tspan fill="#50fa7b">████████████████</tspan><tspan fill="#f8f8f2" opacity="0.6">░░░░</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" font-weight="bold">80.5%</tspan><tspan fill="#f8f8f2">]   </tspan><tspan fill="#f1fa8c">Tasks:</tspan><tspan fill="#f8f8f2"> 13, </tspan><tspan fill="#50fa7b">1 running</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 2150ms">
-      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">Mem</tspan><tspan fill="#f8f8f2">██████████░░░░░░░░░░  </tspan><tspan fill="#f8f8f2">50.0%</tspan><tspan fill="#f8f8f2">]   </tspan><tspan fill="#f1fa8c">Load:</tspan><tspan fill="#f8f8f2"> 0.42 0.37 0.31</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">Mem</tspan><tspan fill="#f8f8f2">[</tspan><tspan fill="#bd93f9">██████████</tspan><tspan fill="#f8f8f2" opacity="0.6">░░░░░░░░░░</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" font-weight="bold">50.0%</tspan><tspan fill="#f8f8f2">]   </tspan><tspan fill="#f1fa8c">Load:</tspan><tspan fill="#f8f8f2"> 0.42 0.37 0.31</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 2200ms">
@@ -111,19 +111,19 @@ PID  USER     S CPU% MEM%  Command
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 2250ms">
-      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">PID</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">USER</tspan><tspan fill="#f8f8f2">     </tspan><tspan fill="#8be9fd">S</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd">CPU%</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd">MEM%</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">Command</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">PID   USER    </tspan><tspan fill="#f8f8f2" font-weight="bold"> </tspan><tspan fill="#8be9fd" font-weight="bold">S</tspan><tspan fill="#f8f8f2" font-weight="bold"> </tspan><tspan fill="#8be9fd" font-weight="bold"> CPU%</tspan><tspan fill="#f8f8f2" font-weight="bold"> </tspan><tspan fill="#8be9fd" font-weight="bold"> MEM%</tspan><tspan fill="#f8f8f2" font-weight="bold">  </tspan><tspan fill="#8be9fd" font-weight="bold">Command</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 2300ms">
-      <text class="tt"><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2">1337  </tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">dev     </tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">R</tspan><tspan fill="#f8f8f2">  99.9   5.0  </tspan><tspan fill="#f8f8f2">coding --premium</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  1337  dev      </tspan><tspan fill="#50fa7b">R</tspan><tspan fill="#f8f8f2">  99.9   5.0  coding --premium</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 2350ms">
-      <text class="tt"><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2">2048  </tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">dev     </tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f1fa8c">S</tspan><tspan fill="#f8f8f2">  42.0   3.7  </tspan><tspan fill="#f8f8f2">family --priority=max</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  2048  dev      </tspan><tspan fill="#f1fa8c">S</tspan><tspan fill="#f8f8f2">  42.0   3.7  family --priority=max</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 2400ms">
-      <text class="tt"><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2">4096  </tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">dev     </tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f1fa8c">S</tspan><tspan fill="#f8f8f2">  15.2   2.1  </tspan><tspan fill="#f8f8f2">security-scanner</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  4096  dev      </tspan><tspan fill="#f1fa8c">S</tspan><tspan fill="#f8f8f2">  15.2   2.1  security-scanner</tspan></text>
     </g>
       </g>
     </g>

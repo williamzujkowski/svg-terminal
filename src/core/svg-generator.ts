@@ -104,19 +104,25 @@ export function generateSvg(sequences: Sequence[], config: TerminalConfig): stri
   // because the "visible window" portion is 100/N % of the cycle. Decision
   // tree: nexus vote 100% approved Option D over C — see #69 ship notes.
   const frameCounts = new Set<number>();
+  let needsHoldEnd = false;
   for (const seq of sequences) {
     if (seq.type === 'output' && seq.frames && seq.frames.length > 1) {
       frameCounts.add(seq.frames.length);
+      if (seq.framesLoop === false) needsHoldEnd = true;
     }
   }
-  const frameCycleKeyframes = [...frameCounts].sort((a, b) => a - b).map(n => {
+  const frameCycleRules = [...frameCounts].sort((a, b) => a - b).map(n => {
     // For N frames, each is visible during [0, 100/N)% of its own cycle (its
     // delay phase shifts the cycle's start). At keyTime 100/N, opacity drops
     // to 0; stays 0 until 100% (next cycle starts). The 0.01% step gives
     // discrete (non-interpolated) switching.
     const slot = (100 / n).toFixed(4);
     return `    @keyframes frame-cycle-${n} { 0%, ${slot}% { opacity: 1; } ${(parseFloat(slot) + 0.01).toFixed(4)}%, 100% { opacity: 0; } }`;
-  }).join('\n');
+  });
+  if (needsHoldEnd) {
+    frameCycleRules.push('    @keyframes frame-hold-end { from { opacity: 1; } to { opacity: 1; } }');
+  }
+  const frameCycleKeyframes = frameCycleRules.join('\n');
 
   return `<svg width="${window.width}" height="${window.height}" viewBox="0 0 ${window.width} ${window.height}" xmlns="http://www.w3.org/2000/svg"
   role="img" aria-label="${escapeXml(accessibilityLabel)}">${a11yChildren}

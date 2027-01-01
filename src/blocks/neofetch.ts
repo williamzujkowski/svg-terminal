@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { getDisplayWidth } from '../core/box-generator.js';
 
 const neofetchConfigSchema = z.object({
   username: z.string().optional(),
@@ -36,20 +37,21 @@ export const neofetchBlock: Block = {
     const location = (config['location'] as string) ?? 'localhost';
     const languages = (config['languages'] as string) ?? 'TypeScript, Python, Go';
     const editor = (config['editor'] as string) ?? 'neovim';
-    const separator = '\u2500'.repeat(title.length);
+    const separator = '\u2500'.repeat(getDisplayWidth(title));
 
     const command = (config['command'] as string) ?? `neofetch --ascii_distro ${hostname}`;
 
+    const key = (label: string, pad: string) => `[[bold]][[fg:cyan]]${label}[[/fg]][[/bold]]:${pad}`;
     const lines = [
-      `[[fg:cyan]]${title}[[/fg]]`,
-      `[[fg:cyan]]${separator}[[/fg]]`,
-      `[[fg:cyan]]OS[[/fg]]:        ${os}`,
-      `[[fg:cyan]]Shell[[/fg]]:     ${shell}`,
-      `[[fg:cyan]]Uptime[[/fg]]:    ${uptime}`,
-      `[[fg:cyan]]Role[[/fg]]:      ${role}`,
-      `[[fg:cyan]]Location[[/fg]]:  ${location}`,
-      `[[fg:cyan]]Languages[[/fg]]: ${languages}`,
-      `[[fg:cyan]]Editor[[/fg]]:    ${editor}`,
+      `[[bold]][[fg:cyan]]${title}[[/fg]][[/bold]]`,
+      `[[dim]]${separator}[[/dim]]`,
+      `${key('OS', '        ')}${os}`,
+      `${key('Shell', '     ')}${shell}`,
+      `${key('Uptime', '    ')}${uptime}`,
+      `${key('Role', '      ')}${role}`,
+      `${key('Location', '  ')}${location}`,
+      `${key('Languages', ' ')}${languages}`,
+      `${key('Editor', '    ')}${editor}`,
       '',
       // Color palette row
       '[[fg:red]]\u25CF[[/fg]] [[fg:green]]\u25CF[[/fg]] [[fg:yellow]]\u25CF[[/fg]] [[fg:blue]]\u25CF[[/fg]] [[fg:magenta]]\u25CF[[/fg]] [[fg:cyan]]\u25CF[[/fg]] [[fg:white]]\u25CF[[/fg]] [[fg:orange]]\u25CF[[/fg]]',

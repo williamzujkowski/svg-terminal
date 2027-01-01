@@ -6,6 +6,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { getDisplayWidth } from '../core/box-generator.js';
 
 const bouncingDotSchema = z.object({
   width: z.number().int().min(8).max(80).optional(),
@@ -27,14 +28,18 @@ export const bouncingDotBlock: Block = {
     const fps = (config['fps'] as number) ?? 8;
     const command = (config['command'] as string) ?? './bounce';
 
-    // Ping-pong: positions 0..(width-1)..0 — full out-and-back.
+    const glyphWidth = Math.max(1, getDisplayWidth(glyph));
+    const maxPos = Math.max(1, width - glyphWidth);
+
+    // Ping-pong: positions 0..maxPos..0 — full out-and-back.
     const positions: number[] = [];
-    for (let i = 0; i < width; i++) positions.push(i);
-    for (let i = width - 2; i > 0; i--) positions.push(i);
+    for (let i = 0; i <= maxPos; i++) positions.push(i);
+    for (let i = maxPos - 1; i > 0; i--) positions.push(i);
 
     const frames = positions.map(pos => {
-      const left = ' '.repeat(pos);
-      const right = ' '.repeat(width - pos - 1);
+      const left = pos > 0 ? `[[dim]]${'·'.repeat(pos)}[[/dim]]` : '';
+      const rightCount = Math.max(0, width - pos - glyphWidth);
+      const right = rightCount > 0 ? `[[dim]]${'·'.repeat(rightCount)}[[/dim]]` : '';
       return [`${left}[[fg:${color}]]${glyph}[[/fg]]${right}`];
     });
 

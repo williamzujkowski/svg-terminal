@@ -5,7 +5,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createDoubleBox, getDisplayWidth } from '../core/box-generator.js';
+import { createDoubleBox, getDisplayWidth, wrapText } from '../core/box-generator.js';
 import { getMaxColumns, resolveBoxWidth } from '../core/defaults.js';
 
 const konamiCodeSchema = z.object({
@@ -24,42 +24,52 @@ export const konamiCodeBlock: Block = {
 
   render(context: BlockContext, config: Record<string, unknown>): BlockResult {
     const command = (config['command'] as string) ?? './inject-cheat.sh';
-    const reward = (config['reward'] as string) ?? '30 LIVES GRANTED // GOD MODE: ACTIVE';
+    const lives = (config['lives'] as number) ?? 30;
+    const reward = (config['reward'] as string) ?? `${lives} LIVES GRANTED // GOD MODE: ACTIVE`;
     const status = (config['status'] as string) ?? 'UNTOUCHABLE';
     const weapon = (config['weapon'] as string) ?? 'SPREAD GUN';
-    const lives = (config['lives'] as number) ?? 30;
     const badgeColor = (config['badgeColor'] as string) ?? 'green';
 
-    const keys = ['↑', '↑', '↓', '↓', '←', '→', '←', '→', 'B', 'A', 'START'];
-    const keyBadges = keys
-      .map(k => `[[bold]][[fg:${badgeColor}]][ ${k} ][[/fg]][[/bold]]`)
-      .join(' ');
-
-    const hearts = '♥'.repeat(Math.min(lives, 30));
-    const heartGroups = hearts.match(/.{1,10}/g)?.join(' ') ?? hearts;
-
-    const banner = `★ CHEAT CODE VERIFIED: ${reward} ★`;
     const maxCols = getMaxColumns(
       context.config.window.width,
       context.config.text.fontSize,
       context.config.text.padding,
     );
     const defaultWidth = resolveBoxWidth(undefined, context);
-    const boxWidth = Math.min(Math.max(getDisplayWidth(banner) + 6, 52), defaultWidth);
+    const boxWidth = Math.min(Math.max(getDisplayWidth(`★ CHEAT CODE VERIFIED: ${reward} ★`) + 6, 40), defaultWidth);
     const indent = boxWidth + 2 <= maxCols ? '  ' : '';
+
+    const keys = ['↑', '↑', '↓', '↓', '←', '→', '←', '→', 'B', 'A', 'START'];
+    const keyBadges = keys
+      .map(k => `[[bold]][[fg:${badgeColor}]][${k}][[/fg]][[/bold]]`)
+      .join(' ');
+    const badgeLines = wrapText(keyBadges, Math.max(20, maxCols - 4)).map(l => `${indent}${l}`);
+
+    const hearts = '♥'.repeat(Math.min(lives, 30));
+    const heartGroups = hearts.match(/.{1,10}/g)?.join(' ') ?? hearts;
+
+    const banner = `★ CHEAT CODE VERIFIED: ${reward} ★`;
     const boxLines = createDoubleBox(
-      [`  [[bold]][[fg:${badgeColor}]]${banner}[[/fg]][[/bold]]`],
+      [`[[bold]][[fg:${badgeColor}]]${banner}[[/fg]][[/bold]]`],
       boxWidth,
     ).split('\n').map(line => `${indent}${line}`);
 
+    const statusLine = `[[dim]]STATUS:[[/dim]] [[bold]][[fg:cyan]][${status}][[/fg]][[/bold]]   [[dim]]WEAPON:[[/dim]] [[bold]][[fg:yellow]][${weapon}][[/fg]][[/bold]]   [[dim]]AMMO:[[/dim]] [[fg:magenta]][ ∞ ][[/fg]]`;
+    const statusLines = getDisplayWidth(statusLine) + indent.length > maxCols
+      ? [
+          `${indent}[[dim]]STATUS:[[/dim]] [[bold]][[fg:cyan]][${status}][[/fg]][[/bold]]  [[dim]]AMMO:[[/dim]] [[fg:magenta]][ ∞ ][[/fg]]`,
+          `${indent}[[dim]]WEAPON:[[/dim]] [[bold]][[fg:yellow]][${weapon}][[/fg]][[/bold]]`,
+        ]
+      : [`${indent}${statusLine}`];
+
     const lines = [
       '',
-      `  ${keyBadges}`,
+      ...badgeLines,
       '',
       ...boxLines,
       '',
-      `  STATUS: [[bold]][[fg:cyan]][${status}][[/fg]][[/bold]]    WEAPON: [[bold]][[fg:yellow]][${weapon}][[/fg]][[/bold]]    AMMO: [[fg:magenta]][ ∞ ][[/fg]]`,
-      `  LIVES:  [[fg:red]]${heartGroups}[[/fg]] (${lives}/${lives})`,
+      ...statusLines,
+      `${indent}[[dim]]LIVES:[[/dim]]  [[fg:red]]${heartGroups}[[/fg]] (${lives}/${lives})`,
       '',
     ];
 

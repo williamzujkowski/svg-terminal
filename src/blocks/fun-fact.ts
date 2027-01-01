@@ -5,7 +5,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createDoubleBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { fetchJson } from '../core/http.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 import { hashConfig } from '../core/cache.js';
@@ -13,7 +13,7 @@ import { hashConfig } from '../core/cache.js';
 const funFactSchema = z.object({
   language: z.string().optional(),
   fallback: z.string().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -49,31 +49,21 @@ export const funFactBlock: Block = {
     const factText = data?.text ?? fallback;
     const isFallback = !data?.text;
 
-    // Wrap long facts for box display
-    const maxLineWidth = width - 6;
-    const words = factText.split(' ');
-    const factLines: string[] = [];
-    let currentLine = '';
-
-    for (const word of words) {
-      if (currentLine.length + word.length + 1 > maxLineWidth) {
-        factLines.push(currentLine);
-        currentLine = word;
-      } else {
-        currentLine = currentLine ? `${currentLine} ${word}` : word;
-      }
-    }
-    if (currentLine) factLines.push(currentLine);
-
     const lines = [
       '',
-      '[[fg:yellow]]DID YOU KNOW?[[/fg]]',
+      '[[bold]][[fg:yellow]]DID YOU KNOW?[[/fg]][[/bold]]',
       '',
-      ...factLines,
+      factText,
       '',
     ];
 
-    const box = createDoubleBox(lines, width);
+    const box = createBox({
+      style: 'double',
+      width,
+      lines,
+      separatorAfter: [1],
+      wrap: true,
+    });
     return {
       command: (config['command'] as string) ?? 'curl -s uselessfacts.jsph.pl/api/v2/facts/random | jq .text',
       lines: box.split('\n'),

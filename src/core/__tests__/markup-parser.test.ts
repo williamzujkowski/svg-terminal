@@ -71,6 +71,10 @@ describe('stripMarkup', () => {
     expect(stripMarkup('no markup here')).toBe('no markup here');
   });
 
+  it('preserves literal [ preceding a markup tag (triple bracket)', () => {
+    expect(stripMarkup('[[[fg:green]]██[[/fg]]]')).toBe('[██]');
+  });
+
   it('completes in <2s on a 50K-char hostile string (#114 round-3 ReDoS guard)', () => {
     // CodeQL js/polynomial-redos: prior unbounded `/\[\[[^\]]+\]\]/`
     // backtracked for ~10 seconds on `[[ × 50000`. The {1,256} cap makes
@@ -181,5 +185,16 @@ describe('parseMarkup', () => {
     // The two red spans could be merged
     const texts = spans.map(s => s.text).join('');
     expect(texts).toBe('hello world');
+  });
+
+  it('handles triple bracket [[[ as literal [ followed by markup tag', () => {
+    const spans = parseMarkup('CPU[[[fg:green]]██[[/fg]]]', colorMap, fallback);
+    expect(spans.map(s => s.text).join('')).toBe('CPU[██]');
+    expect(spans[0]!.text).toBe('CPU[');
+    expect(spans[0]!.fg).toBeNull();
+    expect(spans[1]!.text).toBe('██');
+    expect(spans[1]!.fg).toBe(dracula.colors.green);
+    expect(spans[2]!.text).toBe(']');
+    expect(spans[2]!.fg).toBeNull();
   });
 });

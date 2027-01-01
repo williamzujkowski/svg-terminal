@@ -1,10 +1,10 @@
-<svg width="640" height="305" viewBox="0 0 640 305" xmlns="http://www.w3.org/2000/svg"
+<svg width="640" height="330" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg"
   role="img" aria-label="Animated terminal showing: curl -s uselessfacts.jsph.pl/api/v2/facts/random | jq .text">
   <title>Animated terminal showing: curl -s uselessfacts.jsph.pl/api/v2/facts/random | jq .text</title>
   <desc>user@host:~$ curl -s uselessfacts.jsph.pl/api/v2/facts/random | jq .text
 DID YOU KNOW?
-Honey never spoils. Archaeologists have found 3000-year-old
-honey that was still edible.</desc>
+Honey never spoils. Archaeologists have found 3000-year-old honey
+that was still edible.</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -49,13 +49,13 @@ honey that was still edible.</desc>
       </feMerge>
     </filter>
     <clipPath id="terminalViewport">
-      <rect x="0" y="40" width="640" height="265"/>
+      <rect x="0" y="40" width="640" height="290"/>
     </clipPath>
   </defs>
 
   <g filter="url(#shadow)">
     
-    <rect x="0" y="0" width="640" height="305"
+    <rect x="0" y="0" width="640" height="330"
           rx="12" ry="12"
           fill="#282a36"/>
     
@@ -76,7 +76,7 @@ honey that was still edible.</desc>
     </text>
     
     <rect x="0" y="40" width="640"
-          height="265" fill="#282a36"/>
+          height="290" fill="#282a36"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
@@ -95,12 +95,13 @@ honey that was still edible.</desc>
     </g>
 <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 7.7V-6.02Q3.08 -6.02 3.08 -6.02H576.52Q576.52 -6.02 576.52 -6.02V7.7M5.32 7.7V-3.78Q5.32 -3.78 5.32 -3.78H574.28Q574.28 -3.78 574.28 -3.78V7.7"/></g>
 <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#f1fa8c" textLength="109.2" lengthAdjust="spacingAndGlyphs">DID YOU KNOW?</tspan><tspan x="126" fill="#f8f8f2" textLength="453.6" lengthAdjust="spacingAndGlyphs">                                                      </tspan></text></g>
-<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">  Honey never spoils. Archaeologists have found 3000-year-old        </tspan></text></g>
-<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">  honey that was still edible.                                       </tspan></text></g>
-<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1100ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1150ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
+<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#f1fa8c" textLength="109.2" lengthAdjust="spacingAndGlyphs" font-weight="bold">DID YOU KNOW?</tspan><tspan x="126" fill="#f8f8f2" textLength="453.6" lengthAdjust="spacingAndGlyphs">                                                      </tspan></text></g>
+<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M3.08 -6.02H576.52M5.32 -17.5V7.7M574.28 -17.5V7.7M5.32 -3.78H574.28"/></g>
+<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">  Honey never spoils. Archaeologists have found 3000-year-old honey  </tspan></text></g>
+<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1100ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">  that was still edible.                                             </tspan></text></g>
+<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1150ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1200ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
       </g>
     </g>
     

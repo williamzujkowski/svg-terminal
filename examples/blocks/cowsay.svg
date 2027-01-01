@@ -100,15 +100,15 @@ __________________
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt" fill="#f8f8f2"> __________________</text>
+      <text class="tt"><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2" opacity="0.6">__________________</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt" fill="#f8f8f2">&lt; moo. I am a cow. &gt;</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">&lt;</tspan><tspan fill="#f8f8f2"> moo. I am a cow. </tspan><tspan fill="#f8f8f2" opacity="0.6">&gt;</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt" fill="#f8f8f2"> ------------------</text>
+      <text class="tt"><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2" opacity="0.6">------------------</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">

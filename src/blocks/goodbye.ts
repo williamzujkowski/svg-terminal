@@ -4,12 +4,12 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createDoubleBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 
 const goodbyeSchema = z.object({
   lines: z.array(z.string()).optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -20,23 +20,30 @@ export const goodbyeBlock: Block = {
   configSchema: goodbyeSchema,
 
   render(context: BlockContext, config: Record<string, unknown>): BlockResult {
-    const lines = (config['lines'] as string[]) ?? [
+    const customLines = config['lines'] as string[] | undefined;
+    const lines = customLines ?? [
       '',
-      'Thanks for visiting!',
+      '[[bold]][[fg:cyan]]Thanks for visiting![[/fg]][[/bold]]',
       '',
-      'May your:',
-      '  - Code compile without warnings',
-      '  - Tests pass on first try',
-      '  - Bugs be easily reproducible',
-      '  - Coffee stay hot',
-      '  - Git conflicts be minimal',
+      '[[dim]]May your:[[/dim]]',
+      '  • Code compile without warnings',
+      '  • Tests pass on first try',
+      '  • Bugs be easily reproducible',
+      '  • Coffee stay hot',
+      '  • Git conflicts be minimal',
       '',
-      'See you in the commits!',
+      '[[dim]]See you in the commits![[/dim]]',
       '',
     ];
     const width = resolveBoxWidth(config['width'] as number | undefined, context);
 
-    const box = createDoubleBox(lines, width);
+    const box = createBox({
+      style: 'double',
+      width,
+      lines,
+      separatorAfter: customLines ? undefined : [1],
+      wrap: true,
+    });
     return {
       command: (config['command'] as string) ?? 'cat /etc/goodbye.txt',
       lines: box.split('\n'),

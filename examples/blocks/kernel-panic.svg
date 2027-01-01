@@ -107,7 +107,7 @@ collecting error info... 100%</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#bd93f9" font-weight="bold">:( </tspan></text>
+      <text class="tt"><tspan fill="#bd93f9" font-weight="bold">:(</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
@@ -123,19 +123,19 @@ collecting error info... 100%</desc>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt"><tspan fill="#f8f8f2">  Stop code:  </tspan><tspan fill="#8be9fd">CRITICAL_PROCESS_DIED</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">Stop code:</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">CRITICAL_PROCESS_DIED</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms">
-      <text class="tt"><tspan fill="#f8f8f2">  Process:    </tspan><tspan fill="#8be9fd">hopes_and_dreams.exe</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">Process:</tspan><tspan fill="#f8f8f2">    </tspan><tspan fill="#8be9fd">hopes_and_dreams.exe</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">
-      <text class="tt" fill="#f8f8f2">  Started:    Monday 09:01</text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">Started:</tspan><tspan fill="#f8f8f2">    Monday 09:01</tspan></text>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms">
-      <text class="tt" fill="#f8f8f2">  Crashed:    Monday 09:02</text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">Crashed:</tspan><tspan fill="#f8f8f2">    Monday 09:02</tspan></text>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms">

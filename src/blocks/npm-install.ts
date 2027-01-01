@@ -18,24 +18,30 @@ export const npmInstallBlock: Block = {
 
   render(_context: BlockContext, config: Record<string, unknown>): BlockResult {
     const pkg = (config['package'] as string) ?? 'left-pad';
+    const d = (s: string) => `[[dim]]${s}[[/dim]]`;
+    const p = (name: string, ver = '1.0.0') => `[[fg:cyan]]${name}[[/fg]]${d(`@${ver}`)}`;
+
+    const sizeNote = pkg === 'left-pad'
+      ? 'Package size: [[bold]]2.3 MB[[/bold]] for a function that pads strings'
+      : `Package size: [[bold]]2.3 MB[[/bold]] for ${pkg}`;
 
     const lines = [
-      `added 847 packages in 42.0s`,
+      'added [[bold]]847[[/bold]] packages in 42.0s',
       '',
-      'Dependencies resolved:',
-      `├── ${pkg}@1.0.0`,
-      '│   ├── is-string@1.0.0',
-      '│   │   ├── is-object@1.0.0',
-      '│   │   │   ├── is-thing@1.0.0',
-      '│   │   │   │   └── is-anything@1.0.0',
-      '│   │   │   │       └── universe@∞',
-      '│   └── string-utils@1.0.0',
-      '│       └── ... 842 more packages',
-      '│',
-      '[[fg:yellow]]⚠ 3 vulnerabilities (1 moderate, 2 high)[[/fg]]',
-      '  Run `npm audit fix` to fix them',
+      '[[bold]]Dependencies resolved:[[/bold]]',
+      `${d('└── ')}${p(pkg)}`,
+      `${d('    ├── ')}${p('is-string')}`,
+      `${d('    │   └── ')}${p('is-object')}`,
+      `${d('    │       └── ')}${p('is-thing')}`,
+      `${d('    │           └── ')}${p('is-anything')}`,
+      `${d('    │               └── ')}${p('universe', '∞')}`,
+      `${d('    └── ')}${p('string-utils')}`,
+      `${d('        └── ... 842 more packages')}`,
       '',
-      `Package size: 2.3 MB for a function that pads strings`,
+      '[[fg:yellow]]⚠ 3 vulnerabilities (1 moderate, [[/fg]][[bold]][[fg:red]]2 high[[/fg]][[/bold]][[fg:yellow]])[[/fg]]',
+      '[[dim]]  Run `npm audit fix` to fix them[[/dim]]',
+      '',
+      sizeNote,
       'Worth it? [[fg:red]]Absolutely not.[[/fg]] Did we do it anyway? [[fg:green]]Yes.[[/fg]]',
     ];
 

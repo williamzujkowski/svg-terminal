@@ -8,9 +8,9 @@ import type { Block, BlockContext, BlockResult } from '../types.js';
 
 const retroArcadeSchema = z.object({
   command: z.string().optional(),
-  score: z.number().int().optional(),
-  highScore: z.number().int().optional(),
-  stage: z.number().int().optional(),
+  score: z.number().int().min(0).optional(),
+  highScore: z.number().int().min(0).optional(),
+  stage: z.number().int().min(1).optional(),
   fps: z.number().int().min(1).max(10).optional(),
 }).strict();
 
@@ -27,26 +27,30 @@ export const retroArcadeBlock: Block = {
     const fps = (config['fps'] as number) ?? 4;
 
     const padScore = (n: number) => String(n).padStart(6, '0');
-    const header = ` 1UP   ${padScore(score)}       HIGH SCORE   ${padScore(highScore)}       STAGE ${String(stage).padStart(2, '0')}`;
+    const header = ` [[bold]]1UP[[/bold]]   ${padScore(score)}       [[bold]][[fg:red]]HIGH SCORE[[/fg]][[/bold]]   ${padScore(highScore)}       [[bold]]STAGE[[/bold]] ${String(stage).padStart(2, '0')}`;
 
-    // 4-frame animation of Pacman chomping across a maze corridor
+    const pel = '[[dim]]·[[/dim]]';
+    const pwr = '[[bold]][[fg:yellow]]●[[/fg]][[/bold]]';
+    const w = (s: string) => `[[fg:blue]]${s}[[/fg]]`;
+
+    // 4-frame animation of Pac-Man chomping right along a 54-char inner corridor.
     const corridorRows = [
-      ' ╔══════════════════════════════════════════════════════╗',
-      ' ║ · · · · · · · · · · · · · · · · · · · · · · · · · ·  ║',
-      ' ║ · ╔══════╗ · ╔══════════════╗ · ╔══════════╗ · ╔══╗· ║',
+      ` ${w('╔══════════════════════════════════════════════════════╗')}`,
+      ` ${w('║')} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel}  ${w('║')}`,
+      ` ${w('║')} ${pel} ${w('╔══════╗')} ${pel} ${w('╔══════════════╗')} ${pel} ${w('╔══════════╗')} ${pel} ${w('╔══╗')}${pel} ${w('║')}`,
     ];
 
     const bottomCorridor = [
-      ' ║ · ╚══════╝ · ╚══════════════╝ · ╚══════════╝ · ╚══╝· ║',
-      ' ╚══════════════════════════════════════════════════════╝',
-      ' LIVES: [[fg:yellow]]ᗧ ᗧ ᗧ[[/fg]]           BONUS: [🍒] [🍓]           CREDIT 01',
+      ` ${w('║')} ${pel} ${w('╚══════╝')} ${pel} ${w('╚══════════════╝')} ${pel} ${w('╚══════════╝')} ${pel} ${w('╚══╝')}${pel} ${w('║')}`,
+      ` ${w('╚══════════════════════════════════════════════════════╝')}`,
+      ` LIVES: [[fg:yellow]]ᗧ ᗧ ᗧ[[/fg]]         BONUS: [🍒] [🍓]        CREDIT 01`,
     ];
 
     const actionRows = [
-      ' ║   [[fg:yellow]]ᗧ[[/fg]] · · · · · (●) · · · · · · · [[fg:red]]ᗣ[[/fg]]  [[fg:cyan]]ᗣ[[/fg]]                 ║',
-      ' ║   [[fg:yellow]]O[[/fg]] · · · · · (●) · · · · · · · [[fg:red]]ᗣ[[/fg]]  [[fg:cyan]]ᗣ[[/fg]]                 ║',
-      ' ║   · [[fg:yellow]]ᗧ[[/fg]] · · · · (●) · · · · · · · [[fg:red]]ᗣ[[/fg]]  [[fg:cyan]]ᗣ[[/fg]]                 ║',
-      ' ║   · [[fg:yellow]]O[[/fg]] · · · · (●) · · · · · · · [[fg:red]]ᗣ[[/fg]]  [[fg:cyan]]ᗣ[[/fg]]                 ║',
+      ` ${w('║')}   [[fg:yellow]]ᗧ[[/fg]] ${pel} ${pel} ${pel} ${pel} ${pel} (${pwr}) ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} [[fg:red]]ᗣ[[/fg]]  [[fg:cyan]]ᗣ[[/fg]]                 ${w('║')}`,
+      ` ${w('║')}   [[fg:yellow]]O[[/fg]] ${pel} ${pel} ${pel} ${pel} ${pel} (${pwr}) ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} [[fg:red]]ᗣ[[/fg]]  [[fg:cyan]]ᗣ[[/fg]]                 ${w('║')}`,
+      ` ${w('║')}     [[fg:yellow]]ᗧ[[/fg]] ${pel} ${pel} ${pel} ${pel} (${pwr}) ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} [[fg:red]]ᗣ[[/fg]]  [[fg:cyan]]ᗣ[[/fg]]                 ${w('║')}`,
+      ` ${w('║')}     [[fg:yellow]]O[[/fg]] ${pel} ${pel} ${pel} ${pel} (${pwr}) ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} ${pel} [[fg:red]]ᗣ[[/fg]]  [[fg:cyan]]ᗣ[[/fg]]                 ${w('║')}`,
     ];
 
     const frames: string[][] = actionRows.map(action => [

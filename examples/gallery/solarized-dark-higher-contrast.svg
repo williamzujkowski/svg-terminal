@@ -96,7 +96,7 @@ Editor:    neovim
 <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#9cc2c3" stroke-width="0.91" d="M3.08 7.7V-6.02Q3.08 -6.02 3.08 -6.02H652.12Q652.12 -6.02 652.12 -6.02V7.7M5.32 7.7V-3.78Q5.32 -3.78 5.32 -3.78H649.88Q649.88 -3.78 649.88 -3.78V7.7"/></g>
 <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#9cc2c3" stroke-width="0.91" d="M3.08 -17.5V7.7M652.12 -17.5V7.7M5.32 -17.5V7.7M649.88 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#9cc2c3" textLength="655.2" lengthAdjust="spacingAndGlyphs">                                                                              </tspan></text></g>
 <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#9cc2c3" stroke-width="0.91" d="M3.08 -17.5V7.7M652.12 -17.5V7.7M5.32 -17.5V7.7M649.88 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#9cc2c3" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#259286" textLength="100.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">DEV TERMINAL</tspan><tspan x="117.6" fill="#9cc2c3" textLength="8.4" lengthAdjust="spacingAndGlyphs"> </tspan><tspan x="126" fill="#9cc2c3" textLength="67.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">v2026.05</tspan><tspan x="193.2" fill="#9cc2c3" textLength="462" lengthAdjust="spacingAndGlyphs">                                                       </tspan></text></g>
-<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#9cc2c3" stroke-width="0.91" d="M3.08 -17.5V7.7M652.12 -17.5V7.7M5.32 -17.5V7.7M649.88 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#9cc2c3" textLength="655.2" lengthAdjust="spacingAndGlyphs">  Theme preview                                                               </tspan></text></g>
+<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#9cc2c3" stroke-width="0.91" d="M3.08 -17.5V7.7M652.12 -17.5V7.7M5.32 -17.5V7.7M649.88 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#9cc2c3" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#9cc2c3" textLength="109.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">Theme preview</tspan><tspan x="126" fill="#9cc2c3" textLength="529.2" lengthAdjust="spacingAndGlyphs">                                                               </tspan></text></g>
 <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#9cc2c3" stroke-width="0.91" d="M3.08 -17.5V7.7M652.12 -17.5V7.7M5.32 -17.5V7.7M649.88 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#9cc2c3" textLength="655.2" lengthAdjust="spacingAndGlyphs">                                                                              </tspan></text></g>
 <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#9cc2c3" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H652.12Q652.12 -3.78 652.12 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H649.88Q649.88 -6.02 649.88 -6.02V-17.5"/></g>
 
@@ -114,39 +114,39 @@ Editor:    neovim
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 3600ms">
-      <text class="tt"><tspan fill="#259286">dev@svg-terminal</tspan></text>
+      <text class="tt"><tspan fill="#259286" font-weight="bold">dev@svg-terminal</tspan></text>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 3650ms">
-      <text class="tt"><tspan fill="#259286">────────────────</tspan></text>
+      <text class="tt"><tspan fill="#9cc2c3" opacity="0.6">────────────────</tspan></text>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 3700ms">
-      <text class="tt"><tspan fill="#259286">OS</tspan><tspan fill="#9cc2c3">:        TerminalOS v1.0</tspan></text>
+      <text class="tt"><tspan fill="#259286" font-weight="bold">OS</tspan><tspan fill="#9cc2c3">:        TerminalOS v1.0</tspan></text>
     </g>
 
     <g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 3750ms">
-      <text class="tt"><tspan fill="#259286">Shell</tspan><tspan fill="#9cc2c3">:     bash 5.2</tspan></text>
+      <text class="tt"><tspan fill="#259286" font-weight="bold">Shell</tspan><tspan fill="#9cc2c3">:     bash 5.2</tspan></text>
     </g>
 
     <g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 3800ms">
-      <text class="tt"><tspan fill="#259286">Uptime</tspan><tspan fill="#9cc2c3">:    a long time</tspan></text>
+      <text class="tt"><tspan fill="#259286" font-weight="bold">Uptime</tspan><tspan fill="#9cc2c3">:    a long time</tspan></text>
     </g>
 
     <g transform="translate(0, 327.6)" class="fade-in" style="animation-delay: 3850ms">
-      <text class="tt"><tspan fill="#259286">Role</tspan><tspan fill="#9cc2c3">:      Author</tspan></text>
+      <text class="tt"><tspan fill="#259286" font-weight="bold">Role</tspan><tspan fill="#9cc2c3">:      Author</tspan></text>
     </g>
 
     <g transform="translate(0, 352.8)" class="fade-in" style="animation-delay: 3900ms">
-      <text class="tt"><tspan fill="#259286">Location</tspan><tspan fill="#9cc2c3">:  localhost</tspan></text>
+      <text class="tt"><tspan fill="#259286" font-weight="bold">Location</tspan><tspan fill="#9cc2c3">:  localhost</tspan></text>
     </g>
 
     <g transform="translate(0, 378)" class="fade-in" style="animation-delay: 3950ms">
-      <text class="tt"><tspan fill="#259286">Languages</tspan><tspan fill="#9cc2c3">: TypeScript</tspan></text>
+      <text class="tt"><tspan fill="#259286" font-weight="bold">Languages</tspan><tspan fill="#9cc2c3">: TypeScript</tspan></text>
     </g>
 
     <g transform="translate(0, 403.2)" class="fade-in" style="animation-delay: 4000ms">
-      <text class="tt"><tspan fill="#259286">Editor</tspan><tspan fill="#9cc2c3">:    neovim</tspan></text>
+      <text class="tt"><tspan fill="#259286" font-weight="bold">Editor</tspan><tspan fill="#9cc2c3">:    neovim</tspan></text>
     </g>
 
     <g transform="translate(0, 428.4)" class="fade-in" style="animation-delay: 4050ms">

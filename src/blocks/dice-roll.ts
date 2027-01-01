@@ -9,7 +9,7 @@ const DIE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'] as const;
 
 const diceRollSchema = z.object({
   count: z.number().int().min(1).max(8).optional(),
-  result: z.array(z.number().int().min(1).max(6)).optional(),
+  result: z.array(z.number().int().min(1).max(6)).min(1).max(8).optional(),
   color: z.string().optional(),
   fps: z.number().int().min(1).max(30).optional(),
   command: z.string().optional(),
@@ -36,23 +36,25 @@ export const diceRollBlock: Block = {
     const count = (config['count'] as number) ?? 3;
     const color = (config['color'] as string) ?? 'yellow';
     const fps = (config['fps'] as number) ?? 6;
-    const command = (config['command'] as string) ?? `roll ${count}d6`;
+    const configuredResult = config['result'] as number[] | undefined;
+    const effectiveCount = configuredResult?.length ?? count;
+    const command = (config['command'] as string) ?? `roll ${effectiveCount}d6`;
 
     const dayOfYear = Math.floor(context.now.getTime() / 86400000);
     const rand = mulberry32(dayOfYear);
 
     // Configured result wins; otherwise pick deterministic per-day dice.
-    const result = (config['result'] as number[]) ?? Array.from({ length: count }, () => 1 + Math.floor(rand() * 6));
+    const result = configuredResult ?? Array.from({ length: effectiveCount }, () => 1 + Math.floor(rand() * 6));
 
     // Tumble: 6 random frames, then land on the result.
     const tumbleFrames: string[][] = [];
     for (let i = 0; i < 6; i++) {
-      const faces = Array.from({ length: count }, () => DIE_FACES[Math.floor(rand() * 6)]!);
-      tumbleFrames.push([`[[fg:${color}]]${faces.join(' ')}[[/fg]]  tumbling…`]);
+      const faces = Array.from({ length: effectiveCount }, () => DIE_FACES[Math.floor(rand() * 6)]!);
+      tumbleFrames.push([`[[fg:${color}]]${faces.join(' ')}[[/fg]]  [[dim]]tumbling…[[/dim]]`]);
     }
     const finalFaces = result.map(n => DIE_FACES[Math.max(0, Math.min(5, n - 1))]!).join(' ');
     const total = result.reduce((a, b) => a + b, 0);
-    tumbleFrames.push([`[[fg:${color}]]${finalFaces}[[/fg]]  → ${total}`]);
+    tumbleFrames.push([`[[fg:${color}]]${finalFaces}[[/fg]]  [[bold]]→ ${total}[[/bold]]`]);
 
     return {
       command,

@@ -2,10 +2,10 @@
   role="img" aria-label="Animated terminal showing: last -n 4">
   <title>Animated terminal showing: last -n 4</title>
   <desc>user@host:~$ last -n 4
-dev      pts/0   Tue  03:47 - still logged in   (debugging sleep.c)
-dev      pts/1   Mon  23:12 - 23:13  (00:01)   (oops wrong button)
-dev      pts/0   Mon  14:33 - 14:34  (00:01)   (left slack open)
-dev      pts/0   Fri  09:00 - still logged in   (actually working?)</desc>
+dev       pts/0  Tue  03:47 - still logged in   (debugging sleep.c)
+dev       pts/1  Mon  23:12 - 23:13  (00:01)   (oops wrong button)
+dev       pts/0  Mon  14:33 - 14:34  (00:01)   (left slack open)
+dev       pts/0  Fri  09:00 - still logged in   (actually working?)</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -96,19 +96,19 @@ dev      pts/0   Fri  09:00 - still logged in   (actually working?)</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#f8f8f2">dev      pts/0   Tue  03:47 - still logged in   </tspan><tspan fill="#f8f8f2" opacity="0.6">(debugging sleep.c)</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">dev     </tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">pts/0</tspan><tspan fill="#f8f8f2">  Tue  03:47 - </tspan><tspan fill="#50fa7b">still logged in</tspan><tspan fill="#f8f8f2">   </tspan><tspan fill="#f8f8f2" opacity="0.6">(debugging sleep.c)</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt"><tspan fill="#f8f8f2">dev      pts/1   Mon  23:12 - 23:13  (00:01)   </tspan><tspan fill="#f8f8f2" opacity="0.6">(oops wrong button)</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">dev     </tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">pts/1</tspan><tspan fill="#f8f8f2">  Mon  23:12 - 23:13  (00:01)   </tspan><tspan fill="#f8f8f2" opacity="0.6">(oops wrong button)</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt"><tspan fill="#f8f8f2">dev      pts/0   Mon  14:33 - 14:34  (00:01)   </tspan><tspan fill="#f8f8f2" opacity="0.6">(left slack open)</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">dev     </tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">pts/0</tspan><tspan fill="#f8f8f2">  Mon  14:33 - 14:34  (00:01)   </tspan><tspan fill="#f8f8f2" opacity="0.6">(left slack open)</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt"><tspan fill="#f8f8f2">dev      pts/0   Fri  09:00 - still logged in   </tspan><tspan fill="#f8f8f2" opacity="0.6">(actually working?)</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">dev     </tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">pts/0</tspan><tspan fill="#f8f8f2">  Fri  09:00 - </tspan><tspan fill="#50fa7b">still logged in</tspan><tspan fill="#f8f8f2">   </tspan><tspan fill="#f8f8f2" opacity="0.6">(actually working?)</tspan></text>
     </g>
       </g>
     </g>

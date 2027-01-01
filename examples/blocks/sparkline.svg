@@ -93,7 +93,7 @@ trend: ▂▄▁▇▅█▆▃▅▇  (min 2, max 9, n=10)</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#f8f8f2">trend: </tspan><tspan fill="#50fa7b">▂▄▁▇▅█▆▃▅▇</tspan><tspan fill="#f8f8f2">  (min 2, max 9, n=10)</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" font-weight="bold">trend:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">▂▄▁▇▅█▆▃▅▇</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">(min 2, max 9, n=10)</tspan></text>
     </g>
       </g>
     </g>

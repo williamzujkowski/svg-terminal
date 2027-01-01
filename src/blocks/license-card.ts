@@ -4,7 +4,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createRoundedBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 
 const licenseCardSchema = z.object({
@@ -12,7 +12,7 @@ const licenseCardSchema = z.object({
   holder: z.string().optional(),
   year: z.number().int().min(1900).max(2100).optional(),
   url: z.string().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -31,13 +31,20 @@ export const licenseCardBlock: Block = {
 
     const lines: string[] = [
       '',
-      `[[fg:cyan]]License:[[/fg]]   ${license}`,
-      `[[fg:cyan]]Copyright:[[/fg]] © ${year} ${holder}`,
+      `[[bold]][[fg:cyan]]LICENSE: ${license}[[/fg]][[/bold]]`,
+      '',
+      `[[dim]]Copyright:[[/dim]] © ${year} ${holder}`,
     ];
-    if (url) lines.push(`[[fg:cyan]]Details:[[/fg]]   ${url}`);
+    if (url) lines.push(`[[dim]]Details:[[/dim]]   [[dim]]${url}[[/dim]]`);
     lines.push('');
 
-    const box = createRoundedBox(lines, width);
+    const box = createBox({
+      style: 'rounded',
+      width,
+      lines,
+      separatorAfter: [1],
+      wrap: true,
+    });
     return {
       command,
       lines: box.split('\n'),
