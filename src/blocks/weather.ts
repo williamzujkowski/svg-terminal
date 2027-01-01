@@ -53,20 +53,32 @@ interface WttrResponse {
   }>;
 }
 
+/** Format resolved weather location, falling back to configured location. */
+function formatWeatherLocation(data: WttrResponse, fallbackLocation: string): string {
+  const area = data.nearest_area?.[0];
+  const areaName = area?.areaName?.[0]?.value?.trim();
+  const region = area?.region?.[0]?.value?.trim();
+  if (areaName) {
+    return region && region.toLowerCase() !== areaName.toLowerCase()
+      ? `${areaName}, ${region}`
+      : areaName;
+  }
+  const fallback = fallbackLocation.trim();
+  return fallback || 'Unknown';
+}
+
 /** Format weather data into display lines. */
 function formatWeather(
   data: WttrResponse,
+  fallbackLocation: string,
   units: string,
   compact: boolean,
 ): string[] {
   const current = data.current_condition[0];
-  const area = data.nearest_area?.[0];
   if (!current) return ['Weather data unavailable'];
 
   const desc = current.weatherDesc?.[0]?.value ?? 'Unknown';
-  const locationName = area?.areaName?.[0]?.value ?? 'Unknown';
-  const region = area?.region?.[0]?.value;
-  const locationStr = region ? `${locationName}, ${region}` : locationName;
+  const locationStr = formatWeatherLocation(data, fallbackLocation);
 
   const tempF = `${current.temp_F}°F`;
   const tempC = `${current.temp_C}°C`;
@@ -135,7 +147,7 @@ export const weatherBlock: Block = {
     let lines: string[];
     let isFallback = false;
     if (data?.current_condition?.length) {
-      lines = formatWeather(data, units, compact);
+      lines = formatWeather(data, location, units, compact);
     } else {
       lines = [
         '',
@@ -181,5 +193,7 @@ export async function fetchWeatherSummary(
       ? `${current.temp_F}°F`
       : `${current.temp_F}°F/${current.temp_C}°C`;
 
-  return `${desc} ${temp} | Humidity: ${current.humidity}%`;
+  const locationStr = formatWeatherLocation(data, location);
+  const conditions = [desc, temp].filter(Boolean).join(' ');
+  return `${locationStr}: ${conditions} | Humidity: ${current.humidity}%`;
 }
