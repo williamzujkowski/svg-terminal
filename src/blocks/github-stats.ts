@@ -12,7 +12,7 @@ import { hashConfig } from '../core/cache.js';
 
 const githubStatsSchema = z.object({
   username: z.string().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -47,10 +47,11 @@ export const githubStatsBlock: Block = {
 
     if (!username) {
       return {
-        command: 'gh api users/???',
+        command: (config['command'] as string) ?? 'gh api users/???',
         lines: ['[[fg:yellow]]github-stats: no username configured[[/fg]]'],
         typing: 'fast',
         pause: 'short',
+        fallback: true,
       };
     }
 
@@ -64,19 +65,36 @@ export const githubStatsBlock: Block = {
     let separatorAfter: number[] | undefined;
     if (data) {
       const since = new Date(data.created_at);
-      const sinceStr = `${since.toLocaleString('en-US', { month: 'short' })} ${since.getFullYear()}`;
+      const sinceStr = Number.isNaN(since.getTime())
+        ? 'Unknown'
+        : `${since.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${since.getUTCFullYear()}`;
       const col1a = `[[dim]]Repos:[[/dim]] [[bold]]${formatCount(data.public_repos)}[[/bold]]`;
       const col1b = `[[dim]]Following:[[/dim]] [[bold]]${formatCount(data.following)}[[/bold]]`;
+      const col2a = `[[dim]]Followers:[[/dim]] [[bold]]${formatCount(data.followers)}[[/bold]]`;
+      const col2b = `[[dim]]Gists:[[/dim]] [[bold]]${formatCount(data.public_gists)}[[/bold]]`;
+      const innerWidth = width - 4;
       const leftWidth = Math.max(getDisplayWidth(col1a), getDisplayWidth(col1b)) + 4;
+      const stack = innerWidth < 36 || leftWidth + Math.max(getDisplayWidth(col2a), getDisplayWidth(col2b)) > innerWidth;
 
-      lines = [
-        '',
-        `[[bold]][[fg:cyan]]GITHUB: @${username}[[/fg]][[/bold]]`,
-        `${padToWidth(col1a, leftWidth)}[[dim]]Followers:[[/dim]] [[bold]]${formatCount(data.followers)}[[/bold]]`,
-        `${padToWidth(col1b, leftWidth)}[[dim]]Gists:[[/dim]] [[bold]]${formatCount(data.public_gists)}[[/bold]]`,
-        `[[dim]]Member since:[[/dim]] ${sinceStr}`,
-        '',
-      ];
+      lines = stack
+        ? [
+            '',
+            `[[bold]][[fg:cyan]]GITHUB: @${username}[[/fg]][[/bold]]`,
+            col1a,
+            col2a,
+            col1b,
+            col2b,
+            `[[dim]]Member since:[[/dim]] ${sinceStr}`,
+            '',
+          ]
+        : [
+            '',
+            `[[bold]][[fg:cyan]]GITHUB: @${username}[[/fg]][[/bold]]`,
+            `${padToWidth(col1a, leftWidth)}${col2a}`,
+            `${padToWidth(col1b, leftWidth)}${col2b}`,
+            `[[dim]]Member since:[[/dim]] ${sinceStr}`,
+            '',
+          ];
       separatorAfter = [1];
     } else {
       lines = [

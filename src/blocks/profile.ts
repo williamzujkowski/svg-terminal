@@ -4,7 +4,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createRoundedBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 
 const profileConfigSchema = z.object({
@@ -13,7 +13,7 @@ const profileConfigSchema = z.object({
   web: z.string().optional(),
   focus: z.string().optional(),
   motto: z.string().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -31,14 +31,26 @@ export const profileBlock: Block = {
     const motto = config['motto'] as string | undefined;
     const width = resolveBoxWidth(config['width'] as number | undefined, context);
 
-    const lines: string[] = ['', `👤 ${name.toUpperCase()}`, ''];
-    if (github) lines.push(`GitHub:  ${github}`);
-    if (web) lines.push(`Web:     ${web}`);
-    if (focus) lines.push(`Focus:   ${focus}`);
-    if (motto) lines.push(`Motto:   "${motto}"`);
-    lines.push('');
+    const details: string[] = [];
+    if (github) details.push(`[[dim]]GitHub: [[/dim]] ${github}`);
+    if (web) details.push(`[[dim]]Web:    [[/dim]] [[dim]]${web}[[/dim]]`);
+    if (focus) details.push(`[[dim]]Focus:  [[/dim]] ${focus}`);
+    if (motto) details.push(`[[dim]]Motto:  [[/dim]] "${motto}"`);
 
-    const box = createRoundedBox(lines, width);
+    const lines: string[] = [
+      '',
+      `[[bold]][[fg:cyan]]👤 ${name.toUpperCase()}[[/fg]][[/bold]]`,
+      ...(details.length > 0 ? ['', ...details] : []),
+      '',
+    ];
+
+    const box = createBox({
+      style: 'rounded',
+      width,
+      lines,
+      separatorAfter: details.length > 0 ? [1] : undefined,
+      wrap: true,
+    });
     return {
       command: (config['command'] as string) ?? 'cat /etc/profile',
       lines: box.split('\n'),

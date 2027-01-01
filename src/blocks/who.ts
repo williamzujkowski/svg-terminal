@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { getDisplayWidth, padToWidth } from '../core/box-generator.js';
 
 interface WhoEntry {
   user: string;
@@ -40,11 +41,13 @@ export const whoBlock: Block = {
       { user: 'sanity',   tty: '?',     when: 'last seen Friday', note: 'checked out of reality' },
     ];
 
+    const userWidth = Math.max(8, ...entries.map(e => getDisplayWidth(e.user)));
+    const ttyWidth = Math.max(5, ...entries.map(e => getDisplayWidth(e.tty ?? '?')));
     const lines = entries.map(e => {
-      const u = e.user.padEnd(9);
-      const tty = (e.tty ?? '?').padEnd(7);
+      const u = `[[bold]][[fg:cyan]]${padToWidth(e.user, userWidth)}[[/fg]][[/bold]]`;
+      const tty = `[[dim]]${padToWidth(e.tty ?? '?', ttyWidth)}[[/dim]]`;
       const note = e.note ? `   [[dim]](${e.note})[[/dim]]` : '';
-      return `${u} ${tty} ${e.when}${note}`;
+      return `${u}  ${tty}  ${e.when}${note}`;
     });
 
     return { command, lines };

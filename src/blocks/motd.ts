@@ -7,12 +7,13 @@ import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
 import { createBox } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
+import { hashConfig } from '../core/cache.js';
 import { fetchWeatherSummary } from './weather.js';
 
 const motdConfigSchema = z.object({
   title: z.string().optional(),
   subtitle: z.string().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   command: z.string().optional(),
   lines: z.array(z.string()).optional(),
   weather: z.object({
@@ -41,17 +42,27 @@ export const motdBlock: Block = {
     const lines: string[] = [
       '',
       `[[bold]][[fg:cyan]]${title}[[/fg]][[/bold]] [[dim]]${version}[[/dim]]`,
-      subtitle,
+      `[[dim]]${subtitle}[[/dim]]`,
     ];
 
     // Weather integration
     const weatherConfig = config['weather'] as Record<string, unknown> | undefined;
+    let isFallback = false;
+    let hasBody = false;
     if (weatherConfig) {
       const location = (weatherConfig['location'] as string) ?? '';
       const units = (weatherConfig['units'] as string) ?? 'both';
-      const weatherLine = await fetchWeatherSummary(location, units, timeout);
-      if (weatherLine) {
-        lines.push(`[[fg:cyan]]${weatherLine}[[/fg]]`);
+      if (location.trim()) {
+        const cacheKey = `motd-weather:${hashConfig({ location, units })}`;
+        const weatherLine = context.useCache
+          ? await context.useCache(cacheKey, () => fetchWeatherSummary(location, units, timeout))
+          : await fetchWeatherSummary(location, units, timeout);
+        if (weatherLine) {
+          lines.push(`[[fg:cyan]]${weatherLine}[[/fg]]`);
+          hasBody = true;
+        } else {
+          isFallback = true;
+        }
       }
     }
 
@@ -59,19 +70,27 @@ export const motdBlock: Block = {
 
     // Optional extra lines
     const extra = config['lines'] as string[] | undefined;
-    if (extra) {
+    if (extra && extra.length > 0) {
       for (const line of extra) {
         lines.push(line);
       }
       lines.push('');
+      hasBody = true;
     }
 
-    const box = createBox({ style: 'double', width, lines, wrap: true });
+    const box = createBox({
+      style: 'double',
+      width,
+      lines,
+      separatorAfter: hasBody ? [2] : undefined,
+      wrap: true,
+    });
     return {
       command: (config['command'] as string) ?? 'cat /etc/motd',
       lines: box.split('\n'),
       typing: 'fast',
       pause: 'medium',
+      fallback: isFallback,
     };
   },
 };

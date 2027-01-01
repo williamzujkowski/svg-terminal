@@ -13,7 +13,7 @@ backtrace:
 #1  0x4242424242 in definitely_not_a_bug ()
 #2  0x???        in &lt;corrupted&gt;
 
-Tip: it was a null pointer. it is always a null pointer.</desc>
+Tip: It is always a null pointer.</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -104,7 +104,7 @@ Tip: it was a null pointer. it is always a null pointer.</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#ff5555">Segmentation fault (core dumped)</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">(a.out)</tspan></text>
+      <text class="tt"><tspan fill="#ff5555" font-weight="bold">Segmentation fault (core dumped)</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">(a.out)</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
@@ -112,15 +112,15 @@ Tip: it was a null pointer. it is always a null pointer.</desc>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt"><tspan fill="#f8f8f2">  fault address:  </tspan><tspan fill="#8be9fd">0xDEADBEEF</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">fault address:</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">0xDEADBEEF</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt"><tspan fill="#f8f8f2">  rip:            </tspan><tspan fill="#8be9fd">0xCAFEBABE</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">rip:</tspan><tspan fill="#f8f8f2">            </tspan><tspan fill="#8be9fd">0xCAFEBABE</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt"><tspan fill="#f8f8f2">  rsp:            </tspan><tspan fill="#ff5555">CORRUPTED</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">rsp:</tspan><tspan fill="#f8f8f2">            </tspan><tspan fill="#ff5555">CORRUPTED</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms">
@@ -128,19 +128,19 @@ Tip: it was a null pointer. it is always a null pointer.</desc>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">
-      <text class="tt"><tspan fill="#f1fa8c">backtrace:</tspan></text>
+      <text class="tt"><tspan fill="#f1fa8c" font-weight="bold">backtrace:</tspan></text>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms">
-      <text class="tt"><tspan fill="#f8f8f2">  #0  0x4141414141 in </tspan><tspan fill="#8be9fd">main</tspan><tspan fill="#f8f8f2"> ()</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">#0  0x4141414141 in</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd">main</tspan><tspan fill="#f8f8f2"> ()</tspan></text>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms">
-      <text class="tt"><tspan fill="#f8f8f2">  #1  0x4242424242 in </tspan><tspan fill="#8be9fd">definitely_not_a_bug</tspan><tspan fill="#f8f8f2"> ()</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">#1  0x4242424242 in</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd">definitely_not_a_bug</tspan><tspan fill="#f8f8f2"> ()</tspan></text>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms">
-      <text class="tt"><tspan fill="#f8f8f2">  #2  0x???        in </tspan><tspan fill="#ff5555">&lt;corrupted&gt;</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">#2  0x???        in</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff5555">&lt;corrupted&gt;</tspan></text>
     </g>
 
     <g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 2000ms">
@@ -148,7 +148,7 @@ Tip: it was a null pointer. it is always a null pointer.</desc>
     </g>
 
     <g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 2050ms">
-      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">  Tip: it was a null pointer. it is always a null pointer.</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">  Tip: It is always a null pointer.</tspan></text>
     </g>
       </g>
     </g>

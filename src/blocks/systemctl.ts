@@ -32,17 +32,21 @@ export const systemctlBlock: Block = {
 
     const timestamp = context.now.toISOString().slice(0, 19).replace('T', ' ');
 
+    const unitName = service.replace(/\.service$/, '');
     const lines = [
-      `● [[fg:cyan]]${service}[[/fg]] - ${description}`,
-      `     [[fg:purple]]Loaded:[[/fg]] loaded (/etc/systemd/${service}; [[fg:green]]enabled[[/fg]])`,
-      `     [[fg:purple]]Active:[[/fg]] [[fg:green]]active (running)[[/fg]] since boot`,
-      `   [[fg:purple]]Main PID:[[/fg]] ${pid} (${service.replace('.service', '')})`,
-      `      [[fg:purple]]Tasks:[[/fg]] ∞`,
-      `     [[fg:purple]]Memory:[[/fg]] ${memory}`,
+      `[[fg:green]]●[[/fg]] [[bold]][[fg:cyan]]${service}[[/fg]][[/bold]] - ${description}`,
+      `     [[dim]]Loaded:[[/dim]] loaded (/etc/systemd/system/${service}; [[fg:green]]enabled[[/fg]])`,
+      `     [[dim]]Active:[[/dim]] [[bold]][[fg:green]]active (running)[[/fg]][[/bold]] since boot`,
+      `   [[dim]]Main PID:[[/dim]] ${pid} (${unitName})`,
+      `      [[dim]]Tasks:[[/dim]] ∞`,
+      `     [[dim]]Memory:[[/dim]] ${memory}`,
     ];
 
-    for (const log of statusLines) {
-      lines.push(`${timestamp} ${service}[${pid}]: [[fg:green]]✓[[/fg]] ${log}`);
+    if (statusLines.length > 0) {
+      lines.push('');
+      for (const log of statusLines) {
+        lines.push(`[[dim]]${timestamp} ${unitName}[${pid}]:[[/dim]] [[fg:green]]✓[[/fg]] ${log}`);
+      }
     }
 
     return {

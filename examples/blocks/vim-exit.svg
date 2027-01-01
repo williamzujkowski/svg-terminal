@@ -2,10 +2,10 @@
   role="img" aria-label="Animated terminal showing: vim">
   <title>Animated terminal showing: vim</title>
   <desc>user@host:~$ vim
-~                              VIM - Vi IMproved
+~               VIM - Vi IMproved
 ~
-~                version 9.1.0
-~       by Bram Moolenaar et al.
+~                 version 9.1.0
+~           by Bram Moolenaar et al.
 ~
 How do you exit this thing?
 
@@ -104,27 +104,27 @@ type  :wq  to save and quit
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt"><tspan fill="#929395">~                              VIM - Vi IMproved</tspan></text>
+      <text class="tt"><tspan fill="#bd93f9">~</tspan><tspan fill="#f8f8f2" font-weight="bold">               VIM - Vi IMproved</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt"><tspan fill="#929395">~                                                </tspan></text>
+      <text class="tt"><tspan fill="#bd93f9">~</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt"><tspan fill="#929395">~                version 9.1.0                   </tspan></text>
+      <text class="tt"><tspan fill="#bd93f9">~</tspan><tspan fill="#f8f8f2" opacity="0.6">                 version 9.1.0</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt"><tspan fill="#929395">~       by Bram Moolenaar et al.                 </tspan></text>
+      <text class="tt"><tspan fill="#bd93f9">~</tspan><tspan fill="#f8f8f2" opacity="0.6">           by Bram Moolenaar et al.</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt"><tspan fill="#929395">~                                                </tspan></text>
+      <text class="tt"><tspan fill="#bd93f9">~</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms">
-      <text class="tt"><tspan fill="#f1fa8c">How do you exit this thing?</tspan></text>
+      <text class="tt"><tspan fill="#f1fa8c" font-weight="bold">How do you exit this thing?</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">
@@ -132,15 +132,15 @@ type  :wq  to save and quit
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms">
-      <text class="tt"><tspan fill="#f8f8f2">  type  </tspan><tspan fill="#8be9fd">:q</tspan><tspan fill="#f8f8f2">   to quit</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">type</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">:q</tspan><tspan fill="#f8f8f2">   to quit</tspan></text>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms">
-      <text class="tt"><tspan fill="#f8f8f2">  type  </tspan><tspan fill="#8be9fd">:q!</tspan><tspan fill="#f8f8f2">  to force-quit without saving</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">type</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">:q!</tspan><tspan fill="#f8f8f2">  to force-quit without saving</tspan></text>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms">
-      <text class="tt"><tspan fill="#f8f8f2">  type  </tspan><tspan fill="#8be9fd">:wq</tspan><tspan fill="#f8f8f2">  to save and quit</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#f8f8f2" opacity="0.6">type</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">:wq</tspan><tspan fill="#f8f8f2">  to save and quit</tspan></text>
     </g>
 
     <g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 2000ms">

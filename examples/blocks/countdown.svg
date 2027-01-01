@@ -2,7 +2,7 @@
   role="img" aria-label="Animated terminal showing: ./launch.sh">
   <title>Animated terminal showing: ./launch.sh</title>
   <desc>user@host:~$ ./launch.sh
-T- 5...</desc>
+🚀 LIFT-OFF</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -25,6 +25,7 @@ T- 5...</desc>
        prefers-reduced-motion the @media block kills animation-duration so
        the underlying opacity attribute applies. */
     @keyframes frame-cycle-6 { 0%, 16.6667% { opacity: 1; } 16.6767%, 100% { opacity: 0; } }
+    @keyframes frame-hold-end { from { opacity: 1; } to { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -93,7 +94,7 @@ T- 5...</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt frame-cycle-6" opacity="1" style="animation: frame-cycle-6 6000ms linear 0ms 1"><tspan fill="#f1fa8c">T- 5...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 1000ms 1"><tspan fill="#f1fa8c">T- 4...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 2000ms 1"><tspan fill="#f1fa8c">T- 3...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 3000ms 1"><tspan fill="#f1fa8c">T- 2...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 4000ms 1"><tspan fill="#f1fa8c">T- 1...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 5000ms 1"><tspan fill="#50fa7b" font-weight="bold">🚀 LIFT-OFF</tspan></text>
+      <text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 0ms 1 forwards"><tspan fill="#f1fa8c">T-05...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 1000ms 1 forwards"><tspan fill="#f1fa8c">T-04...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 2000ms 1 forwards"><tspan fill="#f1fa8c">T-03...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 3000ms 1 forwards"><tspan fill="#f1fa8c">T-02...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-cycle-6 6000ms linear 4000ms 1 forwards"><tspan fill="#f1fa8c">T-01...</tspan></text><text class="tt frame-cycle-6" opacity="0" style="animation: frame-hold-end 10ms linear 5000ms 1 forwards"><tspan fill="#50fa7b" font-weight="bold">🚀 LIFT-OFF</tspan></text>
     </g>
       </g>
     </g>

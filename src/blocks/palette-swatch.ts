@@ -31,7 +31,7 @@ export const paletteSwatchBlock: Block = {
     const swatches = COLOR_NAMES.map(c => `[[fg:${c}]]${glyph}[[/fg]]`).join(' ');
     return {
       command,
-      lines: [`${label} ${swatches}`],
+      lines: [`[[dim]]${label}[[/dim]] ${swatches}`],
     };
   },
 };

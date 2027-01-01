@@ -5,7 +5,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createDoubleBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { fetchJson } from '../core/http.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 import { hashConfig } from '../core/cache.js';
@@ -14,7 +14,7 @@ const weatherSchema = z.object({
   location: z.string().optional(),
   units: z.enum(['imperial', 'metric', 'both']).optional(),
   compact: z.boolean().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(16).max(200).optional(),
   command: z.string().optional(),
 }).strict();
 
@@ -99,17 +99,17 @@ function formatWeather(
 
   if (compact) {
     return [
-      `[[fg:cyan]]${locationStr}[[/fg]]`,
-      `${desc}  ${temp}  Humidity: ${current.humidity}%`,
+      `[[bold]][[fg:cyan]]${locationStr}[[/fg]][[/bold]]`,
+      `${desc}  [[bold]]${temp}[[/bold]]  [[dim]]Humidity:[[/dim]] ${current.humidity}%`,
     ];
   }
 
   return [
     '',
-    `[[fg:cyan]]WEATHER: ${locationStr}[[/fg]]`,
+    `[[bold]][[fg:cyan]]WEATHER: ${locationStr}[[/fg]][[/bold]]`,
     `${desc}  [[bold]]${temp}[[/bold]]`,
-    `Humidity: ${current.humidity}%   Wind: ${wind}`,
-    `Feels Like: ${feels}   UV: ${current.uvIndex}`,
+    `[[dim]]Humidity:[[/dim]] ${current.humidity}%   [[dim]]Wind:[[/dim]] ${wind}`,
+    `[[dim]]Feels Like:[[/dim]] ${feels}   [[dim]]UV:[[/dim]] ${current.uvIndex}`,
     '',
   ];
 }
@@ -122,7 +122,7 @@ export const weatherBlock: Block = {
   cacheable: true,
 
   async render(context: BlockContext, config: Record<string, unknown>): Promise<BlockResult> {
-    const location = (config['location'] as string) ?? '';
+    const location = ((config['location'] as string) ?? '').trim();
     const units = (config['units'] as string) ?? 'both';
     const compact = (config['compact'] as boolean) ?? false;
     const width = resolveBoxWidth(config['width'] as number | undefined, context);
@@ -138,7 +138,8 @@ export const weatherBlock: Block = {
       };
     }
 
-    const url = `https://wttr.in/${encodeWttrLocation(location)}?format=j1`;
+    const encodedLoc = encodeWttrLocation(location);
+    const url = `https://wttr.in/${encodedLoc}?format=j1`;
     const cacheKey = `weather:${hashConfig(config)}`;
     const data = context.useCache
       ? await context.useCache(cacheKey, () => fetchJson<WttrResponse>(url, timeout))
@@ -146,21 +147,33 @@ export const weatherBlock: Block = {
 
     let lines: string[];
     let isFallback = false;
+    let separatorAfter: number[] | undefined;
     if (data?.current_condition?.length) {
       lines = formatWeather(data, location, units, compact);
+      if (!compact) separatorAfter = [1];
     } else {
-      lines = [
-        '',
-        '[[fg:yellow]]Weather data unavailable[[/fg]]',
-        `Location: ${location}`,
-        '',
-      ];
+      lines = compact
+        ? [`[[fg:yellow]]Weather data unavailable[[/fg]]`, `[[dim]]Location:[[/dim]] ${location}`]
+        : [
+            '',
+            '[[fg:yellow]]Weather data unavailable[[/fg]]',
+            `[[dim]]Location:[[/dim]] ${location}`,
+            '',
+          ];
       isFallback = true;
     }
 
-    const box = compact ? undefined : createDoubleBox(lines, width);
+    const box = compact
+      ? undefined
+      : createBox({
+          style: 'double',
+          width,
+          lines,
+          separatorAfter,
+          wrap: true,
+        });
     return {
-      command: (config['command'] as string) ?? `curl wttr.in/${location}`,
+      command: (config['command'] as string) ?? `curl wttr.in/${encodedLoc}`,
       lines: box ? box.split('\n') : lines,
       typing: 'fast',
       pause: 'medium',
@@ -178,9 +191,9 @@ export async function fetchWeatherSummary(
   units: string,
   timeout: number,
 ): Promise<string | null> {
-  if (!location) return null;
+  if (!location.trim()) return null;
 
-  const url = `https://wttr.in/${encodeWttrLocation(location)}?format=j1`;
+  const url = `https://wttr.in/${encodeWttrLocation(location.trim())}?format=j1`;
   const data = await fetchJson<WttrResponse>(url, timeout);
 
   if (!data?.current_condition?.length) return null;

@@ -147,38 +147,116 @@ export function padToWidth(str: string, targetWidth: number, padChar = ' '): str
   return str + padChar.repeat(padding);
 }
 
-/** Truncate a string to a maximum display width with ellipsis. */
+/** Closing tag for a given opening [[markup]] tag. */
+function closingTagFor(openTag: string): string {
+  if (openTag.startsWith('[[fg:')) return '[[/fg]]';
+  if (openTag.startsWith('[[bg:')) return '[[/bg]]';
+  if (openTag === '[[bold]]') return '[[/bold]]';
+  if (openTag === '[[dim]]') return '[[/dim]]';
+  return '';
+}
+
+/** Close currently open markup tags in LIFO order. */
+function closeAllTags(stack: string[]): string {
+  let out = '';
+  for (let i = stack.length - 1; i >= 0; i--) {
+    out += closingTagFor(stack[i]!);
+  }
+  return out;
+}
+
+/** Reopen tags from a stack in FIFO order. */
+function reopenTags(stack: string[]): string {
+  return stack.join('');
+}
+
+/** Tokenize text into [[markup]] tags and single visible codepoints (zero ReDoS). */
+function tokenizeMarkup(str: string): Array<{ isTag: boolean; value: string }> {
+  const tokens: Array<{ isTag: boolean; value: string }> = [];
+  let pos = 0;
+  while (pos < str.length) {
+    const open = str.indexOf('[[', pos);
+    if (open === -1) {
+      for (const ch of str.slice(pos)) tokens.push({ isTag: false, value: ch });
+      break;
+    }
+    if (open > pos) {
+      for (const ch of str.slice(pos, open)) tokens.push({ isTag: false, value: ch });
+    }
+    if (str[open + 2] === '[') {
+      tokens.push({ isTag: false, value: '[' });
+      pos = open + 1;
+      continue;
+    }
+    const close = str.indexOf(']]', open);
+    if (close === -1) {
+      for (const ch of str.slice(open)) tokens.push({ isTag: false, value: ch });
+      break;
+    }
+    tokens.push({ isTag: true, value: str.slice(open, close + 2) });
+    pos = close + 2;
+  }
+  return tokens;
+}
+
+/** Update an open-tag stack for a single [[tag]] token. */
+function updateTagStack(stack: string[], tag: string): void {
+  if (tag.startsWith('[[/')) {
+    if (stack.length > 0) stack.pop();
+  } else {
+    stack.push(tag);
+  }
+}
+
+/** Truncate a string to a maximum display width with ellipsis, preserving [[markup]]. */
 export function truncateToWidth(str: string, maxWidth: number): string {
   if (getDisplayWidth(str) <= maxWidth) return str;
+  if (maxWidth <= 3) return '...'.slice(0, Math.max(0, maxWidth));
 
+  const tokens = tokenizeMarkup(str);
+  const stack: string[] = [];
   let width = 0;
   let result = '';
-  for (const char of str) {
-    const charWidth = getDisplayWidth(char);
-    if (width + charWidth + 3 > maxWidth) return result + '...';
-    result += char;
+
+  for (const tok of tokens) {
+    if (tok.isTag) {
+      updateTagStack(stack, tok.value);
+      result += tok.value;
+      continue;
+    }
+    const charWidth = getDisplayWidth(tok.value);
+    if (width + charWidth + 3 > maxWidth) {
+      return result + closeAllTags(stack) + '...';
+    }
+    result += tok.value;
     width += charWidth;
   }
-  return result;
+  return result + closeAllTags(stack);
 }
 
 /**
  * Break a single word that exceeds maxWidth into character-level chunks.
- * Returns array of chunks, each fitting within maxWidth.
+ * Markup-aware: preserves open/close tags across chunk boundaries.
  */
 function breakLongWord(word: string, maxWidth: number): string[] {
   const chunks: string[] = [];
+  const stack: string[] = [];
   let chunk = '';
   let chunkWidth = 0;
 
-  for (const char of word) {
-    const charWidth = getDisplayWidth(char);
-    if (chunkWidth + charWidth > maxWidth && chunk !== '') {
-      chunks.push(chunk);
-      chunk = char;
+  for (const tok of tokenizeMarkup(word)) {
+    if (tok.isTag) {
+      updateTagStack(stack, tok.value);
+      chunk += tok.value;
+      continue;
+    }
+    const charWidth = getDisplayWidth(tok.value);
+    if (chunkWidth + charWidth > maxWidth && chunkWidth > 0) {
+      chunks.push(chunk + closeAllTags(stack));
+      chunk = reopenTags(stack) + tok.value;
       chunkWidth = charWidth;
     } else {
-      chunk += char;
+      chunk += tok.value;
       chunkWidth += charWidth;
     }
   }
@@ -188,6 +266,8 @@ function breakLongWord(word: string, maxWidth: number): string[] {
 
 /**
  * Wrap text to fit within a max width, breaking at word boundaries.
+ * Markup-aware: keeps [[style]] tags balanced across wrapped lines so
+ * continuation lines retain color/weight styling.
  * Falls back to character-level breaking for words exceeding maxWidth.
  * Indent is prepended to continuation lines (not the first line).
  */
@@ -196,46 +276,57 @@ export function wrapText(text: string, maxWidth: number, indent = ''): string[] 
 
   const words = text.split(/\s+/);
   const lines: string[] = [];
+  const openTags: string[] = [];
   let currentLine = '';
 
   for (const word of words) {
+    if (!word) continue;
     const wordWidth = getDisplayWidth(word);
+    const wordTagsBefore = [...openTags];
+
+    // Update openTags snapshot after consuming this word's tags
+    const wordTokens = tokenizeMarkup(word);
+    const tagsAfterWord = [...openTags];
+    for (const tok of wordTokens) {
+      if (tok.isTag) updateTagStack(tagsAfterWord, tok.value);
+    }
 
     // Handle words longer than maxWidth — break character-by-character
     if (wordWidth > maxWidth) {
-      // Push current partial line first
       if (currentLine !== '') {
-        lines.push(currentLine);
+        lines.push(currentLine + closeAllTags(wordTagsBefore));
         currentLine = '';
       }
-      const chunks = breakLongWord(word, maxWidth);
+      const prefixedWord = reopenTags(wordTagsBefore) + word;
+      const avail = lines.length > 0 ? Math.max(1, maxWidth - getDisplayWidth(indent)) : maxWidth;
+      const chunks = breakLongWord(prefixedWord, avail);
       for (const chunk of chunks) {
         if (lines.length === 0 && currentLine === '') {
-          // First line, no indent
           currentLine = chunk;
         } else {
           if (currentLine !== '') lines.push(currentLine);
           currentLine = indent + chunk;
         }
       }
+      openTags.length = 0;
+      openTags.push(...tagsAfterWord);
       continue;
     }
 
     const lineWidth = getDisplayWidth(currentLine);
 
     if (currentLine === '') {
-      // Starting a new line
-      currentLine = lines.length > 0 ? indent + word : word;
+      currentLine = (lines.length > 0 ? indent + reopenTags(wordTagsBefore) : '') + word;
     } else if (lineWidth + 1 + wordWidth <= maxWidth) {
-      // Word fits on current line
       currentLine += ' ' + word;
     } else {
-      // Word doesn't fit — start new line
-      lines.push(currentLine);
-      currentLine = indent + word;
+      lines.push(currentLine + closeAllTags(wordTagsBefore));
+      currentLine = indent + reopenTags(wordTagsBefore) + word;
     }
+    openTags.length = 0;
+    openTags.push(...tagsAfterWord);
   }
-  if (currentLine) lines.push(currentLine);
+  if (currentLine) lines.push(currentLine + closeAllTags(openTags));
   return lines;
 }
 

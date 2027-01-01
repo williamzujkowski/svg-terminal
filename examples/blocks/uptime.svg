@@ -97,7 +97,7 @@ System health: STABLE</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt" fill="#f8f8f2"> 13:37:00  up 632 days,  3:14,  1 user,  load average: 0.42, 0.37, 0.31</text>
+      <text class="tt"><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2" opacity="0.6">13:37:00</tspan><tspan fill="#f8f8f2">  up </tspan><tspan fill="#8be9fd">632 days</tspan><tspan fill="#f8f8f2">,  3:14,  1 user,  </tspan><tspan fill="#f8f8f2" opacity="0.6">load average:</tspan><tspan fill="#f8f8f2"> 0.42, 0.37, 0.31</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
@@ -113,7 +113,7 @@ System health: STABLE</desc>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt"><tspan fill="#f8f8f2">System health: </tspan><tspan fill="#50fa7b">STABLE</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">System health:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">STABLE</tspan></text>
     </g>
       </g>
     </g>

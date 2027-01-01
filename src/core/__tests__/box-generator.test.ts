@@ -127,6 +127,16 @@ describe('wrapText', () => {
     const result = wrapText('[[fg:red]]hello world[[/fg]]', 50);
     expect(result).toEqual(['[[fg:red]]hello world[[/fg]]']);
   });
+
+  it('closes and reopens markup tags across wrapped continuation lines', () => {
+    const result = wrapText('[[fg:cyan]][[bold]]alpha beta gamma delta[[/bold]][[/fg]]', 12);
+    expect(result.length).toBeGreaterThan(1);
+    expect(result[0]).toContain('[[/bold]][[/fg]]');
+    expect(result[1]).toMatch(/^\[\[fg:cyan\]\]\[\[bold\]\]/);
+    for (const line of result) {
+      expect(getDisplayWidth(line)).toBeLessThanOrEqual(12);
+    }
+  });
 });
 
 // ============================================================================
@@ -163,6 +173,13 @@ describe('truncateToWidth', () => {
     const result = truncateToWidth('hello world this is long', 15);
     expect(getDisplayWidth(result)).toBeLessThanOrEqual(15);
     expect(result).toContain('...');
+  });
+
+  it('closes open markup tags before ellipsis when truncating', () => {
+    const result = truncateToWidth('[[fg:green]][[bold]]hello world this is long[[/bold]][[/fg]]', 12);
+    expect(getDisplayWidth(result)).toBeLessThanOrEqual(12);
+    expect(result).toContain('[[/bold]][[/fg]]...');
+    expect(result).not.toMatch(/\[\[fg:[^\]]*$/);
   });
 });
 

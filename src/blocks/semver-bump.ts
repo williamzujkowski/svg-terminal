@@ -28,15 +28,17 @@ export const semverBumpBlock: Block = {
       patch: `${maj}.${min}.${patch + 1}`,
     };
     const tag = (kind: 'major' | 'minor' | 'patch'): string => {
-      const color = kind === highlight ? 'green' : 'comment';
-      const arrow = kind === highlight ? '→' : ' ';
-      return `  [[fg:${color}]]${arrow} ${kind.padEnd(5)} ${bumps[kind]}[[/fg]]`;
+      const active = kind === highlight;
+      const color = active ? 'green' : 'comment';
+      const arrow = active ? '→' : ' ';
+      const version = active ? `[[bold]]${bumps[kind]}[[/bold]]` : bumps[kind];
+      return `  [[fg:${color}]]${arrow} ${kind.padEnd(5)} ${version}[[/fg]]`;
     };
 
     return {
       command,
       lines: [
-        `[[fg:cyan]]current[[/fg]]   ${current}`,
+        `[[fg:cyan]]current[[/fg]]   [[bold]]${current}[[/bold]]`,
         '',
         tag('major'),
         tag('minor'),

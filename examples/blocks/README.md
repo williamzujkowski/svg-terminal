@@ -29,7 +29,7 @@ Regenerate: `npm run demo` (auto-built from `listBlocks()` so a new block gets a
 | `fork-bomb` | Mock fork-bomb warning with practical consequences | <img src="./fork-bomb.svg" alt="fork-bomb preview" width="320"/> |
 | `kernel-panic` | A friendly kernel panic / BSOD spoof | <img src="./kernel-panic.svg" alt="kernel-panic preview" width="320"/> |
 | `segfault` | Fake segmentation fault with a corrupted backtrace | <img src="./segfault.svg" alt="segfault preview" width="320"/> |
-| `whoami` | Real `whoami -a` style (default) or existential bullets via `verbose: true` | <img src="./whoami.svg" alt="whoami preview" width="320"/> |
+| `whoami` | Real `id` style (default) or existential bullets via `verbose: true` | <img src="./whoami.svg" alt="whoami preview" width="320"/> |
 | `last-login` | `last` output with embarrassing timestamps and parentheticals | <img src="./last-login.svg" alt="last-login preview" width="320"/> |
 | `finger` | Faux finger(1) user info card | <img src="./finger.svg" alt="finger preview" width="320"/> |
 | `who` | `who` output with ghost users (debugger, coffee, sanity) | <img src="./who.svg" alt="who preview" width="320"/> |
@@ -40,7 +40,7 @@ Regenerate: `npm run demo` (auto-built from `listBlocks()` so a new block gets a
 | `heartbeat` | Pulsing heart for a project you love | <img src="./heartbeat.svg" alt="heartbeat preview" width="320"/> |
 | `spinning-gear` | Rotating ASCII gear — the "machinery working" feel | <img src="./spinning-gear.svg" alt="spinning-gear preview" width="320"/> |
 | `blinking-eyes` | Kaomoji eyes that blink — README mascot that feels alive | <img src="./blinking-eyes.svg" alt="blinking-eyes preview" width="320"/> |
-| `countdown` | T-minus N..0..go! launch stinger | <img src="./countdown.svg" alt="countdown preview" width="320"/> |
+| `countdown` | T-minus N..1..go! launch stinger | <img src="./countdown.svg" alt="countdown preview" width="320"/> |
 | `sparkline` | ASCII sparkline (▁▂▄▇▆▅▃▂) for a metric trend | <img src="./sparkline.svg" alt="sparkline preview" width="320"/> |
 | `bbs-login` | Retro 1980s BBS welcome banner — pairs with amber / green-phosphor | <img src="./bbs-login.svg" alt="bbs-login preview" width="320"/> |
 | `build-badge` | Terminal-style project status card (tests / lint / coverage) | <img src="./build-badge.svg" alt="build-badge preview" width="320"/> |

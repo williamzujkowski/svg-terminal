@@ -1,14 +1,14 @@
-<svg width="640" height="456" viewBox="0 0 640 456" xmlns="http://www.w3.org/2000/svg"
+<svg width="640" height="482" viewBox="0 0 640 482" xmlns="http://www.w3.org/2000/svg"
   role="img" aria-label="Animated terminal showing: cat /etc/goodbye.txt">
   <title>Animated terminal showing: cat /etc/goodbye.txt</title>
   <desc>user@host:~$ cat /etc/goodbye.txt
 Thanks for visiting!
 May your:
-- Code compile without warnings
-- Tests pass on first try
-- Bugs be easily reproducible
-- Coffee stay hot
-- Git conflicts be minimal
+• Code compile without warnings
+• Tests pass on first try
+• Bugs be easily reproducible
+• Coffee stay hot
+• Git conflicts be minimal
 See you in the commits!</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
@@ -54,13 +54,13 @@ See you in the commits!</desc>
       </feMerge>
     </filter>
     <clipPath id="terminalViewport">
-      <rect x="0" y="40" width="640" height="416"/>
+      <rect x="0" y="40" width="640" height="442"/>
     </clipPath>
   </defs>
 
   <g filter="url(#shadow)">
     
-    <rect x="0" y="0" width="640" height="456"
+    <rect x="0" y="0" width="640" height="482"
           rx="12" ry="12"
           fill="#282a36"/>
     
@@ -81,7 +81,7 @@ See you in the commits!</desc>
     </text>
     
     <rect x="0" y="40" width="640"
-          height="416" fill="#282a36"/>
+          height="442" fill="#282a36"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
@@ -100,18 +100,19 @@ See you in the commits!</desc>
     </g>
 <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 7.7V-6.02Q3.08 -6.02 3.08 -6.02H576.52Q576.52 -6.02 576.52 -6.02V7.7M5.32 7.7V-3.78Q5.32 -3.78 5.32 -3.78H574.28Q574.28 -3.78 574.28 -3.78V7.7"/></g>
 <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">  Thanks for visiting!                                               </tspan></text></g>
-<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">  May your:                                                          </tspan></text></g>
-<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    - Code compile without warnings                                  </tspan></text></g>
-<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    - Tests pass on first try                                        </tspan></text></g>
-<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    - Bugs be easily reproducible                                    </tspan></text></g>
-<g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    - Coffee stay hot                                                </tspan></text></g>
-<g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    - Git conflicts be minimal                                       </tspan></text></g>
-<g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 2000ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 2050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">  See you in the commits!                                            </tspan></text></g>
-<g transform="translate(0, 327.6)" class="fade-in" style="animation-delay: 2100ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 352.8)" class="fade-in" style="animation-delay: 2150ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
+<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="168" lengthAdjust="spacingAndGlyphs" font-weight="bold">Thanks for visiting!</tspan><tspan x="184.8" fill="#f8f8f2" textLength="394.8" lengthAdjust="spacingAndGlyphs">                                               </tspan></text></g>
+<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M3.08 -6.02H576.52M5.32 -17.5V7.7M574.28 -17.5V7.7M5.32 -3.78H574.28"/></g>
+<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#f8f8f2" textLength="75.6" lengthAdjust="spacingAndGlyphs" opacity="0.6">May your:</tspan><tspan x="92.4" fill="#f8f8f2" textLength="487.2" lengthAdjust="spacingAndGlyphs">                                                          </tspan></text></g>
+<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    • Code compile without warnings                                  </tspan></text></g>
+<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    • Tests pass on first try                                        </tspan></text></g>
+<g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    • Bugs be easily reproducible                                    </tspan></text></g>
+<g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    • Coffee stay hot                                                </tspan></text></g>
+<g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 2000ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">    • Git conflicts be minimal                                       </tspan></text></g>
+<g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 2050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 327.6)" class="fade-in" style="animation-delay: 2100ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#f8f8f2" textLength="193.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">See you in the commits!</tspan><tspan x="210" fill="#f8f8f2" textLength="369.6" lengthAdjust="spacingAndGlyphs">                                            </tspan></text></g>
+<g transform="translate(0, 352.8)" class="fade-in" style="animation-delay: 2150ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 378)" class="fade-in" style="animation-delay: 2200ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
       </g>
     </g>
     

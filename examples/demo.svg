@@ -123,7 +123,7 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
 <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 7.7V-6.02Q3.08 -6.02 3.08 -6.02H752.92Q752.92 -6.02 752.92 -6.02V7.7M5.32 7.7V-3.78Q5.32 -3.78 5.32 -3.78H750.68Q750.68 -3.78 750.68 -3.78V7.7"/></g>
 <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M752.92 -17.5V7.7M5.32 -17.5V7.7M750.68 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="756" lengthAdjust="spacingAndGlyphs">                                                                                          </tspan></text></g>
 <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M752.92 -17.5V7.7M5.32 -17.5V7.7M750.68 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="100.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">SVG-TERMINAL</tspan><tspan x="117.6" fill="#f8f8f2" textLength="8.4" lengthAdjust="spacingAndGlyphs"> </tspan><tspan x="126" fill="#f8f8f2" textLength="67.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">v2026.05</tspan><tspan x="193.2" fill="#f8f8f2" textLength="562.8" lengthAdjust="spacingAndGlyphs">                                                                   </tspan></text></g>
-<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M752.92 -17.5V7.7M5.32 -17.5V7.7M750.68 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="756" lengthAdjust="spacingAndGlyphs">  Animated terminals in your README, declarative YAML in.                                 </tspan></text></g>
+<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M752.92 -17.5V7.7M5.32 -17.5V7.7M750.68 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#f8f8f2" textLength="462" lengthAdjust="spacingAndGlyphs" opacity="0.6">Animated terminals in your README, declarative YAML in.</tspan><tspan x="478.8" fill="#f8f8f2" textLength="277.2" lengthAdjust="spacingAndGlyphs">                                 </tspan></text></g>
 <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M752.92 -17.5V7.7M5.32 -17.5V7.7M750.68 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="756" lengthAdjust="spacingAndGlyphs">                                                                                          </tspan></text></g>
 <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H752.92Q752.92 -3.78 752.92 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H750.68Q750.68 -6.02 750.68 -6.02V-17.5"/></g>
 
@@ -141,39 +141,39 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 3600ms">
-      <text class="tt"><tspan fill="#8be9fd">dev@svg-terminal</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">dev@svg-terminal</tspan></text>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 3650ms">
-      <text class="tt"><tspan fill="#8be9fd">────────────────</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">────────────────</tspan></text>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 3700ms">
-      <text class="tt"><tspan fill="#8be9fd">OS</tspan><tspan fill="#f8f8f2">:        TerminalOS v1.0</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">OS</tspan><tspan fill="#f8f8f2">:        TerminalOS v1.0</tspan></text>
     </g>
 
     <g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 3750ms">
-      <text class="tt"><tspan fill="#8be9fd">Shell</tspan><tspan fill="#f8f8f2">:     bash 5.2</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">Shell</tspan><tspan fill="#f8f8f2">:     bash 5.2</tspan></text>
     </g>
 
     <g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 3800ms">
-      <text class="tt"><tspan fill="#8be9fd">Uptime</tspan><tspan fill="#f8f8f2">:    a long time</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">Uptime</tspan><tspan fill="#f8f8f2">:    a long time</tspan></text>
     </g>
 
     <g transform="translate(0, 327.6)" class="fade-in" style="animation-delay: 3850ms">
-      <text class="tt"><tspan fill="#8be9fd">Role</tspan><tspan fill="#f8f8f2">:      Library Author</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">Role</tspan><tspan fill="#f8f8f2">:      Library Author</tspan></text>
     </g>
 
     <g transform="translate(0, 352.8)" class="fade-in" style="animation-delay: 3900ms">
-      <text class="tt"><tspan fill="#8be9fd">Location</tspan><tspan fill="#f8f8f2">:  localhost</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">Location</tspan><tspan fill="#f8f8f2">:  localhost</tspan></text>
     </g>
 
     <g transform="translate(0, 378)" class="fade-in" style="animation-delay: 3950ms">
-      <text class="tt"><tspan fill="#8be9fd">Languages</tspan><tspan fill="#f8f8f2">: TypeScript, SVG, SMIL</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">Languages</tspan><tspan fill="#f8f8f2">: TypeScript, SVG, SMIL</tspan></text>
     </g>
 
     <g transform="translate(0, 403.2)" class="fade-in" style="animation-delay: 4000ms">
-      <text class="tt"><tspan fill="#8be9fd">Editor</tspan><tspan fill="#f8f8f2">:    vim (still trying to exit)</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd" font-weight="bold">Editor</tspan><tspan fill="#f8f8f2">:    vim (still trying to exit)</tspan></text>
     </g>
 
     <g transform="translate(0, 428.4)" class="fade-in" style="animation-delay: 4050ms">
@@ -231,7 +231,7 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 655.2)" class="fade-in" style="animation-delay: 8900ms">
-      <text class="tt frame-cycle-2" opacity="1" style="animation: frame-cycle-2 2000ms linear 0ms infinite"><tspan fill="#f8f8f2">uptime  </tspan><tspan fill="#8be9fd">13:37:00</tspan></text><text class="tt frame-cycle-2" opacity="0" style="animation: frame-cycle-2 2000ms linear 1000ms infinite"><tspan fill="#f8f8f2">uptime  </tspan><tspan fill="#8be9fd">13·37·00</tspan></text>
+      <text class="tt frame-cycle-2" opacity="1" style="animation: frame-cycle-2 2000ms linear 0ms infinite"><tspan fill="#f8f8f2" opacity="0.6">uptime</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">13:37:00</tspan></text><text class="tt frame-cycle-2" opacity="0" style="animation: frame-cycle-2 2000ms linear 1000ms infinite"><tspan fill="#f8f8f2" opacity="0.6">uptime</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd" font-weight="bold">13</tspan><tspan fill="#f8f8f2" opacity="0.6">:</tspan><tspan fill="#8be9fd" font-weight="bold">37</tspan><tspan fill="#f8f8f2" opacity="0.6">:</tspan><tspan fill="#8be9fd" font-weight="bold">00</tspan></text>
     </g>
 
     <g transform="translate(0, 680.4)">
@@ -265,7 +265,7 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 756)" class="fade-in" style="animation-delay: 14300ms">
-      <text class="tt"><tspan fill="#f8f8f2">theme: </tspan><tspan fill="#ff5555">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f1fa8c">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#bd93f9">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff79c6">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8a871">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff6e6e">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#69ff94">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ffffa5">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#d6acff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff92df">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#a4ffff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ffffff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#929395">█</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">theme:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff5555">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f1fa8c">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#bd93f9">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff79c6">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8a871">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff6e6e">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#69ff94">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ffffa5">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#d6acff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff92df">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#a4ffff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ffffff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#929395">█</tspan></text>
     </g>
       </g>
     </g>

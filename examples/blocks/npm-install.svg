@@ -13,6 +13,7 @@ is-anything@1.0.0
 universe@∞
 string-utils@1.0.0
 ... 842 more packages
+
 ⚠ 3 vulnerabilities (1 moderate, 2 high)
 Run `npm audit fix` to fix them
 
@@ -108,7 +109,7 @@ Worth it? Absolutely not. Did we do it anyway? Yes.</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt" fill="#f8f8f2">added 847 packages in 42.0s</text>
+      <text class="tt"><tspan fill="#f8f8f2">added </tspan><tspan fill="#f8f8f2" font-weight="bold">847</tspan><tspan fill="#f8f8f2"> packages in 42.0s</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
@@ -116,51 +117,51 @@ Worth it? Absolutely not. Did we do it anyway? Yes.</desc>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
-      <text class="tt" fill="#f8f8f2">Dependencies resolved:</text>
+      <text class="tt"><tspan fill="#f8f8f2" font-weight="bold">Dependencies resolved:</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt" fill="#f8f8f2">├── left-pad@1.0.0</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">└── </tspan><tspan fill="#8be9fd">left-pad</tspan><tspan fill="#f8f8f2" opacity="0.6">@1.0.0</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">
-      <text class="tt" fill="#f8f8f2">│   ├── is-string@1.0.0</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">    ├── </tspan><tspan fill="#8be9fd">is-string</tspan><tspan fill="#f8f8f2" opacity="0.6">@1.0.0</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms">
-      <text class="tt" fill="#f8f8f2">│   │   ├── is-object@1.0.0</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">    │   └── </tspan><tspan fill="#8be9fd">is-object</tspan><tspan fill="#f8f8f2" opacity="0.6">@1.0.0</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms">
-      <text class="tt" fill="#f8f8f2">│   │   │   ├── is-thing@1.0.0</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">    │       └── </tspan><tspan fill="#8be9fd">is-thing</tspan><tspan fill="#f8f8f2" opacity="0.6">@1.0.0</tspan></text>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms">
-      <text class="tt" fill="#f8f8f2">│   │   │   │   └── is-anything@1.0.0</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">    │           └── </tspan><tspan fill="#8be9fd">is-anything</tspan><tspan fill="#f8f8f2" opacity="0.6">@1.0.0</tspan></text>
     </g>
 
     <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms">
-      <text class="tt" fill="#f8f8f2">│   │   │   │       └── universe@∞</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">    │               └── </tspan><tspan fill="#8be9fd">universe</tspan><tspan fill="#f8f8f2" opacity="0.6">@∞</tspan></text>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms">
-      <text class="tt" fill="#f8f8f2">│   └── string-utils@1.0.0</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">    └── </tspan><tspan fill="#8be9fd">string-utils</tspan><tspan fill="#f8f8f2" opacity="0.6">@1.0.0</tspan></text>
     </g>
 
     <g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 2000ms">
-      <text class="tt" fill="#f8f8f2">│       └── ... 842 more packages</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">        └── ... 842 more packages</tspan></text>
     </g>
 
     <g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 2050ms">
-      <text class="tt" fill="#f8f8f2">│</text>
+      <text class="tt" fill="#f8f8f2"></text>
     </g>
 
     <g transform="translate(0, 327.6)" class="fade-in" style="animation-delay: 2100ms">
-      <text class="tt"><tspan fill="#f1fa8c">⚠ 3 vulnerabilities (1 moderate, 2 high)</tspan></text>
+      <text class="tt"><tspan fill="#f1fa8c">⚠ 3 vulnerabilities (1 moderate, </tspan><tspan fill="#ff5555" font-weight="bold">2 high</tspan><tspan fill="#f1fa8c">)</tspan></text>
     </g>
 
     <g transform="translate(0, 352.8)" class="fade-in" style="animation-delay: 2150ms">
-      <text class="tt" fill="#f8f8f2">  Run `npm audit fix` to fix them</text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">  Run `npm audit fix` to fix them</tspan></text>
     </g>
 
     <g transform="translate(0, 378)" class="fade-in" style="animation-delay: 2200ms">
@@ -168,7 +169,7 @@ Worth it? Absolutely not. Did we do it anyway? Yes.</desc>
     </g>
 
     <g transform="translate(0, 403.2)" class="fade-in" style="animation-delay: 2250ms">
-      <text class="tt" fill="#f8f8f2">Package size: 2.3 MB for a function that pads strings</text>
+      <text class="tt"><tspan fill="#f8f8f2">Package size: </tspan><tspan fill="#f8f8f2" font-weight="bold">2.3 MB</tspan><tspan fill="#f8f8f2"> for a function that pads strings</tspan></text>
     </g>
 
     <g transform="translate(0, 428.4)" class="fade-in" style="animation-delay: 2300ms">

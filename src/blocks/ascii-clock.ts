@@ -23,7 +23,7 @@ export const asciiClockBlock: Block = {
     const format = (config['format'] as '12h' | '24h') ?? '24h';
     const color = (config['color'] as string) ?? 'cyan';
     const label = (config['label'] as string) ?? '';
-    const command = (config['command'] as string) ?? 'date +%H:%M:%S';
+    const command = (config['command'] as string) ?? (format === '12h' ? 'date "+%I:%M:%S %p"' : 'date +%H:%M:%S');
 
     const h24 = context.now.getHours();
     const m = String(context.now.getMinutes()).padStart(2, '0');
@@ -38,15 +38,18 @@ export const asciiClockBlock: Block = {
       hh = String(h24).padStart(2, '0');
     }
 
-    const labelPart = label ? `${label}  ` : '';
-    // Two frames: colons visible, then dim. Cycles ~1 Hz.
-    const frameWithColons = [`${labelPart}[[fg:${color}]]${hh}:${m}:${s}${suffix}[[/fg]]`];
-    const frameWithDots = [`${labelPart}[[fg:${color}]]${hh}·${m}·${s}${suffix}[[/fg]]`];
+    const labelPart = label ? `[[dim]]${label}[[/dim]]  ` : '';
+    const sepOn = `[[bold]][[fg:${color}]]:[[/fg]][[/bold]]`;
+    const sepOff = `[[dim]]:[[/dim]]`;
+    const boldPart = (v: string) => `[[bold]][[fg:${color}]]${v}[[/fg]][[/bold]]`;
+    // Two frames: bright colon vs dim colon. Cycles ~1 Hz.
+    const frameWithColons = [`${labelPart}${boldPart(hh)}${sepOn}${boldPart(m)}${sepOn}${boldPart(s)}${suffix ? `[[fg:${color}]]${suffix}[[/fg]]` : ''}`];
+    const frameWithDim = [`${labelPart}${boldPart(hh)}${sepOff}${boldPart(m)}${sepOff}${boldPart(s)}${suffix ? `[[fg:${color}]]${suffix}[[/fg]]` : ''}`];
 
     return {
       command,
       lines: frameWithColons,
-      animation: { frames: [frameWithColons, frameWithDots], fps: 1 },
+      animation: { frames: [frameWithColons, frameWithDim], fps: 1 },
     };
   },
 };

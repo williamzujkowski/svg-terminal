@@ -93,7 +93,7 @@
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt frame-cycle-2" opacity="1" style="animation: frame-cycle-2 2000ms linear 0ms infinite"><tspan fill="#8be9fd">13:37:00</tspan></text><text class="tt frame-cycle-2" opacity="0" style="animation: frame-cycle-2 2000ms linear 1000ms infinite"><tspan fill="#8be9fd">13·37·00</tspan></text>
+      <text class="tt frame-cycle-2" opacity="1" style="animation: frame-cycle-2 2000ms linear 0ms infinite"><tspan fill="#8be9fd" font-weight="bold">13:37:00</tspan></text><text class="tt frame-cycle-2" opacity="0" style="animation: frame-cycle-2 2000ms linear 1000ms infinite"><tspan fill="#8be9fd" font-weight="bold">13</tspan><tspan fill="#f8f8f2" opacity="0.6">:</tspan><tspan fill="#8be9fd" font-weight="bold">37</tspan><tspan fill="#f8f8f2" opacity="0.6">:</tspan><tspan fill="#8be9fd" font-weight="bold">00</tspan></text>
     </g>
       </g>
     </g>

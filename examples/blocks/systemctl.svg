@@ -1,15 +1,16 @@
-<svg width="640" height="305" viewBox="0 0 640 305" xmlns="http://www.w3.org/2000/svg"
+<svg width="640" height="330" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg"
   role="img" aria-label="Animated terminal showing: systemctl status dev-mode.service">
   <title>Animated terminal showing: systemctl status dev-mode.service</title>
   <desc>user@host:~$ systemctl status dev-mode.service
 ● dev-mode.service - Development Mode Service
-Loaded: loaded (/etc/systemd/dev-mode.service; enabled)
+Loaded: loaded (/etc/systemd/system/dev-mode.service; enabled)
 Active: active (running) since boot
 Main PID: 1337 (dev-mode)
 Tasks: ∞
 Memory: 42.0M
-2026-05-25 13:37:00 dev-mode.service[1337]: ✓ Service started successfully
-2026-05-25 13:37:00 dev-mode.service[1337]: ✓ Maximum productivity achieved</desc>
+
+2026-05-25 13:37:00 dev-mode[1337]: ✓ Service started successfully
+2026-05-25 13:37:00 dev-mode[1337]: ✓ Maximum productivity achieved</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -54,13 +55,13 @@ Memory: 42.0M
       </feMerge>
     </filter>
     <clipPath id="terminalViewport">
-      <rect x="0" y="40" width="640" height="265"/>
+      <rect x="0" y="40" width="640" height="290"/>
     </clipPath>
   </defs>
 
   <g filter="url(#shadow)">
     
-    <rect x="0" y="0" width="640" height="305"
+    <rect x="0" y="0" width="640" height="330"
           rx="12" ry="12"
           fill="#282a36"/>
     
@@ -81,7 +82,7 @@ Memory: 42.0M
     </text>
     
     <rect x="0" y="40" width="640"
-          height="265" fill="#282a36"/>
+          height="290" fill="#282a36"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
@@ -100,35 +101,39 @@ Memory: 42.0M
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 2100ms">
-      <text class="tt"><tspan fill="#f8f8f2">● </tspan><tspan fill="#8be9fd">dev-mode.service</tspan><tspan fill="#f8f8f2"> - Development Mode Service</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">●</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd" font-weight="bold">dev-mode.service</tspan><tspan fill="#f8f8f2"> - Development Mode Service</tspan></text>
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 2150ms">
-      <text class="tt"><tspan fill="#f8f8f2">     </tspan><tspan fill="#ff79c6">Loaded:</tspan><tspan fill="#f8f8f2"> loaded (/etc/systemd/dev-mode.service; </tspan><tspan fill="#50fa7b">enabled</tspan><tspan fill="#f8f8f2">)</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">     </tspan><tspan fill="#f8f8f2" opacity="0.6">Loaded:</tspan><tspan fill="#f8f8f2"> loaded (/etc/systemd/system/dev-mode.service; </tspan><tspan fill="#50fa7b">enabled</tspan><tspan fill="#f8f8f2">)</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 2200ms">
-      <text class="tt"><tspan fill="#f8f8f2">     </tspan><tspan fill="#ff79c6">Active:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">active (running)</tspan><tspan fill="#f8f8f2"> since boot</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">     </tspan><tspan fill="#f8f8f2" opacity="0.6">Active:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b" font-weight="bold">active (running)</tspan><tspan fill="#f8f8f2"> since boot</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 2250ms">
-      <text class="tt"><tspan fill="#f8f8f2">   </tspan><tspan fill="#ff79c6">Main PID:</tspan><tspan fill="#f8f8f2"> 1337 (dev-mode)</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">   </tspan><tspan fill="#f8f8f2" opacity="0.6">Main PID:</tspan><tspan fill="#f8f8f2"> 1337 (dev-mode)</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 2300ms">
-      <text class="tt"><tspan fill="#f8f8f2">      </tspan><tspan fill="#ff79c6">Tasks:</tspan><tspan fill="#f8f8f2"> ∞</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">      </tspan><tspan fill="#f8f8f2" opacity="0.6">Tasks:</tspan><tspan fill="#f8f8f2"> ∞</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 2350ms">
-      <text class="tt"><tspan fill="#f8f8f2">     </tspan><tspan fill="#ff79c6">Memory:</tspan><tspan fill="#f8f8f2"> 42.0M</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">     </tspan><tspan fill="#f8f8f2" opacity="0.6">Memory:</tspan><tspan fill="#f8f8f2"> 42.0M</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 2400ms">
-      <text class="tt"><tspan fill="#f8f8f2">2026-05-25 13:37:00 dev-mode.service[1337]: </tspan><tspan fill="#50fa7b">✓</tspan><tspan fill="#f8f8f2"> Service started successfully</tspan></text>
+      <text class="tt" fill="#f8f8f2"></text>
     </g>
 
     <g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 2450ms">
-      <text class="tt"><tspan fill="#f8f8f2">2026-05-25 13:37:00 dev-mode.service[1337]: </tspan><tspan fill="#50fa7b">✓</tspan><tspan fill="#f8f8f2"> Maximum productivity achieved</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">2026-05-25 13:37:00 dev-mode[1337]:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">✓</tspan><tspan fill="#f8f8f2"> Service started successfully</tspan></text>
+    </g>
+
+    <g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 2500ms">
+      <text class="tt"><tspan fill="#f8f8f2" opacity="0.6">2026-05-25 13:37:00 dev-mode[1337]:</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">✓</tspan><tspan fill="#f8f8f2"> Maximum productivity achieved</tspan></text>
     </g>
       </g>
     </g>

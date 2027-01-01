@@ -21,9 +21,9 @@ export const sudoSandwichBlock: Block = {
     return {
       command,
       lines: [
-        `[sudo] password for ${user}:`,
+        `[[dim]][sudo] password for ${user}:[[/dim]]`,
         '',
-        '[[fg:green]]OK.[[/fg]]',
+        '[[bold]][[fg:green]]Okay.[[/fg]][[/bold]]',
         '',
         '[[dim]]  (Reference: https://xkcd.com/149/)[[/dim]]',
       ],

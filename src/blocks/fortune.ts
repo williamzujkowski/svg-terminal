@@ -8,25 +8,23 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createRoundedBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 
 const fortuneConfigSchema = z.object({
-  fortunes: z.array(z.string()).optional(),
+  fortunes: z.array(z.string()).min(1).optional(),
   command: z.string().optional(),
-  width: z.number().positive().optional(),
+  width: z.number().int().min(12).max(200).optional(),
   color: z.string().optional(),
 }).strict();
 
 /**
- * Default fortune pool — expanded from 3 entries to ~28 dev classics so the
- * daily rotation actually feels random, and so the `quote` block has a real
- * offline fallback pool instead of one Steve Jobs quote.
+ * Default fortune pool — 26 dev classics with author attribution where
+ * applicable, shared with the `quote` block for offline fallback variety.
  */
 export const DEFAULT_FORTUNES: readonly string[] = [
   'The best code is no code at all.',
   'Talk is cheap. Show me the code. — Linus Torvalds',
-  'First, solve the problem. Then, write the code.',
   'Premature optimization is the root of all evil. — Donald Knuth',
   'Walking on water and developing software from a specification are easy if both are frozen. — Edward Berard',
   'Simplicity is the soul of efficiency. — Austin Freeman',
@@ -51,7 +49,6 @@ export const DEFAULT_FORTUNES: readonly string[] = [
   'A good programmer is someone who always looks both ways before crossing a one-way street. — Doug Linder',
   'The computer was born to solve problems that did not exist before. — Bill Gates',
   'First, solve the problem. Then write the code. — John Johnson',
-  'Programs are meant to be read by humans and only incidentally for computers to execute. — Donald Knuth',
 ];
 
 /** Fortune/quote block. */
@@ -68,8 +65,17 @@ export const fortuneBlock: Block = {
     // Daily rotation — keeps CI output stable for a 24h window.
     const index = Math.floor(context.now.getTime() / 86400000) % fortunes.length;
     const fortune = fortunes[index] ?? fortunes[0] ?? '';
+    const match = /^(.*?)\s*—\s*(.+)$/.exec(fortune);
+    const bodyLines = match
+      ? [match[1]!, `[[dim]]— ${match[2]!}[[/dim]]`]
+      : [fortune];
 
-    const box = createRoundedBox(['', ` ${fortune}`, ''], width);
+    const box = createBox({
+      style: 'rounded',
+      width,
+      lines: ['', ...bodyLines, ''],
+      wrap: true,
+    });
     const lines = box.split('\n');
 
     return { command, lines, color: config['color'] as string | undefined };

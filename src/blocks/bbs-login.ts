@@ -7,7 +7,7 @@ import type { Block, BlockContext, BlockResult } from '../types.js';
 
 const bbsLoginSchema = z.object({
   name: z.string().optional(),
-  baud: z.number().int().optional(),
+  baud: z.number().int().min(300).max(115200).optional(),
   motd: z.string().optional(),
   command: z.string().optional(),
 }).strict();
@@ -26,13 +26,13 @@ export const bbsLoginBlock: Block = {
     return {
       command,
       lines: [
-        'CONNECT 9600/ARQ/V.32',
+        `[[dim]]CONNECT ${baud}/ARQ/V.32[[/dim]]`,
         '',
-        `[[fg:cyan]]   _______ _    _ ____  ____  _____[[/fg]]`,
-        `[[fg:cyan]]  |__   __| |  | |  _ \\|  _ \\/ ____|[[/fg]]`,
-        `[[fg:cyan]]     | |  | |  | | |_) | |_) | (___[[/fg]]`,
-        `[[fg:cyan]]     | |  | |__| |  __/|  _ < \\___ \\[[/fg]]`,
-        `[[fg:cyan]]     |_|   \\____/|_|   |_| \\_\\____/[[/fg]]`,
+        '[[fg:cyan]]  ____  ____  ____[[/fg]]',
+        '[[fg:cyan]] | __ )| __ )/ ___|[[/fg]]',
+        '[[fg:cyan]] |  _ \\|  _ \\\\___ \\[[/fg]]',
+        '[[fg:cyan]] | |_) | |_) |___) |[[/fg]]',
+        '[[fg:cyan]] |____/|____/|____/[[/fg]]',
         '',
         `[[fg:yellow]]Welcome to ${name}, ${baud} baud.[[/fg]]`,
         `[[dim]]${motd}[[/dim]]`,

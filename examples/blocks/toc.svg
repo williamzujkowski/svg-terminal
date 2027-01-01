@@ -4,11 +4,11 @@
   <desc>user@host:~$ cat TOC.md
 Table of Contents
 
-• Introduction  → #introduction
+• Introduction     → #introduction
 • Getting Started  → #getting-started
-• Configuration  → #configuration
-• Examples  → #examples
-• Contributing  → #contributing</desc>
+• Configuration    → #configuration
+• Examples         → #examples
+• Contributing     → #contributing</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -107,23 +107,23 @@ Table of Contents
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms">
-      <text class="tt"><tspan fill="#f8f8f2">  • Introduction  </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #introduction</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">•</tspan><tspan fill="#f8f8f2"> Introduction     </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #introduction</tspan></text>
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms">
-      <text class="tt"><tspan fill="#f8f8f2">  • Getting Started  </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #getting-started</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">•</tspan><tspan fill="#f8f8f2"> Getting Started  </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #getting-started</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1000ms">
-      <text class="tt"><tspan fill="#f8f8f2">  • Configuration  </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #configuration</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">•</tspan><tspan fill="#f8f8f2"> Configuration    </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #configuration</tspan></text>
     </g>
 
     <g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms">
-      <text class="tt"><tspan fill="#f8f8f2">  • Examples  </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #examples</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">•</tspan><tspan fill="#f8f8f2"> Examples         </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #examples</tspan></text>
     </g>
 
     <g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1100ms">
-      <text class="tt"><tspan fill="#f8f8f2">  • Contributing  </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #contributing</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">•</tspan><tspan fill="#f8f8f2"> Contributing     </tspan><tspan fill="#f8f8f2" opacity="0.6">→ #contributing</tspan></text>
     </g>
       </g>
     </g>

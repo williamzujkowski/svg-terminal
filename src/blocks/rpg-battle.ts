@@ -10,29 +10,31 @@ import { resolveBoxWidth } from '../core/defaults.js';
 
 const partyMemberSchema = z.object({
   name: z.string(),
-  hp: z.number().int(),
-  maxHp: z.number().int(),
-  mp: z.number().int(),
-  maxMp: z.number().int(),
+  hp: z.number().int().min(0),
+  maxHp: z.number().int().min(1),
+  mp: z.number().int().min(0),
+  maxMp: z.number().int().min(1),
   status: z.string().optional(),
 }).strict();
 
 const rpgBattleSchema = z.object({
   command: z.string().optional(),
   bossName: z.string().optional(),
-  bossLevel: z.number().int().optional(),
-  bossHp: z.number().int().optional(),
-  bossMaxHp: z.number().int().optional(),
+  bossLevel: z.number().int().min(1).optional(),
+  bossHp: z.number().int().min(0).optional(),
+  bossMaxHp: z.number().int().min(1).optional(),
   party: z.array(partyMemberSchema).optional(),
   battleLog: z.array(z.string()).optional(),
 }).strict();
 
-function makeGauge(current: number, max: number, width = 10): string {
+function makeGauge(current: number, max: number, width: number, color: string): string {
   const safeMax = max > 0 ? max : 1;
   const ratio = Math.max(0, Math.min(1, current / safeMax));
   const filled = Math.round(ratio * width);
   const empty = width - filled;
-  return '█'.repeat(filled) + '░'.repeat(empty);
+  const filledPart = filled > 0 ? `[[fg:${color}]]${'█'.repeat(filled)}[[/fg]]` : '';
+  const emptyPart = empty > 0 ? `[[dim]]${'░'.repeat(empty)}[[/dim]]` : '';
+  return `${filledPart}${emptyPart}`;
 }
 
 export const rpgBattleBlock: Block = {
@@ -52,42 +54,59 @@ export const rpgBattleBlock: Block = {
       { name: 'MAGE', hp: 110, maxHp: 140, mp: 98, maxMp: 100, status: 'CASTING' },
     ];
 
+    const leadName = party[0]?.name ?? 'HERO';
     const battleLog = (config['battleLog'] as string[]) ?? [
       `>> ${bossName} charges MEGAVOLT BREATH!`,
-      '>> Hero prepares DEFENSIVE AEGIS! (Damage reduced by 50%)',
+      `>> ${leadName} prepares DEFENSIVE AEGIS! (Damage reduced by 50%)`,
     ];
 
-    const width = Math.max(68, resolveBoxWidth(undefined, context));
-    const innerWidth = width - 4;
+    const width = resolveBoxWidth(undefined, context);
+    const innerWidth = Math.max(20, width - 4);
+    const isNarrow = innerWidth < 56;
 
     const headerText = '[ BOSS BATTLE ]';
     const headerPad = Math.max(0, Math.floor((innerWidth - getDisplayWidth(headerText)) / 2));
     const headerLine = `${' '.repeat(headerPad)}[[bold]][[fg:yellow]]${headerText}[[/fg]][[/bold]]`;
 
-    const bossGauge = makeGauge(bossHp, bossMaxHp, 15);
-    const bossLine = `[[bold]][[fg:red]][${bossName}] LV.${bossLevel}  HP [${bossGauge}] ${bossHp}/${bossMaxHp}[[/fg]][[/bold]]`;
+    const dragon = [
+      '    /\\   _   /\\',
+      '   /  \\_/ \\_/  \\  ~*',
+      '  (  (o)   (o)  )~',
+      '   \\  \\ === /  /',
+      '    `--^---^--\'',
+    ];
+    const dragonPad = Math.max(0, Math.floor((innerWidth - 20) / 2));
+    const spriteLines = dragon.map(l => `${' '.repeat(dragonPad)}[[fg:red]]${l}[[/fg]]`);
 
-    const nameWidth = Math.max(6, ...party.map(m => getDisplayWidth(m.name)));
+    const bossGauge = makeGauge(bossHp, bossMaxHp, isNarrow ? 10 : 15, 'red');
+    const bossLine = isNarrow
+      ? `[[bold]][[fg:red]][${bossName}] L${bossLevel}[[/fg]][[/bold]] ${bossGauge} ${bossHp}/${bossMaxHp}`
+      : `[[bold]][[fg:red]][${bossName}] LV.${bossLevel}[[/fg]][[/bold]]  HP ${bossGauge} ${bossHp}/${bossMaxHp}`;
+
+    const nameWidth = Math.max(4, ...party.map(m => getDisplayWidth(m.name)));
     const partyLines = party.map(m => {
-      const hpGauge = makeGauge(m.hp, m.maxHp, 8);
-      const mpGauge = makeGauge(m.mp, m.maxMp, 6);
+      const hpGauge = makeGauge(m.hp, m.maxHp, isNarrow ? 6 : 8, 'green');
+      const mpGauge = makeGauge(m.mp, m.maxMp, isNarrow ? 4 : 6, 'blue');
       const st = m.status ?? 'READY';
-      return `${padToWidth(m.name, nameWidth)} HP: ${String(m.hp).padStart(3)}/${String(m.maxHp).padEnd(3)} [[fg:green]]${hpGauge}[[/fg]]  MP: ${String(m.mp).padStart(2)}/${String(m.maxMp).padEnd(3)} [[fg:blue]]${mpGauge}[[/fg]]  [[fg:yellow]]${st}[[/fg]]`;
+      if (isNarrow) {
+        return `${padToWidth(m.name, nameWidth)} HP ${String(m.hp).padStart(3)}/${m.maxHp} ${hpGauge} MP ${String(m.mp).padStart(3)} [[fg:yellow]]${st}[[/fg]]`;
+      }
+      return `${padToWidth(m.name, nameWidth)} HP: ${String(m.hp).padStart(3)}/${String(m.maxHp).padEnd(3)} ${hpGauge}  MP: ${String(m.mp).padStart(3)}/${String(m.maxMp).padEnd(3)} ${mpGauge}  [[fg:yellow]]${st}[[/fg]]`;
     });
+
+    const commandLine = isNarrow
+      ? '[[bold]][[fg:cyan]]CMD >[[/fg]][[/bold]] [⚔️ ATK] [✨ SPL] [🛡️ DEF] [🎒 ITM]'
+      : '[[bold]][[fg:cyan]]COMMAND >[[/fg]][[/bold]] [⚔️ ATTACK]   [✨ SPELL]   [🛡️ DEFEND]   [🎒 ITEM]';
 
     const contentLines: string[] = [
       headerLine,
       '',
-      '                  / \\__',
-      '                 (    @\\___',
-      '                 /         O',
-      '                /   (_____/',
-      '               /_____/   U',
+      ...spriteLines,
       '',
       bossLine,
       ...battleLog.map(log => `[[fg:cyan]]${log}[[/fg]]`),
       ...partyLines,
-      'COMMAND > [⚔️ ATTACK]   [✨ SPELL]   [🛡️ DEFEND]   [🎒 ITEM]',
+      commandLine,
     ];
 
     const separatorAfter = [
