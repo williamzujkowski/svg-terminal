@@ -77,7 +77,7 @@ function formatWeather(
   const current = data.current_condition[0];
   if (!current) return ['Weather data unavailable'];
 
-  const desc = current.weatherDesc?.[0]?.value ?? 'Unknown';
+  const desc = (current.weatherDesc?.[0]?.value ?? 'Unknown').trim() || 'Unknown';
   const locationStr = formatWeatherLocation(data, fallbackLocation);
 
   const tempF = `${current.temp_F}°F`;
@@ -186,7 +186,7 @@ export async function fetchWeatherSummary(
   if (!data?.current_condition?.length) return null;
 
   const current = data.current_condition[0]!;
-  const desc = current.weatherDesc?.[0]?.value ?? '';
+  const desc = (current.weatherDesc?.[0]?.value ?? '').trim();
   const temp = units === 'metric'
     ? `${current.temp_C}°C`
     : units === 'imperial'

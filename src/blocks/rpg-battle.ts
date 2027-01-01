@@ -5,6 +5,8 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { createBox, getDisplayWidth, padToWidth } from '../core/box-generator.js';
+import { resolveBoxWidth } from '../core/defaults.js';
 
 const partyMemberSchema = z.object({
   name: z.string(),
@@ -26,7 +28,8 @@ const rpgBattleSchema = z.object({
 }).strict();
 
 function makeGauge(current: number, max: number, width = 10): string {
-  const ratio = Math.max(0, Math.min(1, current / max));
+  const safeMax = max > 0 ? max : 1;
+  const ratio = Math.max(0, Math.min(1, current / safeMax));
   const filled = Math.round(ratio * width);
   const empty = width - filled;
   return '█'.repeat(filled) + '░'.repeat(empty);
@@ -37,7 +40,7 @@ export const rpgBattleBlock: Block = {
   description: 'Classic 16-bit turn-based RPG boss battle HUD',
   configSchema: rpgBattleSchema,
 
-  render(_context: BlockContext, config: Record<string, unknown>): BlockResult {
+  render(context: BlockContext, config: Record<string, unknown>): BlockResult {
     const command = (config['command'] as string) ?? 'battle --boss cyber-dragon';
     const bossName = (config['bossName'] as string) ?? 'CYBER-DRAGON';
     const bossLevel = (config['bossLevel'] as number) ?? 99;
@@ -54,37 +57,57 @@ export const rpgBattleBlock: Block = {
       '>> Hero prepares DEFENSIVE AEGIS! (Damage reduced by 50%)',
     ];
 
-    const bossGauge = makeGauge(bossHp, bossMaxHp, 15);
-    const bossLine = `[${bossName}] LV.${bossLevel}  HP [${bossGauge}] ${bossHp}/${bossMaxHp}`;
+    const width = Math.max(68, resolveBoxWidth(undefined, context));
+    const innerWidth = width - 4;
 
+    const headerText = '[ BOSS BATTLE ]';
+    const headerPad = Math.max(0, Math.floor((innerWidth - getDisplayWidth(headerText)) / 2));
+    const headerLine = `${' '.repeat(headerPad)}[[bold]][[fg:yellow]]${headerText}[[/fg]][[/bold]]`;
+
+    const bossGauge = makeGauge(bossHp, bossMaxHp, 15);
+    const bossLine = `[[bold]][[fg:red]][${bossName}] LV.${bossLevel}  HP [${bossGauge}] ${bossHp}/${bossMaxHp}[[/fg]][[/bold]]`;
+
+    const nameWidth = Math.max(6, ...party.map(m => getDisplayWidth(m.name)));
     const partyLines = party.map(m => {
       const hpGauge = makeGauge(m.hp, m.maxHp, 8);
       const mpGauge = makeGauge(m.mp, m.maxMp, 6);
       const st = m.status ?? 'READY';
-      return `  │ ${m.name.padEnd(6)} HP: ${String(m.hp).padStart(3)}/${m.maxHp} [[[fg:green]]${hpGauge}[[/fg]]]  MP: ${String(m.mp).padStart(2)}/${m.maxMp} [[[fg:blue]]${mpGauge}[[/fg]]]  [[[fg:yellow]]${st}[[/fg]]] │`;
+      return `${padToWidth(m.name, nameWidth)} HP: ${String(m.hp).padStart(3)}/${String(m.maxHp).padEnd(3)} [[fg:green]]${hpGauge}[[/fg]]  MP: ${String(m.mp).padStart(2)}/${String(m.maxMp).padEnd(3)} [[fg:blue]]${mpGauge}[[/fg]]  [[fg:yellow]]${st}[[/fg]]`;
     });
 
-    const lines = [
-      '  ┌─────────────────────────[ BOSS BATTLE ]─────────────────────────┐',
-      '  │                                                                 │',
-      '  │                     / \\__                                       │',
-      '  │                    (    @\\___                                   │',
-      `  │                    /         O  [[bold]][[fg:red]]${bossLine}[[/fg]][[/bold]] │`,
-      '  │                   /   (_____/                                   │',
-      '  │                  /_____/   U                                    │',
-      '  │                                                                 │',
-      '  ├─────────────────────────────────────────────────────────────────┤',
-      ...battleLog.map(log => `  │ [[fg:cyan]]${log.padEnd(63)}[[/fg]] │`),
-      '  ├─────────────────────────────────────────────────────────────────┤',
+    const contentLines: string[] = [
+      headerLine,
+      '',
+      '                  / \\__',
+      '                 (    @\\___',
+      '                 /         O',
+      '                /   (_____/',
+      '               /_____/   U',
+      '',
+      bossLine,
+      ...battleLog.map(log => `[[fg:cyan]]${log}[[/fg]]`),
       ...partyLines,
-      '  ├─────────────────────────────────────────────────────────────────┤',
-      '  │ COMMAND > [⚔️ ATTACK]    [✨ SPELL]    [🛡️ DEFEND]    [🎒 ITEM]     │',
-      '  └─────────────────────────────────────────────────────────────────┘',
+      'COMMAND > [⚔️ ATTACK]   [✨ SPELL]   [🛡️ DEFEND]   [🎒 ITEM]',
     ];
+
+    const separatorAfter = [
+      0,
+      8,
+      8 + battleLog.length,
+      8 + battleLog.length + partyLines.length,
+    ];
+
+    const box = createBox({
+      style: 'single',
+      width,
+      lines: contentLines,
+      separatorAfter,
+      truncate: true,
+    });
 
     return {
       command,
-      lines,
+      lines: ['', ...box.split('\n'), ''],
     };
   },
 };

@@ -51,16 +51,14 @@ export const dadJokeBlock: Block = {
 
     const lines: string[] = [
       '',
-      `DAD JOKE OF THE DAY - ${dateStr}`,
-      `Category: ${category}`,
+      `[[bold]][[fg:yellow]]DAD JOKE OF THE DAY[[/fg]][[/bold]] [[dim]]· ${dateStr} · ${category}[[/dim]]`,
       '',
-      `Q: ${joke.q}`,
-      '',
-      `A: ${joke.a}`,
+      `[[bold]]Q:[[/bold]] ${joke.q}`,
+      `[[bold]][[fg:cyan]]A:[[/fg]][[/bold]] ${joke.a}`,
       '',
     ];
 
-    const box = createDoubleBox(lines, width);
+    const box = createDoubleBox(lines, width, [1]);
     return {
       command: (config['command'] as string) ?? './dad-joke --random --format=fancy',
       lines: box.split('\n'),

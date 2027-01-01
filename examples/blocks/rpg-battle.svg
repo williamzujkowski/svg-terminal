@@ -1,18 +1,21 @@
-<svg width="640" height="532" viewBox="0 0 640 532" xmlns="http://www.w3.org/2000/svg"
+<svg width="640" height="600" viewBox="0 0 640 600" xmlns="http://www.w3.org/2000/svg"
   role="img" aria-label="Animated terminal showing: battle --boss cyber-dragon">
   <title>Animated terminal showing: battle --boss cyber-dragon</title>
   <desc>user@host:~$ battle --boss cyber-dragon
+
 [ BOSS BATTLE ]
 / \__
 (    @\___
-/         O  [CYBER-DRAGON] LV.99  HP [██████████░░░░░] 680/1000
+/         O
 /   (_____/
 /_____/   U
+[CYBER-DRAGON] LV.99  HP [██████████░░░░░] 680/1000
 &gt;&gt; CYBER-DRAGON charges MEGAVOLT BREATH!
 &gt;&gt; Hero prepares DEFENSIVE AEGIS! (Damage reduced by 50%)
-HERO   HP: 245/280 ███████░]  MP: 45/60 █████░]  READY]
-MAGE   HP: 110/140 ██████░░]  MP: 98/100 ██████]  CASTING]
-COMMAND &gt; [⚔️ ATTACK]    [✨ SPELL]    [🛡️ DEFEND]    [🎒 ITEM]</desc>
+HERO   HP: 245/280 ███████░  MP: 45/60  █████░  READY
+MAGE   HP: 110/140 ██████░░  MP: 98/100 ██████  CASTING
+COMMAND &gt; [⚔️ ATTACK]   [✨ SPELL]   [🛡️ DEFEND]   [🎒 ITEM]
+</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -61,13 +64,13 @@ COMMAND &gt; [⚔️ ATTACK]    [✨ SPELL]    [🛡️ DEFEND]    [🎒 ITEM]</
       </feMerge>
     </filter>
     <clipPath id="terminalViewport">
-      <rect x="0" y="40" width="640" height="492"/>
+      <rect x="0" y="40" width="640" height="560"/>
     </clipPath>
   </defs>
 
   <g filter="url(#shadow)">
     
-    <rect x="0" y="0" width="640" height="532"
+    <rect x="0" y="0" width="640" height="600"
           rx="12" ry="12"
           fill="#0a0e27"/>
     
@@ -88,10 +91,14 @@ COMMAND &gt; [⚔️ ATTACK]    [✨ SPELL]    [🛡️ DEFEND]    [🎒 ITEM]</
     </text>
     
     <rect x="0" y="40" width="640"
-          height="492" fill="#0a0e27"/>
+          height="560" fill="#0a0e27"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
+        <animateTransform
+          attributeName="transform" type="translate"
+          values="12 54;12 54;12 29;12 4" keyTimes="0.0000;0.9434;0.9811;1.0000"
+          dur="2650ms" fill="freeze"/>
         
     <g transform="translate(0, 0)">
       <defs><clipPath id="cmdrev-0"><rect x="109" y="-14" width="208" height="28"><animate attributeName="width" values="0;8;16;24;32;40;48;56;64;72;80;88;96;104;112;120;128;136;144;152;160;168;176;184;192;200;208" keyTimes="0.0000;0.0385;0.0769;0.1154;0.1538;0.1923;0.2308;0.2692;0.3077;0.3462;0.3846;0.4231;0.4615;0.5000;0.5385;0.5769;0.6154;0.6538;0.6923;0.7308;0.7692;0.8077;0.8462;0.8846;0.9231;0.9615;1.0000" calcMode="discrete" begin="0ms" dur="1200ms" fill="freeze"/></rect></clipPath></defs>
@@ -107,27 +114,35 @@ COMMAND &gt; [⚔️ ATTACK]    [✨ SPELL]    [🛡️ DEFEND]    [🎒 ITEM]</
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt" fill="#e4e4e4">  ┌─────────────────────────[ BOSS BATTLE ]─────────────────────────┐</text>
+      <text class="tt" fill="#e4e4e4"></text>
     </g>
-<g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                        / \__                                        </tspan></text></g>
-<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                       (    @\___                                    </tspan></text></g>
-<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M743.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">                       /         O  </tspan><tspan x="302.4" fill="#ff5555" textLength="428.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">[CYBER-DRAGON] LV.99  HP [██████████░░░░░] 680/1000</tspan><tspan x="730.8" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan></text></g>
-<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                      /   (_____/                                    </tspan></text></g>
-<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                     /_____/   U                                     </tspan></text></g>
-<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7M21 -4.9H575.4"/></g>
-<g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="33.6" lengthAdjust="spacingAndGlyphs">    </tspan><tspan x="33.6" fill="#8be9fd" textLength="529.2" lengthAdjust="spacingAndGlyphs">&gt;&gt; CYBER-DRAGON charges MEGAVOLT BREATH!                       </tspan><tspan x="562.8" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan></text></g>
-<g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 2000ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="33.6" lengthAdjust="spacingAndGlyphs">    </tspan><tspan x="33.6" fill="#8be9fd" textLength="529.2" lengthAdjust="spacingAndGlyphs">&gt;&gt; Hero prepares DEFENSIVE AEGIS! (Damage reduced by 50%)      </tspan><tspan x="562.8" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan></text></g>
-<g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 2050ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7M21 -4.9H575.4"/></g>
-<g transform="translate(0, 327.6)" class="fade-in" style="animation-delay: 2100ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M508.2 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="512.4" lengthAdjust="spacingAndGlyphs">    HERO   HP: 245/280 ███████░]  MP: 45/60 █████░]  READY]  </tspan></text></g>
-<g transform="translate(0, 352.8)" class="fade-in" style="animation-delay: 2150ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M533.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="537.6" lengthAdjust="spacingAndGlyphs">    MAGE   HP: 110/140 ██████░░]  MP: 98/100 ██████]  CASTING]  </tspan></text></g>
-<g transform="translate(0, 378)" class="fade-in" style="animation-delay: 2200ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M575.4 -17.5V7.7M21 -4.9H575.4"/></g>
-<g transform="translate(0, 403.2)" class="fade-in" style="animation-delay: 2250ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V7.7M625.8 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="630" lengthAdjust="spacingAndGlyphs">    COMMAND &gt; [⚔️ ATTACK]    [✨ SPELL]    [🛡️ DEFEND]    [🎒 ITEM]      </tspan></text></g>
-<g transform="translate(0, 428.4)" class="fade-in" style="animation-delay: 2300ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M21 -17.5V-4.9Q21 -4.9 21 -4.9H575.4Q575.4 -4.9 575.4 -4.9V-17.5"/></g>
+<g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 7.7V-4.9Q4.2 -4.9 4.2 -4.9H575.4Q575.4 -4.9 575.4 -4.9V7.7"/></g>
+<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="226.8" lengthAdjust="spacingAndGlyphs">                           </tspan><tspan x="226.8" fill="#f1fa8c" textLength="126" lengthAdjust="spacingAndGlyphs" font-weight="bold">[ BOSS BATTLE ]</tspan><tspan x="352.8" fill="#e4e4e4" textLength="226.8" lengthAdjust="spacingAndGlyphs">                           </tspan></text></g>
+<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7M4.2 -4.9H575.4"/></g>
+<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1750ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                    / \__                                            </tspan></text></g>
+<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 1800ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                   (    @\___                                        </tspan></text></g>
+<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 1850ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                   /         O                                       </tspan></text></g>
+<g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 1900ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                  /   (_____/                                        </tspan></text></g>
+<g transform="translate(0, 252)" class="fade-in" style="animation-delay: 1950ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                 /_____/   U                                         </tspan></text></g>
+<g transform="translate(0, 277.2)" class="fade-in" style="animation-delay: 2000ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 302.4)" class="fade-in" style="animation-delay: 2050ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#ff5555" textLength="428.4" lengthAdjust="spacingAndGlyphs" font-weight="bold">[CYBER-DRAGON] LV.99  HP [██████████░░░░░] 680/1000</tspan><tspan x="445.2" fill="#e4e4e4" textLength="134.4" lengthAdjust="spacingAndGlyphs">                </tspan></text></g>
+<g transform="translate(0, 327.6)" class="fade-in" style="animation-delay: 2100ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7M4.2 -4.9H575.4"/></g>
+<g transform="translate(0, 352.8)" class="fade-in" style="animation-delay: 2150ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="336" lengthAdjust="spacingAndGlyphs">&gt;&gt; CYBER-DRAGON charges MEGAVOLT BREATH!</tspan><tspan x="352.8" fill="#e4e4e4" textLength="226.8" lengthAdjust="spacingAndGlyphs">                           </tspan></text></g>
+<g transform="translate(0, 378)" class="fade-in" style="animation-delay: 2200ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="478.8" lengthAdjust="spacingAndGlyphs">&gt;&gt; Hero prepares DEFENSIVE AEGIS! (Damage reduced by 50%)</tspan><tspan x="495.6" fill="#e4e4e4" textLength="84" lengthAdjust="spacingAndGlyphs">          </tspan></text></g>
+<g transform="translate(0, 403.2)" class="fade-in" style="animation-delay: 2250ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7M4.2 -4.9H575.4"/></g>
+<g transform="translate(0, 428.4)" class="fade-in" style="animation-delay: 2300ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="176.4" lengthAdjust="spacingAndGlyphs">  HERO   HP: 245/280 </tspan><tspan x="176.4" fill="#50fa7b" textLength="67.2" lengthAdjust="spacingAndGlyphs">███████░</tspan><tspan x="243.6" fill="#e4e4e4" textLength="109.2" lengthAdjust="spacingAndGlyphs">  MP: 45/60  </tspan><tspan x="352.8" fill="#729fcf" textLength="50.4" lengthAdjust="spacingAndGlyphs">█████░</tspan><tspan x="403.2" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="420" fill="#f1fa8c" textLength="42" lengthAdjust="spacingAndGlyphs">READY</tspan><tspan x="462" fill="#e4e4e4" textLength="117.6" lengthAdjust="spacingAndGlyphs">              </tspan></text></g>
+<g transform="translate(0, 453.6)" class="fade-in" style="animation-delay: 2350ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="176.4" lengthAdjust="spacingAndGlyphs">  MAGE   HP: 110/140 </tspan><tspan x="176.4" fill="#50fa7b" textLength="67.2" lengthAdjust="spacingAndGlyphs">██████░░</tspan><tspan x="243.6" fill="#e4e4e4" textLength="109.2" lengthAdjust="spacingAndGlyphs">  MP: 98/100 </tspan><tspan x="352.8" fill="#729fcf" textLength="50.4" lengthAdjust="spacingAndGlyphs">██████</tspan><tspan x="403.2" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="420" fill="#f1fa8c" textLength="58.8" lengthAdjust="spacingAndGlyphs">CASTING</tspan><tspan x="478.8" fill="#e4e4e4" textLength="100.8" lengthAdjust="spacingAndGlyphs">            </tspan></text></g>
+<g transform="translate(0, 478.8)" class="fade-in" style="animation-delay: 2400ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7M4.2 -4.9H575.4"/></g>
+<g transform="translate(0, 504)" class="fade-in" style="animation-delay: 2450ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V7.7M575.4 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">  COMMAND &gt; [⚔️ ATTACK]   [✨ SPELL]   [🛡️ DEFEND]   [🎒 ITEM]        </tspan></text></g>
+<g transform="translate(0, 529.2)" class="fade-in" style="animation-delay: 2610ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M4.2 -17.5V-4.9Q4.2 -4.9 4.2 -4.9H575.4Q575.4 -4.9 575.4 -4.9V-17.5"/></g>
+
+    <g transform="translate(0, 554.4)" class="fade-in" style="animation-delay: 2660ms">
+      <text class="tt" fill="#e4e4e4"></text>
+    </g>
       </g>
     </g>
     
-    <rect x="0" y="40" width="640" height="492" fill="url(#scanlines)" pointer-events="none" opacity="0.5" class="scanline-overlay"/>
+    <rect x="0" y="40" width="640" height="560" fill="url(#scanlines)" pointer-events="none" opacity="0.5" class="scanline-overlay"/>
   </g>
 </svg>

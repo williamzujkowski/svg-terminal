@@ -5,7 +5,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createDoubleBox } from '../core/box-generator.js';
+import { createBox } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
 import { fetchWeatherSummary } from './weather.js';
 
@@ -40,7 +40,7 @@ export const motdBlock: Block = {
 
     const lines: string[] = [
       '',
-      `${title} ${version}`,
+      `[[bold]][[fg:cyan]]${title}[[/fg]][[/bold]] [[dim]]${version}[[/dim]]`,
       subtitle,
     ];
 
@@ -66,7 +66,7 @@ export const motdBlock: Block = {
       lines.push('');
     }
 
-    const box = createDoubleBox(lines, width);
+    const box = createBox({ style: 'double', width, lines, wrap: true });
     return {
       command: (config['command'] as string) ?? 'cat /etc/motd',
       lines: box.split('\n'),

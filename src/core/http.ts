@@ -173,6 +173,46 @@ async function readCappedText(response: Response, url: string, signal: AbortSign
 declare const __PKG_VERSION__: string;
 const USER_AGENT = `svg-terminal/${typeof __PKG_VERSION__ !== 'undefined' ? __PKG_VERSION__ : '0.0.0-dev'}`;
 
+/** Optional HTTP request customization for fetch helpers. */
+export interface RequestOptions {
+  method?: 'GET' | 'POST';
+  headers?: Record<string, string>;
+  body?: string;
+}
+
+/** Return Authorization header ONLY for https://api.github.com URLs. */
+export function githubAuthHeaders(url: string): Record<string, string> {
+  const token = process.env['GITHUB_TOKEN'] || process.env['GH_TOKEN'];
+  if (!token) return {};
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === 'https:' && parsed.host === 'api.github.com') {
+      return { Authorization: `Bearer ${token}` };
+    }
+  } catch {
+    return {};
+  }
+  return {};
+}
+
+/** Remove Authorization header if a redirect leaves https://api.github.com. */
+function stripAuthIfCrossOrigin(headers: Record<string, string>, nextUrl: string): Record<string, string> {
+  if (!headers['Authorization'] && !headers['authorization']) return headers;
+  try {
+    const parsed = new URL(nextUrl);
+    if (parsed.protocol === 'https:' && parsed.host === 'api.github.com') {
+      return headers;
+    }
+  } catch {
+    // Strip on unparseable URL
+  }
+  const rest: Record<string, string> = {};
+  for (const [k, v] of Object.entries(headers)) {
+    if (k.toLowerCase() !== 'authorization') rest[k] = v;
+  }
+  return rest;
+}
+
 /**
  * Share redirect validation, deadline enforcement, and fallback handling.
  * The consumer runs inside the same deadline as the network request.
@@ -181,6 +221,7 @@ async function withTimedResponse<T>(
   url: string,
   timeoutMs: number,
   consume: (response: Response, signal: AbortSignal) => Promise<T>,
+  options?: RequestOptions,
 ): Promise<T | null> {
   // SSRF guard (#113) — refuse private/loopback/link-local hosts + non-http(s)
   // schemes before any network I/O. See fetchBlockReason / the guard doc above.
@@ -206,12 +247,21 @@ async function withTimedResponse<T>(
       // could 3xx to http://169.254.169.254/ or http://localhost:N/ and the
       // guard — which only ran on the initial URL — would never see it.
       let currentUrl = url;
+      let currentHeaders: Record<string, string> = {
+        'User-Agent': USER_AGENT,
+        ...options?.headers,
+      };
+      const method = options?.method ?? 'GET';
+      const body = method === 'POST' ? options?.body : undefined;
       for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-        const response = await fetch(currentUrl, {
+        const init: RequestInit = {
+          method,
           signal: controller.signal,
-          headers: { 'User-Agent': USER_AGENT },
+          headers: currentHeaders,
           redirect: 'manual',
-        });
+          ...(body !== undefined ? { body } : {}),
+        };
+        const response = await fetch(currentUrl, init);
         if (controller.signal.aborted) {
           void response.body?.cancel().catch(() => {});
           return null;
@@ -230,6 +280,7 @@ async function withTimedResponse<T>(
             console.warn(`[svg-terminal] Refused redirect to ${safeUrlForLog(next)}: ${blockedHop}`);
             return null;
           }
+          currentHeaders = stripAuthIfCrossOrigin(currentHeaders, next);
           currentUrl = next;
           continue;
         }
@@ -271,6 +322,7 @@ export async function fetchWithTimeout(
 export async function fetchJson<T = unknown>(
   url: string,
   timeoutMs: number = DEFAULT_FETCH_TIMEOUT,
+  options?: RequestOptions,
 ): Promise<T | null> {
   return withTimedResponse(url, timeoutMs, async (response, signal) => {
     const text = await readCappedText(response, url, signal);
@@ -281,7 +333,7 @@ export async function fetchJson<T = unknown>(
       console.warn(`[svg-terminal] Invalid JSON from ${safeUrlForLog(url)}`);
       return null;
     }
-  });
+  }, options);
 }
 
 /** Fetch text with one deadline covering redirects, headers, and body. */
