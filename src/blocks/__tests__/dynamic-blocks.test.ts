@@ -51,8 +51,54 @@ describe('weather block', () => {
     const result = await weatherBlock.render(makeContext(), { location: 'NYC' });
     const text = result.lines.join('\n');
     expect(text).toContain('New York');
+    expect(text).not.toContain('New York, New York');
     expect(text).toContain('Partly Cloudy');
     expect(result.command).toContain('wttr.in/NYC');
+  });
+
+  it('falls back to configured location when nearest_area is missing', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({
+        current_condition: [{
+          temp_F: '52', temp_C: '11', FeelsLikeF: '50', FeelsLikeC: '10',
+          humidity: '60', weatherDesc: [{ value: 'Clear' }],
+          windspeedMiles: '8', windspeedKmph: '13', winddir16Point: 'W',
+          uvIndex: '3',
+        }],
+        nearest_area: [],
+      }), { status: 200 }),
+    );
+
+    const result = await weatherBlock.render(makeContext(), { location: 'Harrisburg, PA' });
+    const text = result.lines.join('\n');
+    expect(text).toContain('WEATHER: Harrisburg, PA');
+    expect(text).toContain('Clear');
+  });
+
+  it('displays location in compact mode', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({
+        current_condition: [{
+          temp_F: '60', temp_C: '16', FeelsLikeF: '58', FeelsLikeC: '14',
+          humidity: '45', weatherDesc: [{ value: 'Sunny' }],
+          windspeedMiles: '6', windspeedKmph: '10', winddir16Point: 'SW',
+          uvIndex: '4',
+        }],
+        nearest_area: [{
+          areaName: [{ value: 'Harrisburg' }],
+          region: [{ value: 'Pennsylvania' }],
+          country: [{ value: 'United States' }],
+        }],
+      }), { status: 200 }),
+    );
+
+    const result = await weatherBlock.render(makeContext(), {
+      location: 'Harrisburg, PA',
+      compact: true,
+    });
+    const text = result.lines.join('\n');
+    expect(text).toContain('Harrisburg, Pennsylvania');
+    expect(text).toContain('Sunny');
   });
 
   it('shows fallback on API failure', async () => {
@@ -235,8 +281,31 @@ describe('motd block with weather', () => {
       weather: { location: 'LA', units: 'imperial' },
     });
     const text = result.lines.join('\n');
+    expect(text).toContain('LA, California');
     expect(text).toContain('Sunny');
     expect(text).toContain('72°F');
+    expect(text).toContain('Humidity: 50%');
+  });
+
+  it('falls back to configured location in MOTD weather summary when nearest_area is missing', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({
+        current_condition: [{
+          temp_F: '38', temp_C: '3', FeelsLikeF: '32', FeelsLikeC: '0',
+          humidity: '70', weatherDesc: [{ value: 'Cloudy' }],
+          windspeedMiles: '10', windspeedKmph: '16', winddir16Point: 'NW',
+          uvIndex: '1',
+        }],
+        nearest_area: [],
+      }), { status: 200 }),
+    );
+
+    const result = await motdBlock.render(makeContext(), {
+      title: 'TEST',
+      weather: { location: 'Harrisburg, PA', units: 'imperial' },
+    });
+    const text = result.lines.join('\n');
+    expect(text).toContain('Harrisburg, PA: Cloudy 38°F | Humidity: 70%');
   });
 
   it('renders MOTD without weather line on API failure', async () => {
