@@ -191,25 +191,18 @@ export function mergeConfig(userConfig: UserConfig): TerminalConfig {
 
   // CRT-aesthetic themes default to vignette ON (mimics a real CRT's
   // center-hot phosphor falloff). Users opt out via `effects.vignette: false`.
-  const isCrt = theme.name === 'amber' || theme.name === 'green-phosphor' || theme.name === 'cyberpunk' || theme.name === 'pipboy' || theme.name === 'c64';
+  const isCrt = theme.name.includes('crt') || theme.name === 'cyberpunk';
   const userVignetteSet = userConfig.effects?.vignette !== undefined;
 
-  // The OKLCH WCAG-AAA additions (v1.2.0) are designed to read crisp + modern,
-  // so they default scanlines OFF — the retro CRT texture undercuts the "sharp
-  // modern" intent. Users opt back in via `effects.scanlines: true`.
-  const MODERN_THEMES = new Set([
-    'modus-vivendi', 'oxocarbon', 'rose-pine', 'everforest',
-    'kanagawa', 'flexoki', 'github-light', 'dayfox',
-    'midnight-arcade', 'synthwave', 'gameboy',
-  ]);
-  const isModern = MODERN_THEMES.has(theme.name);
+  // All built-in OKLCH WCAG-AAA themes are designed to read crisp + modern, so
+  // non-CRT themes default scanlines OFF unless the user explicitly opts in.
   const userScanlinesSet = userConfig.effects?.scanlines !== undefined;
 
   const autoEffects = isWin95 && !userConfig.effects
     ? { textGlow: false, scanlines: false, shadow: true }
     : isCrt && !userVignetteSet
     ? { vignette: true }
-    : isModern && !userScanlinesSet
+    : !isCrt && !userScanlinesSet
     ? { scanlines: false }
     : undefined;
 

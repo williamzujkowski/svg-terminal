@@ -36,10 +36,6 @@ A 48-block catalog</desc>
   </style>
   <defs>
     
-    <pattern id="scanlines" patternUnits="userSpaceOnUse" width="1" height="2">
-      <rect width="1" height="1" fill="transparent"/>
-      <rect y="1" width="1" height="1" fill="rgba(255,255,255,0.02)"/>
-    </pattern>
     
     <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
@@ -60,51 +56,51 @@ A 48-block catalog</desc>
     
     <rect x="0" y="0" width="640" height="255"
           rx="12" ry="12"
-          fill="#0a0e27"/>
+          fill="#282a36"/>
     
     <rect x="0" y="0" width="640" height="40"
           rx="12" ry="12"
-          fill="#151b2e"/>
+          fill="#353742"/>
     <rect x="0" y="16" width="640" height="16"
-          fill="#151b2e"/>
+          fill="#353742"/>
     <g id="window-controls">
-      <circle cx="14" cy="16" r="6" fill="#ff5f57" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
+      <circle cx="14" cy="16" r="6" fill="#ff5f56" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
       <circle cx="34" cy="16" r="6" fill="#ffbd2e" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
-      <circle cx="54" cy="16" r="6" fill="#28ca42" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
+      <circle cx="54" cy="16" r="6" fill="#27c93f" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
     </g>
     <text x="320" y="24.55"
           font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="13"
-          fill="#e0e6ed" text-anchor="middle">
+          fill="#f8f8f2" text-anchor="middle">
       motd
     </text>
     
     <rect x="0" y="40" width="640"
-          height="215" fill="#0a0e27"/>
+          height="215" fill="#282a36"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
         
     <g transform="translate(0, 0)">
       <defs><clipPath id="cmdrev-0"><rect x="109" y="-14" width="104" height="28"><animate attributeName="width" values="0;8;16;24;32;40;48;56;64;72;80;88;96;104" keyTimes="0.0000;0.0769;0.1538;0.2308;0.3077;0.3846;0.4615;0.5385;0.6154;0.6923;0.7692;0.8462;0.9231;1.0000" calcMode="discrete" begin="0ms" dur="500ms" fill="freeze"/></rect></clipPath></defs>
-      <text class="tt fade-in" style="animation-delay: 0ms" fill="#00ff9f" textLength="109" lengthAdjust="spacingAndGlyphs">user@host:~$ </text>
-      <text class="tt" x="109" fill="#00ff9f" textLength="104" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-0)">cat /etc/motd</text>
+      <text class="tt fade-in" style="animation-delay: 0ms" fill="#50fa7b" textLength="109" lengthAdjust="spacingAndGlyphs">user@host:~$ </text>
+      <text class="tt" x="109" fill="#50fa7b" textLength="104" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-0)">cat /etc/motd</text>
       
     <rect x="109" y="-12" width="8" height="14"
-          fill="#00ff41" opacity="0">
+          fill="#f8f8f2" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="0ms" dur="10ms" fill="freeze"/>
       <animate attributeName="opacity" to="0" begin="500ms" dur="10ms" fill="freeze"/>
       <animate attributeName="x" values="109;109;117;125;133;141;149;157;165;173;181;189;197;205" keyTimes="0.0000;0.0769;0.1538;0.2308;0.3077;0.3846;0.4615;0.5385;0.6154;0.6923;0.7692;0.8462;0.9231;1.0000" calcMode="discrete" begin="0ms" dur="500ms" fill="freeze"/>
     </rect>
     </g>
-<g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 7.7V-6.02Q3.08 -6.02 3.08 -6.02H576.52Q576.52 -6.02 576.52 -6.02V7.7M5.32 7.7V-3.78Q5.32 -3.78 5.32 -3.78H574.28Q574.28 -3.78 574.28 -3.78V7.7"/></g>
-<g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="58.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">WELCOME</tspan><tspan x="75.6" fill="#e4e4e4" textLength="8.4" lengthAdjust="spacingAndGlyphs"> </tspan><tspan x="84" fill="#e4e4e4" textLength="67.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">v2026.05</tspan><tspan x="151.2" fill="#e4e4e4" textLength="428.4" lengthAdjust="spacingAndGlyphs">                                                   </tspan></text></g>
-<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">  A 48-block catalog                                                 </tspan></text></g>
-<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
+<g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 7.7V-6.02Q3.08 -6.02 3.08 -6.02H576.52Q576.52 -6.02 576.52 -6.02V7.7M5.32 7.7V-3.78Q5.32 -3.78 5.32 -3.78H574.28Q574.28 -3.78 574.28 -3.78V7.7"/></g>
+<g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="58.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">WELCOME</tspan><tspan x="75.6" fill="#f8f8f2" textLength="8.4" lengthAdjust="spacingAndGlyphs"> </tspan><tspan x="84" fill="#f8f8f2" textLength="67.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">v2026.05</tspan><tspan x="151.2" fill="#f8f8f2" textLength="428.4" lengthAdjust="spacingAndGlyphs">                                                   </tspan></text></g>
+<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">  A 48-block catalog                                                 </tspan></text></g>
+<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
       </g>
     </g>
     
-    <rect x="0" y="40" width="640" height="215" fill="url(#scanlines)" pointer-events="none" opacity="0.5" class="scanline-overlay"/>
+    
   </g>
 </svg>

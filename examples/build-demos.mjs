@@ -24,31 +24,24 @@ const ROOT = resolve(HERE, '..');
 const THEMES = [
   'dracula',
   'nord',
-  'monokai',
-  'amber',
-  'green-phosphor',
-  'cyberpunk',
-  'solarized-dark',
-  'win95',
-  'catppuccin',
-  'tokyo-night',
-  'gruvbox',
-  'high-contrast',
-  // OKLCH WCAG-AAA additions (v1.2.0)
+  'tokyonight',
+  'catppuccin-mocha',
+  'catppuccin-macchiato',
+  'gruvbox-dark-hard',
   'modus-vivendi',
   'oxocarbon',
   'rose-pine',
-  'everforest',
-  'kanagawa',
-  'flexoki',
-  'github-light',
-  'dayfox',
-  // Retro & videogame additions (v1.4.0)
-  'c64',
+  'everforest-dark-hard',
+  'kanagawa-wave',
+  'flexoki-dark',
+  'monokai-pro',
+  'solarized-dark-higher-contrast',
+  'cyberpunk',
   'synthwave',
-  'midnight-arcade',
-  'gameboy',
-  'pipboy',
+  'amber-crt-retro',
+  'green-phosphor-crt',
+  'github-light-default',
+  'dayfox',
 ];
 
 async function writeSvg(svg, relPath) {
@@ -87,16 +80,12 @@ async function buildGallery() {
     // The OKLCH modern themes are meant to read crisp + sharp — preview them
     // with their default-off scanlines (the template forces scanlines on for
     // the classics' richer look). Drop shadow too for a clean modern card.
-    const MODERN = new Set([
-      'modus-vivendi', 'oxocarbon', 'rose-pine', 'everforest',
-      'kanagawa', 'flexoki', 'github-light', 'dayfox',
-      'midnight-arcade', 'synthwave', 'gameboy',
-    ]);
+    const isCrt = theme.includes('crt') || theme === 'cyberpunk';
     const cfg = {
       ...tplConfig,
       theme,
       window: { ...tplConfig.window, title: `user@${theme}:~` },
-      ...(MODERN.has(theme) ? { effects: { scanlines: false, shadow: false } } : {}),
+      ...(isCrt ? {} : { effects: { scanlines: false, shadow: false } }),
     };
     // The win95 mergeConfig path auto-applies its chrome — no per-theme override needed.
     const opts = { configPath: tplPath, cacheMode: 'off', now: FIXED_NOW };

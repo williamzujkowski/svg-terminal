@@ -81,58 +81,58 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     
     <rect x="0" y="0" width="360" height="771"
           rx="12" ry="12"
-          fill="#0a0e27"/>
+          fill="#282a36"/>
     
     <rect x="0" y="0" width="360" height="40"
           rx="12" ry="12"
-          fill="#151b2e"/>
+          fill="#353742"/>
     <rect x="0" y="16" width="360" height="16"
-          fill="#151b2e"/>
+          fill="#353742"/>
     <g id="window-controls">
-      <circle cx="14" cy="16" r="6" fill="#ff5f57" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
+      <circle cx="14" cy="16" r="6" fill="#ff5f56" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
       <circle cx="34" cy="16" r="6" fill="#ffbd2e" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
-      <circle cx="54" cy="16" r="6" fill="#28ca42" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
+      <circle cx="54" cy="16" r="6" fill="#27c93f" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
     </g>
     <text x="180" y="24.55"
           font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="13"
-          fill="#e0e6ed" text-anchor="middle">
+          fill="#f8f8f2" text-anchor="middle">
       svg-terminal — demo
     </text>
     
     <rect x="0" y="40" width="360"
-          height="731" fill="#0a0e27"/>
+          height="731" fill="#282a36"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
         
     <g transform="translate(0, 0)">
       <defs><clipPath id="cmdrev-0"><rect x="17" y="-14" width="104" height="28"><animate attributeName="width" values="0;8;16;24;32;40;48;56;64;72;80;88;96;104" keyTimes="0.0000;0.0769;0.1538;0.2308;0.3077;0.3846;0.4615;0.5385;0.6154;0.6923;0.7692;0.8462;0.9231;1.0000" calcMode="discrete" begin="0ms" dur="500ms" fill="freeze"/></rect></clipPath></defs>
-      <text class="tt fade-in" style="animation-delay: 0ms" fill="#00ff9f" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
-      <text class="tt" x="17" fill="#00ff9f" textLength="104" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-0)">cat /etc/motd</text>
+      <text class="tt fade-in" style="animation-delay: 0ms" fill="#50fa7b" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
+      <text class="tt" x="17" fill="#50fa7b" textLength="104" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-0)">cat /etc/motd</text>
       
     <rect x="17" y="-12" width="8" height="14"
-          fill="#00ff41" opacity="0">
+          fill="#f8f8f2" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="0ms" dur="10ms" fill="freeze"/>
       <animate attributeName="opacity" to="0" begin="500ms" dur="10ms" fill="freeze"/>
       <animate attributeName="x" values="17;17;25;33;41;49;57;65;73;81;89;97;105;113" keyTimes="0.0000;0.0769;0.1538;0.2308;0.3077;0.3846;0.4615;0.5385;0.6154;0.6923;0.7692;0.8462;0.9231;1.0000" calcMode="discrete" begin="0ms" dur="500ms" fill="freeze"/>
     </rect>
     </g>
-<g transform="translate(0, 21)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 5.6V-6.02Q3.08 -6.02 3.08 -6.02H299.32Q299.32 -6.02 299.32 -6.02V5.6M5.32 5.6V-3.78Q5.32 -3.78 5.32 -3.78H297.08Q297.08 -3.78 297.08 -3.78V5.6"/></g>
-<g transform="translate(0, 42)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">                                    </tspan></text></g>
-<g transform="translate(0, 63)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="100.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">SVG-TERMINAL</tspan><tspan x="117.6" fill="#e4e4e4" textLength="8.4" lengthAdjust="spacingAndGlyphs"> </tspan><tspan x="126" fill="#e4e4e4" textLength="67.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">v2026.05</tspan><tspan x="193.2" fill="#e4e4e4" textLength="109.2" lengthAdjust="spacingAndGlyphs">             </tspan></text></g>
-<g transform="translate(0, 84)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">  Animated SVGs for your README.    </tspan></text></g>
-<g transform="translate(0, 105)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">                                    </tspan></text></g>
-<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">  Declarative YAML in.              </tspan></text></g>
-<g transform="translate(0, 147)" class="fade-in" style="animation-delay: 1100ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">                                    </tspan></text></g>
-<g transform="translate(0, 168)" class="fade-in" style="animation-delay: 1150ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V-3.78Q3.08 -3.78 3.08 -3.78H299.32Q299.32 -3.78 299.32 -3.78V-15.4M5.32 -15.4V-6.02Q5.32 -6.02 5.32 -6.02H297.08Q297.08 -6.02 297.08 -6.02V-15.4"/></g>
+<g transform="translate(0, 21)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 5.6V-6.02Q3.08 -6.02 3.08 -6.02H299.32Q299.32 -6.02 299.32 -6.02V5.6M5.32 5.6V-3.78Q5.32 -3.78 5.32 -3.78H297.08Q297.08 -3.78 297.08 -3.78V5.6"/></g>
+<g transform="translate(0, 42)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="302.4" lengthAdjust="spacingAndGlyphs">                                    </tspan></text></g>
+<g transform="translate(0, 63)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="100.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">SVG-TERMINAL</tspan><tspan x="117.6" fill="#f8f8f2" textLength="8.4" lengthAdjust="spacingAndGlyphs"> </tspan><tspan x="126" fill="#f8f8f2" textLength="67.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">v2026.05</tspan><tspan x="193.2" fill="#f8f8f2" textLength="109.2" lengthAdjust="spacingAndGlyphs">             </tspan></text></g>
+<g transform="translate(0, 84)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="302.4" lengthAdjust="spacingAndGlyphs">  Animated SVGs for your README.    </tspan></text></g>
+<g transform="translate(0, 105)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="302.4" lengthAdjust="spacingAndGlyphs">                                    </tspan></text></g>
+<g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="302.4" lengthAdjust="spacingAndGlyphs">  Declarative YAML in.              </tspan></text></g>
+<g transform="translate(0, 147)" class="fade-in" style="animation-delay: 1100ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#f8f8f2" textLength="302.4" lengthAdjust="spacingAndGlyphs">                                    </tspan></text></g>
+<g transform="translate(0, 168)" class="fade-in" style="animation-delay: 1150ms"><path fill="none" stroke="#f8f8f2" stroke-width="0.91" d="M3.08 -15.4V-3.78Q3.08 -3.78 3.08 -3.78H299.32Q299.32 -3.78 299.32 -3.78V-15.4M5.32 -15.4V-6.02Q5.32 -6.02 5.32 -6.02H297.08Q297.08 -6.02 297.08 -6.02V-15.4"/></g>
 
     <g transform="translate(0, 189)">
       <defs><clipPath id="cmdrev-9"><rect x="17" y="-14" width="64" height="28"><set attributeName="width" to="0" begin="0s" end="2200ms"/><animate attributeName="width" values="0;8;16;24;32;40;48;56;64" keyTimes="0.0000;0.1250;0.2500;0.3750;0.5000;0.6250;0.7500;0.8750;1.0000" calcMode="discrete" begin="2200ms" dur="1200ms" fill="freeze"/></rect></clipPath></defs>
-      <text class="tt fade-in" style="animation-delay: 2200ms" fill="#00ff9f" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
-      <text class="tt" x="17" fill="#00ff9f" textLength="64" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-9)">neofetch</text>
+      <text class="tt fade-in" style="animation-delay: 2200ms" fill="#50fa7b" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
+      <text class="tt" x="17" fill="#50fa7b" textLength="64" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-9)">neofetch</text>
       
     <rect x="17" y="-12" width="8" height="14"
-          fill="#00ff41" opacity="0">
+          fill="#f8f8f2" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="2200ms" dur="10ms" fill="freeze"/>
       <animate attributeName="opacity" to="0" begin="3400ms" dur="10ms" fill="freeze"/>
       <animate attributeName="x" values="17;17;25;33;41;49;57;65;73" keyTimes="0.0000;0.1250;0.2500;0.3750;0.5000;0.6250;0.7500;0.8750;1.0000" calcMode="discrete" begin="2200ms" dur="1200ms" fill="freeze"/>
@@ -148,48 +148,48 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 252)" class="fade-in" style="animation-delay: 3800ms">
-      <text class="tt"><tspan fill="#8be9fd">OS</tspan><tspan fill="#e4e4e4">:        TerminalOS v1.0</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">OS</tspan><tspan fill="#f8f8f2">:        TerminalOS v1.0</tspan></text>
     </g>
 
     <g transform="translate(0, 273)" class="fade-in" style="animation-delay: 3850ms">
-      <text class="tt"><tspan fill="#8be9fd">Shell</tspan><tspan fill="#e4e4e4">:     bash 5.2</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">Shell</tspan><tspan fill="#f8f8f2">:     bash 5.2</tspan></text>
     </g>
 
     <g transform="translate(0, 294)" class="fade-in" style="animation-delay: 3900ms">
-      <text class="tt"><tspan fill="#8be9fd">Uptime</tspan><tspan fill="#e4e4e4">:    a long time</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">Uptime</tspan><tspan fill="#f8f8f2">:    a long time</tspan></text>
     </g>
 
     <g transform="translate(0, 315)" class="fade-in" style="animation-delay: 3950ms">
-      <text class="tt"><tspan fill="#8be9fd">Role</tspan><tspan fill="#e4e4e4">:      Library Author</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">Role</tspan><tspan fill="#f8f8f2">:      Library Author</tspan></text>
     </g>
 
     <g transform="translate(0, 336)" class="fade-in" style="animation-delay: 4000ms">
-      <text class="tt"><tspan fill="#8be9fd">Location</tspan><tspan fill="#e4e4e4">:  localhost</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">Location</tspan><tspan fill="#f8f8f2">:  localhost</tspan></text>
     </g>
 
     <g transform="translate(0, 357)" class="fade-in" style="animation-delay: 4050ms">
-      <text class="tt"><tspan fill="#8be9fd">Languages</tspan><tspan fill="#e4e4e4">: TypeScript, SVG, SMIL</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">Languages</tspan><tspan fill="#f8f8f2">: TypeScript, SVG, SMIL</tspan></text>
     </g>
 
     <g transform="translate(0, 378)" class="fade-in" style="animation-delay: 4100ms">
-      <text class="tt"><tspan fill="#8be9fd">Editor</tspan><tspan fill="#e4e4e4">:    vim</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">Editor</tspan><tspan fill="#f8f8f2">:    vim</tspan></text>
     </g>
 
     <g transform="translate(0, 399)" class="fade-in" style="animation-delay: 4150ms">
-      <text class="tt" fill="#e4e4e4"></text>
+      <text class="tt" fill="#f8f8f2"></text>
     </g>
 
     <g transform="translate(0, 420)" class="fade-in" style="animation-delay: 4200ms">
-      <text class="tt"><tspan fill="#ff5555">●</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#50fa7b">●</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#f1fa8c">●</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#729fcf">●</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ff79c6">●</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#8be9fd">●</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ffffff">●</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ffb86c">●</tspan></text>
+      <text class="tt"><tspan fill="#ff5555">●</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">●</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f1fa8c">●</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#bd93f9">●</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff79c6">●</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd">●</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2">●</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8a871">●</tspan></text>
     </g>
 
     <g transform="translate(0, 441)">
       <defs><clipPath id="cmdrev-21"><rect x="17" y="-14" width="208" height="28"><set attributeName="width" to="0" begin="0s" end="5450ms"/><animate attributeName="width" values="0;8;16;24;32;40;48;56;64;72;80;88;96;104;112;120;128;136;144;152;160;168;176;184;192;200;208" keyTimes="0.0000;0.0385;0.0769;0.1154;0.1538;0.1923;0.2308;0.2692;0.3077;0.3462;0.3846;0.4231;0.4615;0.5000;0.5385;0.5769;0.6154;0.6538;0.6923;0.7308;0.7692;0.8077;0.8462;0.8846;0.9231;0.9615;1.0000" calcMode="discrete" begin="5450ms" dur="500ms" fill="freeze"/></rect></clipPath></defs>
-      <text class="tt fade-in" style="animation-delay: 5450ms" fill="#00ff9f" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
-      <text class="tt" x="17" fill="#00ff9f" textLength="208" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-21)">gh api users/octocat/repos</text>
+      <text class="tt fade-in" style="animation-delay: 5450ms" fill="#50fa7b" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
+      <text class="tt" x="17" fill="#50fa7b" textLength="208" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-21)">gh api users/octocat/repos</text>
       
     <rect x="17" y="-12" width="8" height="14"
-          fill="#00ff41" opacity="0">
+          fill="#f8f8f2" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="5450ms" dur="10ms" fill="freeze"/>
       <animate attributeName="opacity" to="0" begin="5950ms" dur="10ms" fill="freeze"/>
       <animate attributeName="x" values="17;17;25;33;41;49;57;65;73;81;89;97;105;113;121;129;137;145;153;161;169;177;185;193;201;209;217" keyTimes="0.0000;0.0385;0.0769;0.1154;0.1538;0.1923;0.2308;0.2692;0.3077;0.3462;0.3846;0.4231;0.4615;0.5000;0.5385;0.5769;0.6154;0.6538;0.6923;0.7308;0.7692;0.8077;0.8462;0.8846;0.9231;0.9615;1.0000" calcMode="discrete" begin="5450ms" dur="500ms" fill="freeze"/>
@@ -197,32 +197,32 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 462)" class="fade-in" style="animation-delay: 6250ms">
-      <text class="tt"><tspan fill="#8be9fd">TypeScript</tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#8be9fd">█████</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░</tspan><tspan fill="#e4e4e4">  42%</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">TypeScript</tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#8be9fd">█████</tspan><tspan fill="#f8f8f2" opacity="0.6">░░░░░░░</tspan><tspan fill="#f8f8f2">  42%</tspan></text>
     </g>
 
     <g transform="translate(0, 483)" class="fade-in" style="animation-delay: 6300ms">
-      <text class="tt"><tspan fill="#50fa7b">Rust      </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#50fa7b">███</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░░░</tspan><tspan fill="#e4e4e4">  24%</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">Rust      </tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#50fa7b">███</tspan><tspan fill="#f8f8f2" opacity="0.6">░░░░░░░░░</tspan><tspan fill="#f8f8f2">  24%</tspan></text>
     </g>
 
     <g transform="translate(0, 504)" class="fade-in" style="animation-delay: 6350ms">
-      <text class="tt"><tspan fill="#f1fa8c">Python    </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#f1fa8c">██</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░░░░</tspan><tspan fill="#e4e4e4">  18%</tspan></text>
+      <text class="tt"><tspan fill="#f1fa8c">Python    </tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#f1fa8c">██</tspan><tspan fill="#f8f8f2" opacity="0.6">░░░░░░░░░░</tspan><tspan fill="#f8f8f2">  18%</tspan></text>
     </g>
 
     <g transform="translate(0, 525)" class="fade-in" style="animation-delay: 6400ms">
-      <text class="tt"><tspan fill="#ff79c6">Go        </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#ff79c6">█</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░░░░░</tspan><tspan fill="#e4e4e4">  11%</tspan></text>
+      <text class="tt"><tspan fill="#ff79c6">Go        </tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#ff79c6">█</tspan><tspan fill="#f8f8f2" opacity="0.6">░░░░░░░░░░░</tspan><tspan fill="#f8f8f2">  11%</tspan></text>
     </g>
 
     <g transform="translate(0, 546)" class="fade-in" style="animation-delay: 6450ms">
-      <text class="tt"><tspan fill="#729fcf">Lua       </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#729fcf">█</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░░░░░</tspan><tspan fill="#e4e4e4">   5%</tspan></text>
+      <text class="tt"><tspan fill="#bd93f9">Lua       </tspan><tspan fill="#f8f8f2">  </tspan><tspan fill="#bd93f9">█</tspan><tspan fill="#f8f8f2" opacity="0.6">░░░░░░░░░░░</tspan><tspan fill="#f8f8f2">   5%</tspan></text>
     </g>
 
     <g transform="translate(0, 567)">
       <defs><clipPath id="cmdrev-27"><rect x="17" y="-14" width="112" height="28"><set attributeName="width" to="0" begin="0s" end="7500ms"/><animate attributeName="width" values="0;8;16;24;32;40;48;56;64;72;80;88;96;104;112" keyTimes="0.0000;0.0714;0.1429;0.2143;0.2857;0.3571;0.4286;0.5000;0.5714;0.6429;0.7143;0.7857;0.8571;0.9286;1.0000" calcMode="discrete" begin="7500ms" dur="1200ms" fill="freeze"/></rect></clipPath></defs>
-      <text class="tt fade-in" style="animation-delay: 7500ms" fill="#00ff9f" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
-      <text class="tt" x="17" fill="#00ff9f" textLength="112" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-27)">date +%H:%M:%S</text>
+      <text class="tt fade-in" style="animation-delay: 7500ms" fill="#50fa7b" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
+      <text class="tt" x="17" fill="#50fa7b" textLength="112" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-27)">date +%H:%M:%S</text>
       
     <rect x="17" y="-12" width="8" height="14"
-          fill="#00ff41" opacity="0">
+          fill="#f8f8f2" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="7500ms" dur="10ms" fill="freeze"/>
       <animate attributeName="opacity" to="0" begin="8700ms" dur="10ms" fill="freeze"/>
       <animate attributeName="x" values="17;17;25;33;41;49;57;65;73;81;89;97;105;113;121" keyTimes="0.0000;0.0714;0.1429;0.2143;0.2857;0.3571;0.4286;0.5000;0.5714;0.6429;0.7143;0.7857;0.8571;0.9286;1.0000" calcMode="discrete" begin="7500ms" dur="1200ms" fill="freeze"/>
@@ -230,16 +230,16 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 588)" class="fade-in" style="animation-delay: 9000ms">
-      <text class="tt frame-cycle-2" opacity="1" style="animation: frame-cycle-2 2000ms linear 0ms infinite"><tspan fill="#e4e4e4">uptime  </tspan><tspan fill="#8be9fd">13:37:00</tspan></text><text class="tt frame-cycle-2" opacity="0" style="animation: frame-cycle-2 2000ms linear 1000ms infinite"><tspan fill="#e4e4e4">uptime  </tspan><tspan fill="#8be9fd">13·37·00</tspan></text>
+      <text class="tt frame-cycle-2" opacity="1" style="animation: frame-cycle-2 2000ms linear 0ms infinite"><tspan fill="#f8f8f2">uptime  </tspan><tspan fill="#8be9fd">13:37:00</tspan></text><text class="tt frame-cycle-2" opacity="0" style="animation: frame-cycle-2 2000ms linear 1000ms infinite"><tspan fill="#f8f8f2">uptime  </tspan><tspan fill="#8be9fd">13·37·00</tspan></text>
     </g>
 
     <g transform="translate(0, 609)">
       <defs><clipPath id="cmdrev-29"><rect x="17" y="-14" width="128" height="28"><set attributeName="width" to="0" begin="0s" end="10200ms"/><animate attributeName="width" values="0;8;16;24;32;40;48;56;64;72;80;88;96;104;112;120;128" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" calcMode="discrete" begin="10200ms" dur="1200ms" fill="freeze"/></rect></clipPath></defs>
-      <text class="tt fade-in" style="animation-delay: 10200ms" fill="#00ff9f" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
-      <text class="tt" x="17" fill="#00ff9f" textLength="128" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-29)">made-with --love</text>
+      <text class="tt fade-in" style="animation-delay: 10200ms" fill="#50fa7b" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
+      <text class="tt" x="17" fill="#50fa7b" textLength="128" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-29)">made-with --love</text>
       
     <rect x="17" y="-12" width="8" height="14"
-          fill="#00ff41" opacity="0">
+          fill="#f8f8f2" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="10200ms" dur="10ms" fill="freeze"/>
       <animate attributeName="opacity" to="0" begin="11400ms" dur="10ms" fill="freeze"/>
       <animate attributeName="x" values="17;17;25;33;41;49;57;65;73;81;89;97;105;113;121;129;137" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" calcMode="discrete" begin="10200ms" dur="1200ms" fill="freeze"/>
@@ -247,16 +247,16 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 630)" class="fade-in" style="animation-delay: 11700ms">
-      <text class="tt frame-cycle-5" opacity="1" style="animation: frame-cycle-5 1250ms linear 0ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 250ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 500ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 750ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 1000ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> built with care</tspan></text>
+      <text class="tt frame-cycle-5" opacity="1" style="animation: frame-cycle-5 1250ms linear 0ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#f8f8f2"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 250ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#f8f8f2"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 500ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#f8f8f2"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 750ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#f8f8f2"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 1000ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#f8f8f2"> built with care</tspan></text>
     </g>
 
     <g transform="translate(0, 651)">
       <defs><clipPath id="cmdrev-31"><rect x="17" y="-14" width="56" height="28"><set attributeName="width" to="0" begin="0s" end="12900ms"/><animate attributeName="width" values="0;8;16;24;32;40;48;56" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" calcMode="discrete" begin="12900ms" dur="1200ms" fill="freeze"/></rect></clipPath></defs>
-      <text class="tt fade-in" style="animation-delay: 12900ms" fill="#00ff9f" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
-      <text class="tt" x="17" fill="#00ff9f" textLength="56" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-31)">palette</text>
+      <text class="tt fade-in" style="animation-delay: 12900ms" fill="#50fa7b" textLength="17" lengthAdjust="spacingAndGlyphs">$ </text>
+      <text class="tt" x="17" fill="#50fa7b" textLength="56" lengthAdjust="spacingAndGlyphs" clip-path="url(#cmdrev-31)">palette</text>
       
     <rect x="17" y="-12" width="8" height="14"
-          fill="#00ff41" opacity="0">
+          fill="#f8f8f2" opacity="0">
       <animate attributeName="opacity" from="0" to="1" begin="12900ms" dur="10ms" fill="freeze"/>
       <animate attributeName="opacity" to="0" begin="14100ms" dur="10ms" fill="freeze"/>
       <animate attributeName="x" values="17;17;25;33;41;49;57;65" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" calcMode="discrete" begin="12900ms" dur="1200ms" fill="freeze"/>
@@ -264,7 +264,7 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 672)" class="fade-in" style="animation-delay: 14400ms">
-      <text class="tt"><tspan fill="#e4e4e4">theme: </tspan><tspan fill="#ff5555">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#50fa7b">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#f1fa8c">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#729fcf">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ff79c6">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#8be9fd">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ffffff">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ffb86c">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ff6e6e">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#69ff94">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ffffa5">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#d6acff">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ff92df">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#a4ffff">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#ffffff">█</tspan><tspan fill="#e4e4e4"> </tspan><tspan fill="#6272a4">█</tspan></text>
+      <text class="tt"><tspan fill="#f8f8f2">theme: </tspan><tspan fill="#ff5555">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#50fa7b">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f1fa8c">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#bd93f9">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff79c6">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#8be9fd">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8f8f2">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#f8a871">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff6e6e">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#69ff94">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ffffa5">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#d6acff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ff92df">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#a4ffff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#ffffff">█</tspan><tspan fill="#f8f8f2"> </tspan><tspan fill="#929395">█</tspan></text>
     </g>
       </g>
     </g>

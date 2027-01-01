@@ -6,7 +6,9 @@ import {
   resolveColor,
   buildColorMap,
 } from '../markup-parser.js';
-import { dracula } from '../../themes/dracula.js';
+import { getTheme } from '../../themes/index.js';
+
+const dracula = getTheme('dracula')!;
 
 const colorMap = buildColorMap(dracula.colors);
 const fallback = dracula.colors.text;

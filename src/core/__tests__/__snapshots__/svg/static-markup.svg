@@ -30,29 +30,29 @@ world</desc>
     
     <rect x="0" y="0" width="1000" height="560"
           rx="12" ry="12"
-          fill="#0a0e27"/>
+          fill="#282a36"/>
     
     <rect x="0" y="0" width="1000" height="40"
           rx="12" ry="12"
-          fill="#151b2e"/>
+          fill="#353742"/>
     <rect x="0" y="16" width="1000" height="16"
-          fill="#151b2e"/>
+          fill="#353742"/>
     <g id="window-controls">
-      <circle cx="14" cy="16" r="6" fill="#ff5f57" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
+      <circle cx="14" cy="16" r="6" fill="#ff5f56" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
       <circle cx="34" cy="16" r="6" fill="#ffbd2e" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
-      <circle cx="54" cy="16" r="6" fill="#28ca42" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
+      <circle cx="54" cy="16" r="6" fill="#27c93f" stroke="rgba(0,0,0,0.18)" stroke-width="0.5"/>
     </g>
     <text x="500" y="24.55"
           font-family="-apple-system, BlinkMacSystemFont, &apos;Segoe UI&apos;, Helvetica, Arial, sans-serif" font-size="13"
-          fill="#e0e6ed" text-anchor="middle">
+          fill="#f8f8f2" text-anchor="middle">
       user@terminal:~
     </text>
     <rect x="0" y="40" width="1000"
-          height="520" fill="#0a0e27"/>
+          height="520" fill="#282a36"/>
     <g clip-path="url(#terminalViewport)">
       <g transform="translate(12, 54)">
         
-      <text class="tt" y="0" fill="#e4e4e4">hello</text>
+      <text class="tt" y="0" fill="#f8f8f2">hello</text>
       <text class="tt" y="25.2"><tspan fill="#8be9fd">world</tspan></text>
       </g>
     </g>

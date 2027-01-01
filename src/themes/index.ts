@@ -1,66 +1,38 @@
 import type { Theme } from '../types.js';
-import { dracula } from './dracula.js';
-import { nord } from './nord.js';
-import { monokai } from './monokai.js';
-import { amber } from './amber.js';
-import { greenPhosphor } from './green-phosphor.js';
-import { cyberpunk } from './cyberpunk.js';
-import { solarizedDark } from './solarized-dark.js';
-import { win95 } from './win95.js';
-import { catppuccin } from './catppuccin.js';
-import { tokyoNight } from './tokyo-night.js';
-import { gruvbox } from './gruvbox.js';
-import { highContrast } from './high-contrast.js';
-// OKLCH-derived, WCAG-AAA body text — sourced from the 400+ scheme collection
-// at https://williamzujkowski.github.io/oklch-terminal-themes/ (v1.2.0).
-import { modusVivendi } from './modus-vivendi.js';
-import { oxocarbon } from './oxocarbon.js';
-import { rosePine } from './rose-pine.js';
-import { everforest } from './everforest.js';
-import { kanagawa } from './kanagawa.js';
-import { flexoki } from './flexoki.js';
-import { githubLight } from './github-light.js';
-import { dayfox } from './dayfox.js';
-// Classic terminal & retro gaming additions
-import { c64 } from './c64.js';
-import { synthwave } from './synthwave.js';
-import { midnightArcade } from './midnight-arcade.js';
-import { gameboy } from './gameboy.js';
-import { pipboy } from './pipboy.js';
-
-/** Built-in theme registry. */
-export const themes: Record<string, Theme> = {
-  dracula,
-  nord,
-  monokai,
-  amber,
-  'green-phosphor': greenPhosphor,
-  cyberpunk,
-  'solarized-dark': solarizedDark,
-  win95,
-  catppuccin,
-  'tokyo-night': tokyoNight,
-  gruvbox,
-  'high-contrast': highContrast,
-  // OKLCH WCAG-AAA additions (v1.2.0)
-  'modus-vivendi': modusVivendi,
-  oxocarbon,
-  'rose-pine': rosePine,
-  everforest,
-  kanagawa,
-  flexoki,
-  'github-light': githubLight,
-  dayfox,
-  // Retro & videogame additions
-  c64,
-  synthwave,
-  'midnight-arcade': midnightArcade,
-  gameboy,
-  pipboy,
-};
+import {
+  getOklchThemeMeta,
+  loadOklchTheme,
+  oklchAllSlugs,
+  oklchRotationSlugs,
+} from './oklch-adapter.js';
 
 /** User-registered themes; shadow built-ins when names collide. */
 const customThemes = new Map<string, Theme>();
+
+/**
+ * Lazy Proxy registry of all WCAG-AAA built-in themes from
+ * `@williamzujkowski/oklch-terminal-themes`.
+ */
+export const themes: Record<string, Theme> = new Proxy({} as Record<string, Theme>, {
+  get(_target, prop) {
+    if (typeof prop !== 'string') return undefined;
+    return customThemes.get(prop) ?? loadOklchTheme(prop);
+  },
+  has(_target, prop) {
+    if (typeof prop !== 'string') return false;
+    return customThemes.has(prop) || oklchAllSlugs.includes(prop);
+  },
+  ownKeys() {
+    const keys = new Set<string>([...customThemes.keys(), ...oklchAllSlugs]);
+    return Array.from(keys);
+  },
+  getOwnPropertyDescriptor(_target, prop) {
+    if (typeof prop !== 'string') return undefined;
+    const value = customThemes.get(prop) ?? loadOklchTheme(prop);
+    if (!value) return undefined;
+    return { enumerable: true, configurable: true, value };
+  },
+});
 
 /**
  * Register a custom theme. Mirrors registerBlock() — name shadows built-ins.
@@ -75,39 +47,44 @@ export function registerTheme(theme: Theme): void {
   customThemes.set(theme.name, theme);
 }
 
-/** Get a registered theme by name (custom + built-in). */
+/** Get a registered theme by name (custom + built-in WCAG-AAA). */
 export function getTheme(name: string): Theme | undefined {
-  return customThemes.get(name) ?? themes[name];
+  return customThemes.get(name) ?? loadOklchTheme(name);
 }
 
-/** All theme names — custom first, then built-ins. */
+/** All theme names — custom first, then built-in WCAG-AAA themes. */
 export function listThemes(): string[] {
   const names = new Set<string>(customThemes.keys());
-  for (const name of Object.keys(themes)) names.add(name);
+  for (const name of oklchAllSlugs) names.add(name);
   return Array.from(names);
 }
 
-/** All theme names available for rotation (deprecated: prefer listThemes()). */
-export const THEME_NAMES = Object.keys(themes);
+/** Theme names eligible for `theme: random` rotation (WCAG-AAA + ansi-legible). */
+export function listRotationThemes(): string[] {
+  const names = new Set<string>(customThemes.keys());
+  for (const name of oklchRotationSlugs) names.add(name);
+  return Array.from(names);
+}
 
-/** Resolve a theme by name. Supports 'random' for random selection. Throws if not found. */
+/** All built-in WCAG-AAA theme names (deprecated: prefer listThemes()). */
+export const THEME_NAMES = oklchAllSlugs;
+
+/** Resolve a theme by name. Supports 'random' for deterministic UTC daily rotation. */
 export function resolveTheme(nameOrTheme: string | Theme): Theme {
   if (typeof nameOrTheme === 'object') {
     return nameOrTheme;
   }
 
-  // 'random' — deterministic rotation based on day of year
+  // 'random' — deterministic UTC day-of-year rotation over WCAG-AAA + ansi-legible themes
   if (nameOrTheme === 'random') {
-    const names = listThemes();
+    const names = listRotationThemes();
+    const now = new Date();
     const dayOfYear = Math.floor(
-      (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000,
+      (Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) -
+        Date.UTC(now.getUTCFullYear(), 0, 1)) / 86400000,
     );
     const idx = dayOfYear % names.length;
     const selected = names[idx]!;
-    // Library callers must remain silent (AGENTS.md invariant). The CLI is
-    // the only path that gets to talk to stdout/stderr — surface the picked
-    // theme there via `--explain` or `--verbose` if the user wants it.
-    // Gated env var lets debug-mode users opt back in without code changes.
     if (process.env.SVG_TERMINAL_VERBOSE) {
       console.error(`[svg-terminal] Theme rotation: day ${dayOfYear} → ${selected}`);
     }
@@ -116,11 +93,13 @@ export function resolveTheme(nameOrTheme: string | Theme): Theme {
 
   const theme = getTheme(nameOrTheme);
   if (!theme) {
-    const available = listThemes().join(', ');
-    throw new Error(`Unknown theme "${nameOrTheme}". Available: ${available}, random`);
+    const total = listThemes().length;
+    const preview = listThemes().slice(0, 12).join(', ');
+    throw new Error(
+      `Unknown theme "${nameOrTheme}". ${total} WCAG-AAA themes are available (e.g. ${preview}, ...), plus "random". Run "svg-terminal themes" to browse.`,
+    );
   }
   return theme;
 }
 
-export { dracula, nord, monokai, amber, greenPhosphor, cyberpunk, solarizedDark, win95, catppuccin, tokyoNight, gruvbox, highContrast };
-export { modusVivendi, oxocarbon, rosePine, everforest, kanagawa, flexoki, githubLight, dayfox };
+export { getOklchThemeMeta };
