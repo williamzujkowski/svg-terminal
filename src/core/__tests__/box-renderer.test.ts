@@ -44,7 +44,6 @@ describe('font-independent box rendering', () => {
       'github-languages': { username: 'octocat' },
       motd: { title: 'WELCOME', subtitle: 'Catalog check' },
     };
-    const pathRe = /<path fill="none" stroke="[^"]+" stroke-width="[^"]+"[^>]* d="([^"]+)"/g;
     const failures: string[] = [];
 
     for (const blockName of listBlocks()) {
@@ -58,8 +57,13 @@ describe('font-independent box rendering', () => {
         { cacheMode: 'off', now: new Date('2026-05-01T12:00:00Z') },
       );
       const edges: Array<{ left: number; right: number }> = [];
-      for (const m of svg.matchAll(pathRe)) {
-        const d = m[1] ?? '';
+      for (const chunk of svg.split('<path fill="none" ').slice(1)) {
+        const tag = chunk.slice(0, chunk.indexOf('/>'));
+        const dStart = tag.indexOf(' d="');
+        if (dStart === -1) continue;
+        const dEnd = tag.indexOf('"', dStart + 4);
+        if (dEnd === -1) continue;
+        const d = tag.slice(dStart + 4, dEnd);
         const xs = [
           ...[...d.matchAll(/M(-?\d+(?:\.\d+)?)/g)].map(x => Number(x[1])),
           ...[...d.matchAll(/H(-?\d+(?:\.\d+)?)/g)].map(x => Number(x[1])),
