@@ -49,6 +49,20 @@ describe('getDisplayWidth', () => {
     expect(getDisplayWidth('🎉')).toBe(2);
     expect(getDisplayWidth('hello 🌍')).toBe(8);
     expect(getDisplayWidth('🎉🎊')).toBe(4);
+    expect(getDisplayWidth('🚀')).toBe(2);
+    expect(getDisplayWidth('✨')).toBe(2);
+  });
+
+  it('counts text-presentation symbols as single width and zero-width marks as 0', () => {
+    expect(getDisplayWidth('★')).toBe(1);
+    expect(getDisplayWidth('♥')).toBe(1);
+    expect(getDisplayWidth('✓')).toBe(1);
+    expect(getDisplayWidth('✗')).toBe(1);
+    expect(getDisplayWidth('⚠')).toBe(1);
+    expect(getDisplayWidth('⚠️')).toBe(1);
+    expect(getDisplayWidth('⚔️')).toBe(1);
+    expect(getDisplayWidth('\u200d')).toBe(0);
+    expect(getDisplayWidth('e\u0301')).toBe(1);
   });
 
   it('handles mixed markup and emoji', () => {

@@ -369,6 +369,19 @@ describe('v0.7 practical blocks', () => {
     expect(joined).toContain('✗');
   });
 
+  it('build-badge: aligns values dynamically when labels exceed 10 chars', async () => {
+    const block = getBlock('build-badge')!;
+    const result = await block.render(context, {
+      badges: [
+        { label: 'short', status: 'ok', value: 'ok-val' },
+        { label: 'dad-joke buffer', status: 'ok', value: 'overflowing' },
+      ],
+    });
+    const rows = result.lines.filter(l => l.includes('ok-val') || l.includes('overflowing'));
+    const strip = (s: string) => s.replace(/\[\[[^\]]+\]\]/g, '');
+    expect(strip(rows[0]!).indexOf('ok-val')).toBe(strip(rows[1]!).indexOf('overflowing'));
+  });
+
   it('license-card: respects custom license + holder', async () => {
     const block = getBlock('license-card')!;
     const result = await block.render(context, { license: 'Apache-2.0', holder: 'Acme Corp', year: 2030 });
@@ -440,12 +453,12 @@ describe('v0.7 animated blocks', () => {
     expect(last).toContain('DEPLOY');
   });
 
-  it('heartbeat: uses heart glyph in every frame', async () => {
+  it('heartbeat: uses heart glyph in frame 0 for static fallback and keeps frames uniform', async () => {
     const block = getBlock('heartbeat')!;
     const result = await block.render(context, {});
+    expect(result.animation!.frames[0]![0]).toContain('♥');
     for (const frame of result.animation!.frames) {
       const line = frame[0]!;
-      // Either a heart or its rest state — every frame has something in the glyph slot.
       expect(line.length).toBeGreaterThan(0);
     }
   });

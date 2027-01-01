@@ -1,9 +1,8 @@
-<svg width="640" height="356" viewBox="0 0 640 356" xmlns="http://www.w3.org/2000/svg"
+<svg width="640" height="330" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg"
   role="img" aria-label="Animated terminal showing: ./dad-joke --random --format=fancy">
   <title>Animated terminal showing: ./dad-joke --random --format=fancy</title>
   <desc>user@host:~$ ./dad-joke --random --format=fancy
-DAD JOKE OF THE DAY - May 25
-Category: CLASSIC
+DAD JOKE OF THE DAY · May 25 · CLASSIC
 Q: Why do programmers prefer dark mode?
 A: Because light attracts bugs!</desc>
   <style>
@@ -54,13 +53,13 @@ A: Because light attracts bugs!</desc>
       </feMerge>
     </filter>
     <clipPath id="terminalViewport">
-      <rect x="0" y="40" width="640" height="316"/>
+      <rect x="0" y="40" width="640" height="290"/>
     </clipPath>
   </defs>
 
   <g filter="url(#shadow)">
     
-    <rect x="0" y="0" width="640" height="356"
+    <rect x="0" y="0" width="640" height="330"
           rx="12" ry="12"
           fill="#0a0e27"/>
     
@@ -81,7 +80,7 @@ A: Because light attracts bugs!</desc>
     </text>
     
     <rect x="0" y="40" width="640"
-          height="316" fill="#0a0e27"/>
+          height="290" fill="#0a0e27"/>
     <g clip-path="url(#terminalViewport)">
       <g id="scrollContainer" transform="translate(12, 54)">
         
@@ -100,17 +99,16 @@ A: Because light attracts bugs!</desc>
     </g>
 <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 2100ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 7.7V-6.02Q3.08 -6.02 3.08 -6.02H576.52Q576.52 -6.02 576.52 -6.02V7.7M5.32 7.7V-3.78Q5.32 -3.78 5.32 -3.78H574.28Q574.28 -3.78 574.28 -3.78V7.7"/></g>
 <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 2150ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 2200ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">  DAD JOKE OF THE DAY - May 25                                       </tspan></text></g>
-<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 2250ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">  Category: CLASSIC                                                  </tspan></text></g>
+<g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 2200ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#f1fa8c" textLength="159.6" lengthAdjust="spacingAndGlyphs" font-weight="bold">DAD JOKE OF THE DAY</tspan><tspan x="176.4" fill="#e4e4e4" textLength="8.4" lengthAdjust="spacingAndGlyphs"> </tspan><tspan x="184.8" fill="#e4e4e4" textLength="151.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">· May 25 · CLASSIC</tspan><tspan x="336" fill="#e4e4e4" textLength="243.6" lengthAdjust="spacingAndGlyphs">                             </tspan></text></g>
+<g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 2250ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M3.08 -6.02H576.52M5.32 -17.5V7.7M574.28 -17.5V7.7M5.32 -3.78H574.28"/></g>
 <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 2300ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 2350ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">  Q: Why do programmers prefer dark mode?                            </tspan></text></g>
-<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 2400ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 2450ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">  A: Because light attracts bugs!                                    </tspan></text></g>
-<g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 2500ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
-<g transform="translate(0, 252)" class="fade-in" style="animation-delay: 2550ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
+<g transform="translate(0, 151.2)" class="fade-in" style="animation-delay: 2350ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">Q:</tspan><tspan x="33.6" fill="#e4e4e4" textLength="546" lengthAdjust="spacingAndGlyphs"> Why do programmers prefer dark mode?                            </tspan></text></g>
+<g transform="translate(0, 176.4)" class="fade-in" style="animation-delay: 2400ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="16.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">A:</tspan><tspan x="33.6" fill="#e4e4e4" textLength="546" lengthAdjust="spacingAndGlyphs"> Because light attracts bugs!                                    </tspan></text></g>
+<g transform="translate(0, 201.6)" class="fade-in" style="animation-delay: 2450ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V7.7M576.52 -17.5V7.7M5.32 -17.5V7.7M574.28 -17.5V7.7"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="579.6" lengthAdjust="spacingAndGlyphs">                                                                     </tspan></text></g>
+<g transform="translate(0, 226.8)" class="fade-in" style="animation-delay: 2500ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -17.5V-3.78Q3.08 -3.78 3.08 -3.78H576.52Q576.52 -3.78 576.52 -3.78V-17.5M5.32 -17.5V-6.02Q5.32 -6.02 5.32 -6.02H574.28Q574.28 -6.02 574.28 -6.02V-17.5"/></g>
       </g>
     </g>
     
-    <rect x="0" y="40" width="640" height="316" fill="url(#scanlines)" pointer-events="none" opacity="0.5" class="scanline-overlay"/>
+    <rect x="0" y="40" width="640" height="290" fill="url(#scanlines)" pointer-events="none" opacity="0.5" class="scanline-overlay"/>
   </g>
 </svg>

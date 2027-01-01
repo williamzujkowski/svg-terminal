@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { getDisplayWidth, padToWidth } from '../core/box-generator.js';
 
 type BadgeState = 'ok' | 'warn' | 'fail';
 
@@ -44,10 +45,11 @@ export const buildBadgeBlock: Block = {
     ];
     const command = (config['command'] as string) ?? 'npm run ci';
 
+    const labelWidth = Math.max(10, ...badges.map(b => getDisplayWidth(b.label)));
     const lines = badges.map(b => {
       const meta = STATE_GLYPH[b.status] ?? { glyph: '·', color: 'comment' };
-      const val = b.value ? ` ${b.value}` : '';
-      return `  [[fg:${meta.color}]]${meta.glyph}[[/fg]] ${b.label.padEnd(10)}${val}`;
+      const val = b.value ? `  [[dim]]${b.value}[[/dim]]` : '';
+      return `  [[fg:${meta.color}]]${meta.glyph}[[/fg]] ${padToWidth(b.label, labelWidth)}${val}`;
     });
 
     return {

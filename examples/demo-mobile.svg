@@ -25,7 +25,7 @@ Lua         █░░░░░░░░░░░   5%
 $ date +%H:%M:%S
 uptime  13:37:00
 $ made-with --love
-built with care
+♥  built with care
 $ palette
 theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
   <style>
@@ -119,7 +119,7 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 <g transform="translate(0, 21)" class="fade-in" style="animation-delay: 800ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 5.6V-6.02Q3.08 -6.02 3.08 -6.02H299.32Q299.32 -6.02 299.32 -6.02V5.6M5.32 5.6V-3.78Q5.32 -3.78 5.32 -3.78H297.08Q297.08 -3.78 297.08 -3.78V5.6"/></g>
 <g transform="translate(0, 42)" class="fade-in" style="animation-delay: 850ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">                                    </tspan></text></g>
-<g transform="translate(0, 63)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">  SVG-TERMINAL v2026.05             </tspan></text></g>
+<g transform="translate(0, 63)" class="fade-in" style="animation-delay: 900ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="16.8" lengthAdjust="spacingAndGlyphs">  </tspan><tspan x="16.8" fill="#8be9fd" textLength="100.8" lengthAdjust="spacingAndGlyphs" font-weight="bold">SVG-TERMINAL</tspan><tspan x="117.6" fill="#e4e4e4" textLength="8.4" lengthAdjust="spacingAndGlyphs"> </tspan><tspan x="126" fill="#e4e4e4" textLength="67.2" lengthAdjust="spacingAndGlyphs" opacity="0.6">v2026.05</tspan><tspan x="193.2" fill="#e4e4e4" textLength="109.2" lengthAdjust="spacingAndGlyphs">             </tspan></text></g>
 <g transform="translate(0, 84)" class="fade-in" style="animation-delay: 950ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">  Animated SVGs for your README.    </tspan></text></g>
 <g transform="translate(0, 105)" class="fade-in" style="animation-delay: 1000ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">                                    </tspan></text></g>
 <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1050ms"><path fill="none" stroke="#e4e4e4" stroke-width="0.91" d="M3.08 -15.4V5.6M299.32 -15.4V5.6M5.32 -15.4V5.6M297.08 -15.4V5.6"/><text class="tt"><tspan x="0" fill="#e4e4e4" textLength="302.4" lengthAdjust="spacingAndGlyphs">  Declarative YAML in.              </tspan></text></g>
@@ -197,23 +197,23 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 462)" class="fade-in" style="animation-delay: 6250ms">
-      <text class="tt"><tspan fill="#8be9fd">TypeScript</tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#8be9fd">█████░░░░░░░</tspan><tspan fill="#e4e4e4">  42%</tspan></text>
+      <text class="tt"><tspan fill="#8be9fd">TypeScript</tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#8be9fd">█████</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░</tspan><tspan fill="#e4e4e4">  42%</tspan></text>
     </g>
 
     <g transform="translate(0, 483)" class="fade-in" style="animation-delay: 6300ms">
-      <text class="tt"><tspan fill="#50fa7b">Rust      </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#50fa7b">███░░░░░░░░░</tspan><tspan fill="#e4e4e4">  24%</tspan></text>
+      <text class="tt"><tspan fill="#50fa7b">Rust      </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#50fa7b">███</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░░░</tspan><tspan fill="#e4e4e4">  24%</tspan></text>
     </g>
 
     <g transform="translate(0, 504)" class="fade-in" style="animation-delay: 6350ms">
-      <text class="tt"><tspan fill="#f1fa8c">Python    </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#f1fa8c">██░░░░░░░░░░</tspan><tspan fill="#e4e4e4">  18%</tspan></text>
+      <text class="tt"><tspan fill="#f1fa8c">Python    </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#f1fa8c">██</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░░░░</tspan><tspan fill="#e4e4e4">  18%</tspan></text>
     </g>
 
     <g transform="translate(0, 525)" class="fade-in" style="animation-delay: 6400ms">
-      <text class="tt"><tspan fill="#ff79c6">Go        </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#ff79c6">█░░░░░░░░░░░</tspan><tspan fill="#e4e4e4">  11%</tspan></text>
+      <text class="tt"><tspan fill="#ff79c6">Go        </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#ff79c6">█</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░░░░░</tspan><tspan fill="#e4e4e4">  11%</tspan></text>
     </g>
 
     <g transform="translate(0, 546)" class="fade-in" style="animation-delay: 6450ms">
-      <text class="tt"><tspan fill="#729fcf">Lua       </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#729fcf">█░░░░░░░░░░░</tspan><tspan fill="#e4e4e4">   5%</tspan></text>
+      <text class="tt"><tspan fill="#729fcf">Lua       </tspan><tspan fill="#e4e4e4">  </tspan><tspan fill="#729fcf">█</tspan><tspan fill="#e4e4e4" opacity="0.6">░░░░░░░░░░░</tspan><tspan fill="#e4e4e4">   5%</tspan></text>
     </g>
 
     <g transform="translate(0, 567)">
@@ -247,7 +247,7 @@ theme: █ █ █ █ █ █ █ █ █ █ █ █ █ █ █ █</desc>
     </g>
 
     <g transform="translate(0, 630)" class="fade-in" style="animation-delay: 11700ms">
-      <text class="tt frame-cycle-5" opacity="1" style="animation: frame-cycle-5 1250ms linear 0ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 250ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 500ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 750ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 1000ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> built with care</tspan></text>
+      <text class="tt frame-cycle-5" opacity="1" style="animation: frame-cycle-5 1250ms linear 0ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 250ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 500ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 750ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> built with care</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 1000ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> built with care</tspan></text>
     </g>
 
     <g transform="translate(0, 651)">

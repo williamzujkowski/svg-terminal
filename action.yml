@@ -39,6 +39,10 @@ inputs:
     description: 'Commit message when auto-committing'
     required: false
     default: 'chore: update terminal SVG [skip ci]'
+  github-token:
+    description: 'Optional GitHub token for authenticated GraphQL language stats and higher API limits'
+    required: false
+    default: ${{ github.token }}
 
 outputs:
   svg-path:
@@ -92,6 +96,7 @@ runs:
         INPUT_STATIC: ${{ inputs.static }}
         INPUT_MINIFY: ${{ inputs.minify }}
         INPUT_STRICT: ${{ inputs.strict }}
+        GITHUB_TOKEN: ${{ inputs.github-token || env.GITHUB_TOKEN }}
       run: |
         set -euo pipefail
         args=()

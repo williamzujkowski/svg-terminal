@@ -5,9 +5,9 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
-import { createDoubleBox } from '../core/box-generator.js';
+import { createDoubleBox, getDisplayWidth, padToWidth } from '../core/box-generator.js';
 import { resolveBoxWidth } from '../core/defaults.js';
-import { fetchJson } from '../core/http.js';
+import { fetchJson, githubAuthHeaders } from '../core/http.js';
 import { hashConfig } from '../core/cache.js';
 
 const githubStatsSchema = z.object({
@@ -57,22 +57,27 @@ export const githubStatsBlock: Block = {
     const url = `https://api.github.com/users/${encodeURIComponent(username)}`;
     const cacheKey = `github-stats:${hashConfig(config)}`;
     const data = context.useCache
-      ? await context.useCache(cacheKey, () => fetchJson<GitHubUser>(url, timeout))
-      : await fetchJson<GitHubUser>(url, timeout);
+      ? await context.useCache(cacheKey, () => fetchJson<GitHubUser>(url, timeout, { headers: githubAuthHeaders(url) }))
+      : await fetchJson<GitHubUser>(url, timeout, { headers: githubAuthHeaders(url) });
 
     let lines: string[];
+    let separatorAfter: number[] | undefined;
     if (data) {
       const since = new Date(data.created_at);
       const sinceStr = `${since.toLocaleString('en-US', { month: 'short' })} ${since.getFullYear()}`;
+      const col1a = `[[dim]]Repos:[[/dim]] [[bold]]${formatCount(data.public_repos)}[[/bold]]`;
+      const col1b = `[[dim]]Following:[[/dim]] [[bold]]${formatCount(data.following)}[[/bold]]`;
+      const leftWidth = Math.max(getDisplayWidth(col1a), getDisplayWidth(col1b)) + 4;
 
       lines = [
         '',
-        `[[fg:cyan]]GITHUB: @${username}[[/fg]]`,
-        `Repos: [[bold]]${formatCount(data.public_repos)}[[/bold]]    Followers: [[bold]]${formatCount(data.followers)}[[/bold]]`,
-        `Following: ${formatCount(data.following)}    Gists: ${formatCount(data.public_gists)}`,
-        `Member since: ${sinceStr}`,
+        `[[bold]][[fg:cyan]]GITHUB: @${username}[[/fg]][[/bold]]`,
+        `${padToWidth(col1a, leftWidth)}[[dim]]Followers:[[/dim]] [[bold]]${formatCount(data.followers)}[[/bold]]`,
+        `${padToWidth(col1b, leftWidth)}[[dim]]Gists:[[/dim]] [[bold]]${formatCount(data.public_gists)}[[/bold]]`,
+        `[[dim]]Member since:[[/dim]] ${sinceStr}`,
         '',
       ];
+      separatorAfter = [1];
     } else {
       lines = [
         '',
@@ -81,7 +86,7 @@ export const githubStatsBlock: Block = {
       ];
     }
 
-    const box = createDoubleBox(lines, width);
+    const box = createDoubleBox(lines, width, separatorAfter);
     return {
       command: (config['command'] as string) ?? `gh api users/${username} --jq '.public_repos,.followers'`,
       lines: box.split('\n'),

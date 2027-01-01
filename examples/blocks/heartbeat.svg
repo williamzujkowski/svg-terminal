@@ -2,7 +2,7 @@
   role="img" aria-label="Animated terminal showing: made-with --love">
   <title>Animated terminal showing: made-with --love</title>
   <desc>user@host:~$ made-with --love
-with love</desc>
+♥  with love</desc>
   <style>
     .tt { font-family: JetBrains Mono, Fira Code, Ubuntu Mono, Consolas, Monaco, monospace; font-size: 14px; white-space: pre; }
     @keyframes scanlineScroll {
@@ -97,7 +97,7 @@ with love</desc>
     </g>
 
     <g transform="translate(0, 25.2)" class="fade-in" style="animation-delay: 1500ms">
-      <text class="tt frame-cycle-5" opacity="1" style="animation: frame-cycle-5 1250ms linear 0ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> with love</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 250ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> with love</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 500ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> with love</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 750ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> with love</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 1000ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> with love</tspan></text>
+      <text class="tt frame-cycle-5" opacity="1" style="animation: frame-cycle-5 1250ms linear 0ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> with love</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 250ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> with love</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 500ms infinite"><tspan fill="#ff5555"> ♥ </tspan><tspan fill="#e4e4e4"> with love</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 750ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> with love</tspan></text><text class="tt frame-cycle-5" opacity="0" style="animation: frame-cycle-5 1250ms linear 1000ms infinite"><tspan fill="#ff5555">   </tspan><tspan fill="#e4e4e4"> with love</tspan></text>
     </g>
       </g>
     </g>

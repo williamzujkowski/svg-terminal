@@ -5,6 +5,8 @@
 
 import { z } from 'zod';
 import type { Block, BlockContext, BlockResult } from '../types.js';
+import { createDoubleBox, getDisplayWidth } from '../core/box-generator.js';
+import { getMaxColumns, resolveBoxWidth } from '../core/defaults.js';
 
 const konamiCodeSchema = z.object({
   command: z.string().optional(),
@@ -20,7 +22,7 @@ export const konamiCodeBlock: Block = {
   description: 'Classic Konami cheat code (↑ ↑ ↓ ↓ ← → ← → B A) sequence',
   configSchema: konamiCodeSchema,
 
-  render(_context: BlockContext, config: Record<string, unknown>): BlockResult {
+  render(context: BlockContext, config: Record<string, unknown>): BlockResult {
     const command = (config['command'] as string) ?? './inject-cheat.sh';
     const reward = (config['reward'] as string) ?? '30 LIVES GRANTED // GOD MODE: ACTIVE';
     const status = (config['status'] as string) ?? 'UNTOUCHABLE';
@@ -37,16 +39,24 @@ export const konamiCodeBlock: Block = {
     const heartGroups = hearts.match(/.{1,10}/g)?.join(' ') ?? hearts;
 
     const banner = `★ CHEAT CODE VERIFIED: ${reward} ★`;
-    const boxWidth = Math.max(banner.length + 4, 60);
-    const border = '═'.repeat(boxWidth - 2);
+    const maxCols = getMaxColumns(
+      context.config.window.width,
+      context.config.text.fontSize,
+      context.config.text.padding,
+    );
+    const defaultWidth = resolveBoxWidth(undefined, context);
+    const boxWidth = Math.min(Math.max(getDisplayWidth(banner) + 6, 52), defaultWidth);
+    const indent = boxWidth + 2 <= maxCols ? '  ' : '';
+    const boxLines = createDoubleBox(
+      [`  [[bold]][[fg:${badgeColor}]]${banner}[[/fg]][[/bold]]`],
+      boxWidth,
+    ).split('\n').map(line => `${indent}${line}`);
 
     const lines = [
       '',
       `  ${keyBadges}`,
       '',
-      `  ╔${border}╗`,
-      `  ║  [[bold]][[fg:${badgeColor}]]${banner.padEnd(boxWidth - 4)}[[/fg]][[/bold]]  ║`,
-      `  ╚${border}╝`,
+      ...boxLines,
       '',
       `  STATUS: [[bold]][[fg:cyan]][${status}][[/fg]][[/bold]]    WEAPON: [[bold]][[fg:yellow]][${weapon}][[/fg]][[/bold]]    AMMO: [[fg:magenta]][ ∞ ][[/fg]]`,
       `  LIVES:  [[fg:red]]${heartGroups}[[/fg]] (${lives}/${lives})`,

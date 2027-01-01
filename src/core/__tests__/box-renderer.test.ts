@@ -34,4 +34,51 @@ describe('font-independent box rendering', () => {
     expect(render('[[dim]]│ <&> │[[/dim]]')).toContain('opacity="0.6"');
     expect(render('│ <&> │')).toContain('&lt;&amp;&gt;');
   });
+
+  it('keeps right borders aligned across all built-in blocks', async () => {
+    const { generateStatic } = await import('../../index.js');
+    const { listBlocks } = await import('../../blocks/registry.js');
+    const configs: Record<string, Record<string, unknown>> = {
+      weather: { location: 'Brooklyn' },
+      'github-stats': { username: 'octocat' },
+      'github-languages': { username: 'octocat' },
+      motd: { title: 'WELCOME', subtitle: 'Catalog check' },
+    };
+    const failures: string[] = [];
+
+    for (const blockName of listBlocks()) {
+      const svg = await generateStatic(
+        {
+          theme: 'dracula',
+          window: { width: 960, autoHeight: true, minHeight: 80, maxHeight: 800, title: blockName },
+          fetchTimeout: 1,
+          blocks: [{ block: blockName, config: configs[blockName] ?? {} }],
+        },
+        { cacheMode: 'off', now: new Date('2026-05-01T12:00:00Z') },
+      );
+      const edges: Array<{ left: number; right: number }> = [];
+      for (const chunk of svg.split('<path fill="none" ').slice(1)) {
+        const tag = chunk.slice(0, chunk.indexOf('/>'));
+        const dStart = tag.indexOf(' d="');
+        if (dStart === -1) continue;
+        const dEnd = tag.indexOf('"', dStart + 4);
+        if (dEnd === -1) continue;
+        const d = tag.slice(dStart + 4, dEnd);
+        const xs = [
+          ...[...d.matchAll(/M(-?\d+(?:\.\d+)?)/g)].map(x => Number(x[1])),
+          ...[...d.matchAll(/H(-?\d+(?:\.\d+)?)/g)].map(x => Number(x[1])),
+          ...[...d.matchAll(/Q-?\d+(?:\.\d+)? -?\d+(?:\.\d+)? (-?\d+(?:\.\d+)?)/g)].map(x => Number(x[1])),
+        ];
+        if (xs.length > 0) {
+          edges.push({ left: +(Math.min(...xs).toFixed(1)), right: +(Math.max(...xs).toFixed(1)) });
+        }
+      }
+      const rights = [...new Set(edges.map(e => e.right))];
+      if (rights.length > 1) {
+        failures.push(`${blockName}: rights=${JSON.stringify(rights)}`);
+      }
+    }
+
+    expect(failures).toEqual([]);
+  });
 });

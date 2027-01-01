@@ -3,9 +3,9 @@
   <title>Animated terminal showing: npm run ci</title>
   <desc>user@host:~$ npm run ci
 
-✓ tests      243 passing
+✓ tests       243 passing
 ✓ lint
-⚠ coverage   82%
+⚠ coverage    82%
 ✓ build
 </desc>
   <style>
@@ -106,7 +106,7 @@
     </g>
 
     <g transform="translate(0, 50.4)" class="fade-in" style="animation-delay: 1550ms">
-      <text class="tt"><tspan fill="#e4e4e4">  </tspan><tspan fill="#50fa7b">✓</tspan><tspan fill="#e4e4e4"> tests      243 passing</tspan></text>
+      <text class="tt"><tspan fill="#e4e4e4">  </tspan><tspan fill="#50fa7b">✓</tspan><tspan fill="#e4e4e4"> tests       </tspan><tspan fill="#e4e4e4" opacity="0.6">243 passing</tspan></text>
     </g>
 
     <g transform="translate(0, 75.6)" class="fade-in" style="animation-delay: 1600ms">
@@ -114,7 +114,7 @@
     </g>
 
     <g transform="translate(0, 100.8)" class="fade-in" style="animation-delay: 1650ms">
-      <text class="tt"><tspan fill="#e4e4e4">  </tspan><tspan fill="#f1fa8c">⚠</tspan><tspan fill="#e4e4e4"> coverage   82%</tspan></text>
+      <text class="tt"><tspan fill="#e4e4e4">  </tspan><tspan fill="#f1fa8c">⚠</tspan><tspan fill="#e4e4e4"> coverage    </tspan><tspan fill="#e4e4e4" opacity="0.6">82%</tspan></text>
     </g>
 
     <g transform="translate(0, 126)" class="fade-in" style="animation-delay: 1700ms">

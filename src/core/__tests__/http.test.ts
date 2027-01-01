@@ -404,3 +404,44 @@ describe('cycle-guard path-locality — QA round 3 MED-2', () => {
     expect(() => hashConfig(a)).toThrow(/circular reference/);
   });
 });
+
+describe('githubAuthHeaders and redirect auth stripping', () => {
+  const originalFetch = globalThis.fetch;
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+    delete process.env['GITHUB_TOKEN'];
+    delete process.env['GH_TOKEN'];
+    vi.restoreAllMocks();
+  });
+
+  it('attaches Bearer token only for https://api.github.com', async () => {
+    process.env['GITHUB_TOKEN'] = 'tok-123';
+    const { githubAuthHeaders } = await import('../http.js');
+    expect(githubAuthHeaders('https://api.github.com/users/octocat')).toEqual({
+      Authorization: 'Bearer tok-123',
+    });
+    expect(githubAuthHeaders('http://api.github.com/users/octocat')).toEqual({});
+    expect(githubAuthHeaders('https://evil.example.com/api')).toEqual({});
+  });
+
+  it('strips Authorization header on cross-origin redirect', async () => {
+    const { fetchJson } = await import('../http.js');
+    const calls: Array<{ url: string; headers: Record<string, string> }> = [];
+    globalThis.fetch = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
+      calls.push({ url, headers: (init?.headers as Record<string, string>) ?? {} });
+      if (calls.length === 1) {
+        return new Response('', { status: 302, headers: { location: 'https://cdn.example.com/data.json' } });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    });
+
+    const data = await fetchJson<{ ok: boolean }>('https://api.github.com/repos/a/b', 5000, {
+      headers: { Authorization: 'Bearer secret-token' },
+    });
+    expect(data).toEqual({ ok: true });
+    expect(calls).toHaveLength(2);
+    expect(calls[0]!.headers['Authorization']).toBe('Bearer secret-token');
+    expect(calls[1]!.headers['Authorization']).toBeUndefined();
+  });
+});

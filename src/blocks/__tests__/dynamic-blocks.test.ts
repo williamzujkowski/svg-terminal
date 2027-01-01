@@ -190,6 +190,146 @@ describe('github-languages block', () => {
     });
     expect(result.lines.join('\n')).toContain('Haskell');
   });
+
+  it('excludes forks by default and weights by size in bytes mode (REST)', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([
+        { language: 'Python', fork: false, size: 100 },
+        { language: 'TypeScript', fork: false, size: 300 },
+        { language: 'Ruby', fork: true, size: 9999 },
+      ]), { status: 200 }),
+    );
+
+    const result = await githubLanguagesBlock.render(makeContext(), {
+      username: 'testuser',
+      excludeForks: true,
+      mode: 'bytes',
+    });
+    const text = result.lines.join('\n');
+    expect(text).not.toContain('Ruby');
+    expect(text).toContain('TypeScript');
+    expect(text).toContain('75%');
+    expect(text).toContain('25%');
+    expect(result.lines[0]).toContain('TypeScript');
+  });
+
+  it('counts repos equally in repos mode and supports exclude list', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([
+        { language: 'Python', fork: false, size: 10 },
+        { language: 'TypeScript', fork: false, size: 1000 },
+        { language: 'HTML', fork: false, size: 500 },
+      ]), { status: 200 }),
+    );
+
+    const result = await githubLanguagesBlock.render(makeContext(), {
+      username: 'testuser',
+      mode: 'repos',
+      exclude: ['html'],
+    });
+    const text = result.lines.join('\n');
+    expect(text).not.toContain('HTML');
+    expect(text).toContain('50%');
+    expect(result.lines.length).toBe(2);
+  });
+
+  it('uses authenticated GraphQL byte-weighted query including orgs when GITHUB_TOKEN is set', async () => {
+    const prev = process.env['GITHUB_TOKEN'];
+    process.env['GITHUB_TOKEN'] = 'test-gh-token';
+    try {
+      const fetchMock = vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({
+          data: {
+            user: {
+              repositories: {
+                nodes: [
+                  { languages: { edges: [{ size: 300, node: { name: 'Python' } }, { size: 100, node: { name: 'Shell' } }] } },
+                ],
+              },
+            },
+            o0: {
+              repositories: {
+                nodes: [
+                  { languages: { edges: [{ size: 600, node: { name: 'TypeScript' } }] } },
+                ],
+              },
+            },
+          },
+        }), { status: 200 }),
+      );
+      globalThis.fetch = fetchMock;
+
+      const result = await githubLanguagesBlock.render(makeContext(), {
+        username: 'testuser',
+        orgs: ['test-org'],
+        top: 3,
+      });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const [calledUrl, calledInit] = fetchMock.mock.calls[0] as [string, RequestInit];
+      expect(calledUrl).toBe('https://api.github.com/graphql');
+      expect((calledInit.headers as Record<string, string>)['Authorization']).toBe('Bearer test-gh-token');
+      expect(result.lines[0]).toContain('TypeScript');
+      expect(result.lines[0]).toContain('60%');
+      expect(result.lines[1]).toContain('Python');
+      expect(result.lines[1]).toContain('30%');
+      expect(result.lines[2]).toContain('Shell');
+      expect(result.lines[2]).toContain('10%');
+    } finally {
+      if (prev === undefined) delete process.env['GITHUB_TOKEN'];
+      else process.env['GITHUB_TOKEN'] = prev;
+    }
+  });
+
+  it('trims trailing whitespace from wttr.in weatherDesc', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({
+        current_condition: [{
+          temp_F: '31', temp_C: '-1', FeelsLikeF: '25', FeelsLikeC: '-4',
+          humidity: '72', weatherDesc: [{ value: 'Clear ' }],
+          windspeedMiles: '5', windspeedKmph: '8', winddir16Point: 'N',
+          uvIndex: '1',
+        }],
+        nearest_area: [{
+          areaName: [{ value: 'Harrisburg' }],
+          region: [{ value: 'Pennsylvania' }],
+          country: [{ value: 'US' }],
+        }],
+      }), { status: 200 }),
+    );
+    const result = await motdBlock.render(makeContext(), {
+      title: 'TEST',
+      weather: { location: 'Harrisburg, PA', units: 'imperial' },
+    });
+    const text = result.lines.join('\n');
+    expect(text).toContain('Clear 31°F');
+    expect(text).not.toContain('Clear  31°F');
+  });
+
+  it('wraps long weather summary cleanly in narrow mobile MOTD boxes instead of truncating temperature', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({
+        current_condition: [{
+          temp_F: '29', temp_C: '-2', FeelsLikeF: '24', FeelsLikeC: '-4',
+          humidity: '80', weatherDesc: [{ value: 'Clear' }],
+          windspeedMiles: '5', windspeedKmph: '8', winddir16Point: 'N',
+          uvIndex: '1',
+        }],
+        nearest_area: [{
+          areaName: [{ value: 'Harrisburg' }],
+          region: [{ value: 'Pennsylvania' }],
+          country: [{ value: 'US' }],
+        }],
+      }), { status: 200 }),
+    );
+    const result = await motdBlock.render(
+      { ...makeContext(), config: { ...testConfig, window: { ...testConfig.window, width: 360 } } },
+      { title: 'TERMINAL', weather: { location: 'Harrisburg, PA', units: 'imperial' } },
+    );
+    const text = result.lines.join('\n');
+    expect(text).toContain('Harrisburg');
+    expect(text).toContain('Clear');
+    expect(text).toContain('29°F');
+  });
 });
 
 describe('quote block', () => {
